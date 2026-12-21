@@ -283,6 +283,31 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .tgl:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
 .tgl[aria-checked=true]{background:var(--blue)}
 .tgl[aria-checked=true]:after{transform:translateX(18px)}
+
+/* ---- cookie clicker ---- */
+.ck{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+@media (max-width:760px){.ck{grid-template-columns:1fr}}
+.ck-left{display:flex;flex-direction:column;align-items:center;position:relative}
+.ck-cookie{width:240px;height:240px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;transition:transform .08s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));-webkit-tap-highlight-color:transparent}
+.ck-cookie:hover{transform:scale(1.04)}
+.ck-cookie:active,.ck-cookie.squish{transform:scale(.93)}
+.ck-cookie svg{width:100%;height:100%;animation:ckspin 40s linear infinite}
+@keyframes ckspin{to{transform:rotate(360deg)}}
+.ck-trade{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
+.ck-float{position:fixed;z-index:65;pointer-events:none;font-weight:900;font-size:20px;color:var(--ink);text-shadow:0 1px 0 var(--surface);animation:ckup 1s ease-out forwards}
+@keyframes ckup{to{transform:translateY(-70px);opacity:0}}
+.ck-crumb{position:fixed;z-index:64;width:7px;height:7px;border-radius:2px;background:#b8763a;pointer-events:none;animation:fall .8s ease-out forwards}
+.ck-shop{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.ck-item{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;transition:transform .12s,border-color .12s,opacity .2s}
+.ck-item:hover:not(:disabled){transform:translateX(4px);border-color:var(--blue)}
+.ck-item:disabled{opacity:.45;cursor:not-allowed}
+.ck-item .ic{font-size:30px;text-align:center}
+.ck-item b{display:block;font-size:15px}
+.ck-item small{color:var(--mute);font-size:12.5px}
+.ck-item .own{font-size:24px;font-weight:900;color:var(--mute)}
+.ck-gold{position:fixed;z-index:66;width:70px;height:70px;border:0;padding:0;background:none;cursor:pointer;animation:ckgold 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #ffcc33)}
+@keyframes ckgold{from{transform:rotate(-12deg) scale(.95)}to{transform:rotate(12deg) scale(1.08)}}
+@media (prefers-reduced-motion: reduce){.ck-cookie svg,.ck-gold,.ck-float{animation:none}}
 </style>
 <script>
 window.yapColor=function(c){var r=document.documentElement,st=r.style;
@@ -482,8 +507,8 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
 <section>
   <div class="wrap">
     <h2>Play</h2>
-    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha.</p>
-    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button></div>
+    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha, and so does baking in the Cookie Clicker.</p>
+    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button><button data-g="gCookie">Cookie Clicker</button></div>
 
     <div class="game" id="gBeat">
       <div class="scorebar">
@@ -530,13 +555,37 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
         <div class="gc-left">
           <div class="gc-machine" id="gcMachine"></div>
           <button class="btn solid gobtn" id="gcPull">Pull! (3 coins)</button>
-          <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins in the other two games: 1 per point in Beat the bot, 2 per honest account found.</p>
+          <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins: 2 per point in Beat the bot, 4 per honest account found, or trade cookies from the Cookie Clicker.</p>
         </div>
         <div class="gc-right">
           <div id="gcResult" class="gc-result"><p class="note" style="margin:0">Pull the lever to win an outfit for Yappy, the robot in the corner.</p></div>
           <label style="margin-top:12px">Your collection: click one to dress up Yappy</label>
           <div class="gc-grid" id="gcGrid"></div>
           <p class="note">Odds: Common 60% · Rare 28% · Epic 9% · Legendary 3%.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="game" id="gCookie" hidden>
+      <div class="scorebar">
+        <div class="sc you"><span>Cookies</span><b id="ckCount">0</b></div>
+        <div class="sc"><span>Per second</span><b id="ckCps">0</b></div>
+        <div class="sc"><span>Yap Coins</span><b id="ckCoins">0</b></div>
+        <div class="rnd" id="ckPer">+1 per click</div>
+      </div>
+      <div class="ck">
+        <div class="ck-left">
+          <button class="ck-cookie" id="ckCookie" aria-label="Click the cookie"></button>
+          <div class="ck-trade">
+            <button class="btn solid gobtn" id="ckTrade">Trade 20 cookies → 1 coin</button>
+            <button class="linkbtn" id="ckTradeAll">Trade as many as I can</button>
+          </div>
+          <p class="note" style="text-align:center;margin:6px 0 0">Coins go straight to the Bot Gacha. Watch out for golden cookies!</p>
+        </div>
+        <div class="ck-right">
+          <label>Shop</label>
+          <div class="ck-shop" id="ckShop"></div>
+          <button class="linkbtn" id="ckReset" style="font-size:12px;color:var(--mute)">Reset bakery</button>
         </div>
       </div>
     </div>
@@ -694,7 +743,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
   const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
 
   // tabs
-  $("gTabs").onclick = e => { const g = e.target.dataset.g; if (!g) return; [...$("gTabs").children].forEach(b => b.classList.toggle("on", b.dataset.g === g)); ["gBeat","gHonest","gGacha"].forEach(id => $(id).hidden = id !== g); };
+  $("gTabs").onclick = e => { const g = e.target.dataset.g; if (!g) return; [...$("gTabs").children].forEach(b => b.classList.toggle("on", b.dataset.g === g)); ["gBeat","gHonest","gGacha","gCookie"].forEach(id => $(id).hidden = id !== g); };
 
   // ---- Beat the bot ----
   let deck, r, you, bot, pick, showAll;
@@ -1057,7 +1106,7 @@ $("liveBtn").onclick = async () => {
   const beatReact = () => { const you = +document.getElementById("scYou").textContent, b = +document.getElementById("scBot").textContent;
     const dy = you - lastYou, db = b - lastBot; lastYou = you; lastBot = b;
     if (dy < 0 || db < 0 || (you === 0 && b === 0)) return; // new game
-    if (dy > 0) addCoins(dy);
+    if (dy > 0) addCoins(dy * 2);
     if (dy > db) talk(pick(["Okay okay, lucky guess.", "Hmph. Beginner's luck.", "You're better at this than the model?! Rude."]), "sad");
     else if (db > dy) talk(pick(["Beep boop. The model sees all.", "Model 1, human 0. Just saying.", "Did the word 'honestly' not tip you off?"]), "smug");
     else if (dy + db > 0) talk(pick(["A tie! Great minds think alike.", "Even-steven. Next!"]), "happy");
@@ -1065,14 +1114,14 @@ $("liveBtn").onclick = async () => {
   };
   ["scYou", "scBot"].forEach(id => watch(id, () => { clearTimeout(pend); pend = setTimeout(beatReact, 60); }));
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".acct"); if (!b) return;
-    setTimeout(() => { if (b.classList.contains("right")) addCoins(2); if (b.classList.contains("right")) talk(pick(["Sharp eyes! That one really was sincere.", "Correct! You can smell a sales pitch.", "Nice. A real human, probably."]), "happy");
+    setTimeout(() => { if (b.classList.contains("right")) addCoins(4); if (b.classList.contains("right")) talk(pick(["Sharp eyes! That one really was sincere.", "Correct! You can smell a sales pitch.", "Nice. A real human, probably."]), "happy");
       else if (b.classList.contains("wrong")) talk(pick(["Fooled ya! That one was undercover.", "Gotcha. It was secretly yapping for a reason.", "Nope! Sneaky little bot, wasn't it?"]), "smug"); }, 80); });
 
   // ---------- Bot Gacha ----------
-  let coins = +sget("yap-coins","9"); if (!(coins >= 0)) coins = 9;
+  let coins = +sget("yap-coins","15"); if (!(coins >= 0)) coins = 15;
   let owned = []; try { owned = JSON.parse(sget("yap-owned","[]")) || []; } catch (e) { owned = []; }
   const $g = id => document.getElementById(id);
-  function addCoins(n) { coins += n; sset("yap-coins", coins); gcRender(); const c = $g("gcCoins"); if (c) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } }
+  function addCoins(n) { coins += n; sset("yap-coins", coins); gcRender();  const c = $g("gcCoins"); if (c) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } }
   const RAR = [["common",60],["rare",28],["epic",9],["legendary",3]];
   const CAP = {common:"#9aa0a8",rare:"#2f7de1",epic:"#9b4dff",legendary:"#f7b500"};
   const machine = () => { const caps = ["#ff4f9a","#26c6da","#ffd54f","#7c4dff","#66bb6a","#ff7043","#2f7de1","#ec407a","#9ccc65"];
@@ -1083,6 +1132,7 @@ $("liveBtn").onclick = async () => {
       <circle cx="80" cy="208" r="17" fill="#fff" stroke="${K}" stroke-width="4"/><g class="knob"><rect x="66" y="204" width="28" height="8" rx="4" fill="${K}"/></g>
       <rect x="122" y="194" width="40" height="30" rx="6" fill="#1b1d22" stroke="${K}" stroke-width="3"/><path d="M126 200h32" stroke="#444" stroke-width="3"/></svg>`; };
   const gcRender = () => {
+    if ($g("ckCoins")) $g("ckCoins").textContent = coins;
     if (!$g("gcCoins")) return;
     $g("gcCoins").textContent = coins; $g("gcOwned").textContent = `${owned.length}/${ITEMS.length}`;
     $g("gcPull").disabled = coins < 3 || gcRender.busy;
@@ -1117,6 +1167,73 @@ $("liveBtn").onclick = async () => {
     gcRender();
   }
   function burst(x, y) { const cols = ["#f7b500", "#ff6a00", "#9b4dff", "#2f7de1", "#ff4f9a"]; for (let i = 0; i < 26; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = cols[i % cols.length]; c.style.setProperty("--dx", (Math.random() * 280 - 140) + "px"); c.style.setProperty("--dy", (Math.random() * 240 + 40) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 1500); } }
+
+  // ---------- Cookie Clicker ----------
+  const cookieSVG = (gold=false) => {
+    const base = gold ? "#ffcf3f" : "#d9a05b", edge = gold ? "#e0a800" : "#b8763a", chip = gold ? "#a86b00" : "#4a2a14";
+    const chips = [[70,60,9],[120,48,8],[150,90,10],[95,105,11],[60,130,8],[135,140,9],[100,160,7],[165,130,7],[48,92,6],[118,80,5]];
+    return `<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="${base}" stroke="${edge}" stroke-width="8"/>
+      <circle cx="110" cy="110" r="84" fill="none" stroke="${edge}" stroke-width="2" opacity=".35" stroke-dasharray="4 10"/>
+      ${chips.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${chip}" transform="rotate(${x%40} ${x} ${y})"/>`).join("")}
+      <path d="M52 66q20-30 56-34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></svg>`; };
+  const SHOP = [
+    ["finger", "👆", "Stronger Finger", "Doubles cookies per click", 25, 0, "click"],
+    ["cursor", "🖱️", "Auto Cursor", "+0.2 cookies per second", 15, 0.2],
+    ["grandma", "👵", "Grandma Bot", "+1 cookie per second", 100, 1],
+    ["yappy", "🤖", "Yappy Intern", "+5 cookies per second. Yaps while baking", 600, 5],
+    ["farm", "🌾", "Cookie Farm", "+25 cookies per second", 4000, 25],
+    ["factory", "🏭", "Prompt Factory", "+120 cookies per second", 30000, 120],
+    ["portal", "🌀", "Cookie Portal", "+700 cookies per second", 250000, 700]
+  ];
+  let ck = { n: 0, total: 0, own: {} }; try { ck = Object.assign(ck, JSON.parse(sget("yap-cookies", "{}"))); } catch (e) {}
+  const cost = it => Math.ceil(it[4] * Math.pow(it[6] === "click" ? 3 : 1.15, ck.own[it[0]] || 0));
+  const perClick = () => Math.pow(2, ck.own.finger || 0);
+  const cps = () => SHOP.reduce((a, it) => a + (it[6] ? 0 : it[5] * (ck.own[it[0]] || 0)), 0);
+  const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e4 ? (n / 1e3).toFixed(1) + "k" : Math.floor(n).toLocaleString();
+  const ckSave = () => sset("yap-cookies", JSON.stringify(ck));
+  const TRADE = 20;
+  const ckRender = () => {
+    if (!$g("ckCount")) return;
+    $g("ckCount").textContent = fmt(ck.n); $g("ckCps").textContent = cps() < 10 ? cps().toFixed(1) : fmt(cps());
+    $g("ckCoins").textContent = coins; $g("ckPer").textContent = `+${fmt(perClick())} per click`;
+    $g("ckTrade").disabled = ck.n < TRADE; $g("ckTradeAll").disabled = ck.n < TRADE;
+    [...$g("ckShop").children].forEach(b => { const it = SHOP.find(x => x[0] === b.dataset.id); b.disabled = ck.n < cost(it); b.querySelector(".cst").textContent = fmt(cost(it)) + " 🍪"; b.querySelector(".own").textContent = ck.own[it[0]] || ""; });
+  };
+  if ($g("ckCookie")) {
+    $g("ckCookie").innerHTML = cookieSVG();
+    $g("ckShop").innerHTML = SHOP.map(it => `<button class="ck-item" data-id="${it[0]}"><span class="ic">${it[1]}</span><span><b>${it[2]}</b><small>${it[3]} · <span class="cst"></span></small></span><span class="own"></span></button>`).join("");
+    const floatAt = (x, y, t) => { const f = document.createElement("div"); f.className = "ck-float"; f.textContent = t; f.style.left = (x - 12) + "px"; f.style.top = (y - 20) + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000); };
+    const crumbs = (x, y) => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; for (let i = 0; i < 5; i++) { const c = document.createElement("i"); c.className = "ck-crumb"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.setProperty("--dx", (Math.random() * 80 - 40) + "px"); c.style.setProperty("--dy", (Math.random() * 60 + 30) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 800); } };
+    let milestones = [100, 1000, 10000, 100000, 1000000];
+    const gain = n => { ck.n += n; ck.total += n;
+      if (milestones.length && ck.total >= milestones[0]) { const m = milestones.shift(); talk(pick([`${fmt(m)} cookies baked! I'm so proud. And hungry.`, `${fmt(m)} cookies! Can bots eat cookies? Asking for me.`, `Milestone: ${fmt(m)} cookies. The model could never.`]), "happy"); } };
+    milestones = milestones.filter(m => m > ck.total);
+    $g("ckCookie").addEventListener("click", e => { const p = perClick(); gain(p); const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
+      floatAt(x, y, "+" + fmt(p)); crumbs(x, y); const c = $g("ckCookie"); c.classList.remove("squish"); void c.offsetWidth; c.classList.add("squish"); setTimeout(() => c.classList.remove("squish"), 90); ckRender(); });
+    $g("ckShop").onclick = e => { const b = e.target.closest(".ck-item"); if (!b || b.disabled) return; const it = SHOP.find(x => x[0] === b.dataset.id), c = cost(it); if (ck.n < c) return;
+      ck.n -= c; ck.own[it[0]] = (ck.own[it[0]] || 0) + 1; ckSave(); ckRender();
+      if (it[0] === "yappy" && ck.own.yappy === 1) talk("I got a job! Yappy Intern, reporting for baking duty.", "happy");
+      else if (it[0] === "grandma" && ck.own.grandma === 1) talk("A grandma bot! She says I'm too thin. I'm made of plastic.", "happy"); };
+    const trade = all => { const k = all ? Math.floor(ck.n / TRADE) : (ck.n >= TRADE ? 1 : 0); if (!k) return; ck.n -= k * TRADE; ckSave(); addCoins(k);
+      const b = $g(all ? "ckTradeAll" : "ckTrade").getBoundingClientRect(); floatAt(b.left + b.width / 2, b.top, `+${k} 🪙`); ckRender();
+      if (k >= 10) talk(`+${k} coins! Go spend them in the Bot Gacha.`, "happy"); };
+    $g("ckTrade").onclick = () => trade(false); $g("ckTradeAll").onclick = () => trade(true);
+    $g("ckReset").onclick = () => { if (!confirm("Reset your bakery? Your cookies and shop items will be deleted. Coins stay.")) return; ck = { n: 0, total: 0, own: {} }; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); ckRender(); };
+    // passive baking (also counts while the tab is open on another page)
+    let lastT = performance.now(), saveT = 0;
+    setInterval(() => { const now = performance.now(), dt = (now - lastT) / 1000; lastT = now; const r = cps(); if (r > 0) { gain(r * dt); if ((saveT += dt) > 3) { saveT = 0; ckSave(); } } if (!$g("gCookie").hidden) ckRender(); }, 200);
+    addEventListener("pagehide", ckSave);
+    // golden cookie
+    const golden = () => { const play = document.querySelector('.page[data-page="play"]'); if (play && !play.hidden && !$g("gCookie").hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const g = document.createElement("button"); g.className = "ck-gold"; g.setAttribute("aria-label", "Golden cookie! Click it"); g.innerHTML = cookieSVG(true);
+        g.style.left = (40 + Math.random() * (innerWidth - 160)) + "px"; g.style.top = (90 + Math.random() * (innerHeight - 220)) + "px"; document.body.appendChild(g);
+        const gone = setTimeout(() => g.remove(), 9000);
+        g.onclick = e => { clearTimeout(gone); g.remove(); if (Math.random() < .5) { const bonus = Math.max(30, Math.round(cps() * 60 + perClick() * 20)); gain(bonus); floatAt(e.clientX, e.clientY, "+" + fmt(bonus) + " 🍪"); talk(`Golden cookie! +${fmt(bonus)} cookies!`, "happy"); }
+          else { addCoins(5); floatAt(e.clientX, e.clientY, "+5 🪙"); talk("Golden cookie! +5 Yap Coins!", "happy"); } ckRender(); ckSave(); }; }
+      setTimeout(golden, 30000 + Math.random() * 45000); };
+    setTimeout(golden, 20000 + Math.random() * 20000);
+    ckRender();
+  }
 
   // idle nudge
   let idleT; const idle = () => { clearTimeout(idleT); idleT = setTimeout(() => talk(pick(["...are you still there? I have 47 more posts to share.", "*taps screen* hello?", "I'll just keep yapping then."]), "sad"), 45000); };
