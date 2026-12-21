@@ -307,6 +307,9 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .ck-cookie:active,.ck-cookie.squish{transform:scale(.93)}
 .ck-cookie svg{width:100%;height:100%;animation:ckspin 40s linear infinite}
 @keyframes ckspin{to{transform:rotate(360deg)}}
+.ck-rate{font-size:13px;color:var(--mute);text-align:center;margin-bottom:6px}
+.ck-rate b{color:var(--ink)}
+.ck-trade .gobtn{font-size:14px;padding:9px 16px}
 .ck-trade{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
 .ck-float{position:fixed;z-index:65;pointer-events:none;font-weight:900;font-size:20px;color:var(--ink);text-shadow:0 1px 0 var(--surface);animation:ckup 1s ease-out forwards}
 @keyframes ckup{to{transform:translateY(-70px);opacity:0}}
@@ -612,8 +615,12 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
         <div class="ck-left">
           <button class="ck-cookie" id="ckCookie" aria-label="Click the gear cookie"></button>
           <div class="ck-trade">
-            <button class="btn solid gobtn" id="ckTrade">Trade 20 cookies → 1 coin</button>
-            <button class="linkbtn" id="ckTradeAll">Trade as many as I can</button>
+            <div class="ck-rate" id="ckRate"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+              <button class="btn solid gobtn" id="ckTrade">Buy 1 coin</button>
+              <button class="btn solid gobtn" id="ckTrade10">Buy 10 coins</button>
+            </div>
+            <button class="linkbtn" id="ckTradeAll">Buy as many as I can</button>
           </div>
           <p class="note" style="text-align:center;margin:6px 0 0">Robots run on cookies. Coins go straight to the Bot Gacha. Watch out for golden gears!</p>
         </div>
@@ -1333,12 +1340,19 @@ $("liveBtn").onclick = async () => {
   const cps = () => SHOP.reduce((a, it) => a + (it[6] ? 0 : it[5] * (ck.own[it[0]] || 0)), 0) * bonus();
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e4 ? (n / 1e3).toFixed(1) + "k" : Math.floor(n).toLocaleString();
   const ckSave = () => sset("yap-cookies", JSON.stringify(ck));
-  const TRADE = 20;
+  // exchange rate scales: every coin bought with cookies makes the next one 6% pricier
+  const coinPrice = k => Math.round(20 * Math.pow(1.06, k));
+  const priceFor = (n, from = ck.bought || 0) => { let t = 0; for (let i = 0; i < n; i++) t += coinPrice(from + i); return t; };
+  const maxCoins = () => { let n = 0, t = 0, b = ck.bought || 0; while (n < 5000) { const p = coinPrice(b + n); if (t + p > ck.n) break; t += p; n++; } return n; };
   const ckRender = () => {
     if (!$g("ckCount")) return;
     $g("ckCount").textContent = fmt(ck.n); $g("ckCps").textContent = cps() < 10 ? cps().toFixed(1) : fmt(cps());
     $g("ckCoins").textContent = coins; $g("ckPer").textContent = `+${perClick() < 10 ? +perClick().toFixed(1) : fmt(perClick())} per click`;
-    $g("ckTrade").disabled = ck.n < TRADE; $g("ckTradeAll").disabled = ck.n < TRADE;
+    const p1 = coinPrice(ck.bought || 0), p10 = priceFor(10), mx = maxCoins();
+    $g("ckTrade").disabled = ck.n < p1; $g("ckTrade10").disabled = ck.n < p10; $g("ckTradeAll").disabled = mx < 1;
+    $g("ckTrade").textContent = `Buy 1 coin · ${fmt(p1)} 🍪`; $g("ckTrade10").textContent = `Buy 10 · ${fmt(p10)} 🍪`;
+    $g("ckTradeAll").textContent = mx ? `Buy as many as I can (${mx})` : "Buy as many as I can";
+    $g("ckRate").innerHTML = `Next coin costs <b>${fmt(p1)}</b> cookies. Price goes up 6% per coin bought.`;
     [...$g("ckShop").children].forEach(b => { const it = SHOP.find(x => x[0] === b.dataset.id); b.disabled = ck.n < cost(it); b.querySelector(".cst").textContent = fmt(cost(it)) + " 🍪"; b.querySelector(".own").textContent = ck.own[it[0]] || ""; });
   };
   if ($g("ckCookie")) {
@@ -1364,10 +1378,11 @@ $("liveBtn").onclick = async () => {
       if (it[0] === "yappy" && ck.own.yappy === 1) talk("I got a job! Yappy Intern, reporting for baking duty. Beep.", "happy");
       else if (it[0] === "grandma" && ck.own.grandma === 1) talk("A grandma bot! She says I'm too thin. I'm made of plastic.", "happy");
       else if (it[0] === "portal" && ck.own.portal === 1) talk("An AI that bakes cookies? Wait... is it going to replace me?", "shock"); };
-    const trade = all => { const k = all ? Math.floor(ck.n / TRADE) : (ck.n >= TRADE ? 1 : 0); if (!k) return; ck.n -= k * TRADE; ckSave(); addCoins(k);
-      const b = $g(all ? "ckTradeAll" : "ckTrade").getBoundingClientRect(); floatAt(b.left + b.width / 2, b.top, `+${k} 🪙`); ckRender();
+    const trade = want => { const k = want === "max" ? maxCoins() : want; const cost = priceFor(k); if (!k || ck.n < cost) return;
+      ck.n -= cost; ck.bought = (ck.bought || 0) + k; ckSave(); addCoins(k);
+      const b = $g(want === "max" ? "ckTradeAll" : want === 10 ? "ckTrade10" : "ckTrade").getBoundingClientRect(); floatAt(b.left + b.width / 2, b.top, `+${k} 🪙`); ckRender();
       if (k >= 10) talk(`+${k} coins! Go spend them in the Bot Gacha.`, "happy"); };
-    $g("ckTrade").onclick = () => trade(false); $g("ckTradeAll").onclick = () => trade(true);
+    $g("ckTrade").onclick = () => trade(1); $g("ckTrade10").onclick = () => trade(10); $g("ckTradeAll").onclick = () => trade("max");
     $g("ckReset").onclick = () => { if (!confirm("Reset your bakery? Your cookies, flavors and shop items will be deleted. Coins stay.")) return; ck = { n: 0, total: 0, own: {} }; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); flRender(); ckRender(); };
     // passive baking (also counts while the tab is open on another page)
     let lastT = performance.now(), saveT = 0;
