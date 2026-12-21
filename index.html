@@ -333,13 +333,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 <script type="module">
 // live demo: runs our fine-tuned Flan-T5 in the browser with transformers.js
 const MODEL = "Spiritttttt/prompt-inverter";
+const DTYPE = new URLSearchParams(location.search).get("dtype") || "q8";  // ?dtype=fp32 loads the full-size model
 const $ = id => document.getElementById(id);
 let gen = null;
 async function load() {
   const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
   const files = {};
   return pipeline("text2text-generation", MODEL, {
-    dtype: "q8",
+    dtype: DTYPE,
     progress_callback: p => {
       if (p.status === "progress" && p.total) {
         files[p.file] = [p.loaded, p.total];
