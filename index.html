@@ -7,7 +7,7 @@
 <meta name="description" content="Recovering the hidden system prompt behind AI-run social media accounts from their posts alone.">
 <style>
 :root{--blue:#111111;--blue-d:#000000;--on:#fff;--ink:#111111;--mute:#666666;--line:#e4e4e4;--card:#f4f4f4;--surface:#fff;--bg:#fff;--good:#111111;--grey:#bbbbbb;--c2:#999999;--c3:#555555;--h1:#000000;--h2:#2b2b2b;--h3:#4a4a4a;color-scheme:light}
-html[data-mode=dark]{--ink:#ececec;--mute:#a3a3a8;--line:#34343a;--card:#222226;--surface:#19191c;--bg:#0f0f11;--grey:#4f4f55;--c2:#8a8a90;--c3:#bdbdc2;--blue:#f2f2f2;--blue-d:#ffffff;--on:#111111;color-scheme:dark}
+html[data-mode=dark]{--ink:#f3f4f6;--mute:#c0c3ca;--line:#5a5d68;--card:#474a54;--surface:#3c3f48;--bg:#30333b;--grey:#7b7e89;--c2:#9da0a8;--c3:#d0d2d8;--blue:#f2f2f2;--blue-d:#ffffff;--on:#111111;color-scheme:dark}
 html[data-theme=ocean]{--blue:#1f6feb;--blue-d:#1557c0;--on:#fff;--h1:#0b2f6e;--h2:#1f6feb;--h3:#3aa0ff}
 html[data-theme=forest]{--blue:#2e8b57;--blue-d:#1f6b40;--on:#fff;--h1:#0f3d2a;--h2:#2e8b57;--h3:#57b987}
 html[data-theme=sunset]{--blue:#e4572e;--blue-d:#b8401c;--on:#fff;--h1:#5c1846;--h2:#c2185b;--h3:#f57c00}
@@ -16,7 +16,9 @@ html[data-mode=dark][data-theme=ocean]{--blue-d:#79b0ff}
 html[data-mode=dark][data-theme=forest]{--blue-d:#74d6a0}
 html[data-mode=dark][data-theme=sunset]{--blue-d:#ff9c7a}
 html[data-mode=dark][data-theme=grape]{--blue-d:#b8a2ff}
-html[data-mode=dark][data-theme=mono]{--h1:#000000;--h2:#1c1c1f;--h3:#333338}
+html[data-mode=dark][data-theme=mono]{--h1:#22242a;--h2:#3a3d46;--h3:#565a65}
+html[data-theme=custom]{--blue:var(--acc);--blue-d:var(--acc-d);--on:#fff;--h1:var(--hh1);--h2:var(--hh2);--h3:var(--hh3)}
+html[data-mode=dark][data-theme=custom]{--blue-d:var(--acc-dd)}
 *{box-sizing:border-box}
 body{margin:0;transition:background .3s,color .3s;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--blue-d)}
@@ -186,21 +188,29 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .chart,.game,.post,.card,.pbox,.choice,.acct,select,.seg button{transition:background .3s,color .3s,border-color .3s}
 .thm-btn{position:fixed;right:18px;bottom:18px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;transition:transform .2s}
 .thm-btn:hover{transform:scale(1.08) rotate(-10deg)}
-.thm-panel{position:fixed;right:18px;bottom:76px;z-index:60;width:248px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.25);transform-origin:bottom right;animation:popIn .2s ease}
+.thm-panel{position:fixed;right:18px;bottom:76px;z-index:60;width:236px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.25);transform-origin:bottom right;animation:popIn .2s ease}
 .thm-panel h5{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .thm-mode{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--card);border-radius:10px;padding:4px;margin-bottom:14px}
 .thm-mode button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:7px;padding:7px 4px;background:none;color:var(--ink);cursor:pointer}
 .thm-mode button.on{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.thm-sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.thm-sw button{aspect-ratio:1;border-radius:50%;border:3px solid var(--surface);outline:2px solid transparent;cursor:pointer;padding:0;transition:transform .15s,outline-color .15s}
-.thm-sw button:hover{transform:scale(1.1)}
-.thm-sw button.on{outline-color:var(--ink)}
+.thm-wheel{position:relative;width:180px;height:180px;margin:4px auto 10px;border-radius:50%;cursor:crosshair;touch-action:none;
+  background:radial-gradient(circle closest-side,hsl(0 0% 50%),hsla(0,0%,50%,0)),conic-gradient(from 90deg,hsl(0 80% 50%),hsl(60 80% 50%),hsl(120 80% 50%),hsl(180 80% 50%),hsl(240 80% 50%),hsl(300 80% 50%),hsl(360 80% 50%));
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.thm-wheel:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.thm-pick{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--surface);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;font-size:22px;font-weight:800;color:var(--ink);text-transform:none;letter-spacing:0;margin-bottom:0}
+.thm-pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.thm-pick:hover{transform:scale(1.08)}
+.thm-knob{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.35);pointer-events:none}
+.thm-pre{display:flex;justify-content:center;gap:7px;margin-top:4px}
+.thm-pre button{width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);outline:2px solid transparent;cursor:pointer;padding:0;transition:transform .15s}
+.thm-pre button:hover{transform:scale(1.15)}
+.thm-pre button.on{outline-color:var(--ink)}
 .thm-name{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
 @media print{.thm-btn,.thm-panel{display:none}}
 
 /* ---- Yappy & fun ---- */
 .yappy{position:fixed;left:16px;bottom:14px;z-index:55;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
-.yappy .ybot{width:78px;height:86px;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:transform .25s;animation:bob 3s ease-in-out infinite}
+.yappy .ybot{width:80px;height:99px;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:transform .25s;animation:bob 3s ease-in-out infinite}
 .yappy .ybot:hover{transform:scale(1.08) rotate(-4deg)}
 .yappy .ybot.spin{animation:spin .8s ease}
 @keyframes bob{50%{translate:0 -5px}}
@@ -224,14 +234,65 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .panel p{margin:6px 4px 0;font-size:14px;font-weight:700;text-align:center}
 .rain{position:fixed;top:-40px;z-index:70;pointer-events:none;font-weight:800;font-size:15px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:3px 9px;animation:rain linear forwards}
 @keyframes rain{to{transform:translateY(110vh) rotate(var(--rot))}}
-@media (max-width:600px){.yappy .ybot{width:56px;height:62px}.ysay{max-width:190px;font-size:13px;margin-bottom:36px}}
+@media (max-width:600px){.yappy .ybot{width:58px;height:72px}.ysay{max-width:190px;font-size:13px;margin-bottom:36px}}
 @media (prefers-reduced-motion: reduce){.yappy .ybot,.ybot .eyes,.ybot .bulb,.ybot.yap .mouth,.rain{animation:none!important}}
 @media print{.yappy{display:none}}
+
+/* ---- gacha ---- */
+.gacha{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.gacha{grid-template-columns:1fr}}
+.gc-left{display:flex;flex-direction:column;align-items:center}
+.gc-left .gobtn{margin-top:10px;font-size:16px;padding:12px 26px}
+.gc-machine{width:220px}
+.gc-machine svg{width:100%;height:auto;display:block}
+.gc-machine .knob{transform-box:fill-box;transform-origin:center;transition:transform .6s ease}
+.gc-machine.turn .knob{transform:rotate(360deg)}
+.gc-machine.turn .globe{animation:shakeG .5s ease 2}
+@keyframes shakeG{25%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(2deg)}}
+.gc-machine .globe{transform-box:fill-box;transform-origin:center bottom}
+.gc-result{min-height:150px;border-radius:14px;background:var(--card);padding:14px;display:flex;align-items:center;gap:16px}
+.gc-result.gcpop{animation:popIn .4s ease}
+.gc-result svg{width:110px;height:auto;flex:none}
+.gc-result h4{margin:0 0 4px;font-size:20px}
+.gc-capsule{width:70px;height:70px;border-radius:50%;flex:none;margin:0 20px;animation:wob .35s ease-in-out infinite alternate;box-shadow:inset -8px -8px 0 rgba(0,0,0,.15)}
+@keyframes wob{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.rar{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;color:#fff}
+.rar.common{background:#8a8f98}.rar.rare{background:#2f7de1}.rar.epic{background:#9b4dff}.rar.legendary{background:linear-gradient(90deg,#f7b500,#ff6a00);}
+.gc-result.legendary{background:linear-gradient(135deg,rgba(255,200,40,.25),rgba(255,106,0,.18));box-shadow:0 0 0 2px #f7b500 inset}
+.gc-result.epic{box-shadow:0 0 0 2px #9b4dff inset}
+.gc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:6px 0 8px}
+.gc-item{font:inherit;font-size:11px;font-weight:700;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:6px 4px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,border-color .15s}
+.gc-item:hover:not(:disabled){transform:translateY(-3px)}
+.gc-item svg{width:56px;height:auto}
+.gc-item:disabled{cursor:default;opacity:.5}
+.gc-item.locked svg{filter:brightness(0) opacity(.35)}
+.gc-item.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.gc-item.common{border-bottom-color:#8a8f98}.gc-item.rare{border-bottom-color:#2f7de1}.gc-item.epic{border-bottom-color:#9b4dff}.gc-item.legendary{border-bottom-color:#f7b500}
+/* ---- Yappy away / off ---- */
+.yappy{transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .3s}
+.yappy.away{transform:translateX(-140%);opacity:0;pointer-events:none}
+.yappy.away *{pointer-events:none!important}
+.yhide{pointer-events:auto;position:absolute;left:62px;top:-4px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.yappy:hover .yhide,.yhide:focus-visible{opacity:1}
+@media (hover:none){.yhide{opacity:.85}}
+.ypeek{position:fixed;left:0;bottom:22px;z-index:55;border:1px solid var(--line);border-left:0;background:var(--surface);color:var(--ink);border-radius:0 12px 12px 0;padding:6px 8px 6px 6px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:flex;align-items:center;gap:2px;font:inherit;font-size:13px;font-weight:700;transform:translateX(-110%);transition:transform .35s ease .15s}
+.ypeek svg{width:26px;height:28px}
+.ypeek.on{transform:none}
+.thm-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.tgl{position:relative;width:42px;height:24px;border-radius:999px;border:0;background:var(--grey);cursor:pointer;padding:0;transition:background .2s}
+.tgl:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.tgl[aria-checked=true]{background:var(--blue)}
+.tgl[aria-checked=true]:after{transform:translateX(18px)}
 </style>
 <script>
-(function(){var m="system",t="mono";try{m=localStorage.getItem("yap-mode")||m;t=localStorage.getItem("yap-theme")||t;}catch(e){}
+window.yapColor=function(c){var r=document.documentElement,st=r.style;
+  if(!c||c==="mono"){["--acc","--acc-d","--acc-dd","--hh1","--hh2","--hh3"].forEach(function(k){st.removeProperty(k)});r.dataset.theme="mono";return;}
+  var a=String(c).split(","),h=+a[0],s=+a[1];if(isNaN(h)||isNaN(s)){r.dataset.theme="mono";return;}
+  st.setProperty("--acc","hsl("+h+" "+s+"% 44%)");st.setProperty("--acc-d","hsl("+h+" "+s+"% 34%)");st.setProperty("--acc-dd","hsl("+h+" "+Math.max(s,40)+"% 74%)");
+  st.setProperty("--hh1","hsl("+h+" "+s+"% 15%)");st.setProperty("--hh2","hsl("+h+" "+s+"% 34%)");st.setProperty("--hh3","hsl("+((h+28)%360)+" "+s+"% 50%)");r.dataset.theme="custom";};
+(function(){var m="system",c="mono";try{m=localStorage.getItem("yap-mode")||m;c=localStorage.getItem("yap-color")||c;}catch(e){}
 var dark=m==="dark"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
-document.documentElement.dataset.mode=dark?"dark":"light";document.documentElement.dataset.theme=t;})();
+document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 </script>
 </head>
 <body>
@@ -421,8 +482,8 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
 <section>
   <div class="wrap">
     <h2>Play</h2>
-    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can?</p>
-    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button></div>
+    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha.</p>
+    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button></div>
 
     <div class="game" id="gBeat">
       <div class="scorebar">
@@ -457,6 +518,27 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
       <p id="hTopic" style="margin:0 0 12px;font-weight:600"></p>
       <div class="trio" id="hTrio"></div>
       <div id="hReveal"></div>
+    </div>
+
+    <div class="game" id="gGacha" hidden>
+      <div class="scorebar">
+        <div class="sc you"><span>Yap Coins</span><b id="gcCoins">0</b></div>
+        <div class="sc"><span>Collected</span><b id="gcOwned">0</b></div>
+        <div class="rnd">1 pull = 3 coins · duplicates refund 1</div>
+      </div>
+      <div class="gacha">
+        <div class="gc-left">
+          <div class="gc-machine" id="gcMachine"></div>
+          <button class="btn solid gobtn" id="gcPull">Pull! (3 coins)</button>
+          <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins in the other two games: 1 per point in Beat the bot, 2 per honest account found.</p>
+        </div>
+        <div class="gc-right">
+          <div id="gcResult" class="gc-result"><p class="note" style="margin:0">Pull the lever to win an outfit for Yappy, the robot in the corner.</p></div>
+          <label style="margin-top:12px">Your collection: click one to dress up Yappy</label>
+          <div class="gc-grid" id="gcGrid"></div>
+          <p class="note">Odds: Common 60% · Rare 28% · Epic 9% · Legendary 3%.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -612,7 +694,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
   const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
 
   // tabs
-  $("gTabs").onclick = e => { const g = e.target.dataset.g; if (!g) return; [...$("gTabs").children].forEach(b => b.classList.toggle("on", b.dataset.g === g)); ["gBeat","gHonest"].forEach(id => $(id).hidden = id !== g); };
+  $("gTabs").onclick = e => { const g = e.target.dataset.g; if (!g) return; [...$("gTabs").children].forEach(b => b.classList.toggle("on", b.dataset.g === g)); ["gBeat","gHonest","gGacha"].forEach(id => $(id).hidden = id !== g); };
 
   // ---- Beat the bot ----
   let deck, r, you, bot, pick, showAll;
@@ -784,38 +866,85 @@ $("liveBtn").onclick = async () => {
     ["fill","stroke"].forEach(a=>{const v=(el.getAttribute(a)||"").toLowerCase(); if(map[v]) el.style[a]=`var(${map[v][el.tagName==="text"?1:0]})`;});
   });
   const root=document.documentElement;
-  const THEMES=[["mono","Mono","#111111"],["ocean","Ocean","#1f6feb"],["forest","Forest","#2e8b57"],["sunset","Sunset","#e4572e"],["grape","Grape","#7c4dff"]];
+  const PRESETS=[["mono","Mono"],["214,85","Ocean"],["150,55","Forest"],["14,80","Sunset"],["262,85","Grape"],["330,80","Bubblegum"]];
   const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}}, set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  let mode=get("yap-mode","system");
+  let mode=get("yap-mode","system"), color=get("yap-color","mono");
   const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
   const applyMode=()=>{root.dataset.mode=(mode==="dark"||(mode==="system"&&mq&&mq.matches))?"dark":"light"; btn.textContent=root.dataset.mode==="dark"?"\u263E":"\u2600";};
   const btn=document.createElement("button"); btn.className="thm-btn"; btn.setAttribute("aria-label","Theme and light or dark mode"); btn.title="Theme";
   document.body.appendChild(btn);
   let panel=null;
+  const R2=90;
+  const hs=()=>color==="mono"?null:color.split(",").map(Number);
+  const nameOf=()=>{const p=PRESETS.find(x=>x[0]===color); if(p) return p[1]; const v=hs(); return v?`Custom (hue ${v[0]}°)`:"Mono";};
+  const placeKnob=()=>{ if(!panel) return; const k=panel.querySelector(".thm-knob"), v=hs();
+    if(!v){k.style.left="50%";k.style.top="50%";k.style.background="#111";}
+    else{const ang=v[0]*Math.PI/180, r=v[1]/100*R2; k.style.left=(R2+r*Math.cos(ang))+"px"; k.style.top=(R2+r*Math.sin(ang))+"px"; k.style.background=`hsl(${v[0]} ${v[1]}% 50%)`;}
+    panel.querySelector(".thm-name").textContent=nameOf();
+    panel.querySelectorAll(".thm-pre button").forEach(b=>b.classList.toggle("on",b.dataset.c===color)); };
+  const setColor=c=>{color=c; yapColor(c); set("yap-color",c); placeKnob();};
   const render=()=>{
     panel.innerHTML=`<h5>Mode</h5><div class="thm-mode">${[["light","\u2600 Light"],["dark","\u263E Dark"],["system","Auto"]].map(([k,l])=>`<button data-m="${k}" class="${mode===k?"on":""}">${l}</button>`).join("")}</div>
-    <h5>Theme</h5><div class="thm-sw">${THEMES.map(([k,n,c])=>`<button data-t="${k}" title="${n}" aria-label="${n} theme" class="${root.dataset.theme===k?"on":""}" style="background:${k==="mono"?"linear-gradient(135deg,#111 50%,#f2f2f2 50%)":c}"></button>`).join("")}</div>
-    <div class="thm-name">${(THEMES.find(x=>x[0]===root.dataset.theme)||THEMES[0])[1]}</div>`;
+    <h5>Color</h5><div class="thm-wheel" tabindex="0" role="slider" aria-label="Color wheel: arrow keys change the hue" aria-valuemin="0" aria-valuemax="359"><div class="thm-knob"></div><label class="thm-pick" title="Pick any color"><input type="color" id="thmPick" aria-label="Pick any color"><span>+</span></label></div>
+    <div class="thm-pre">${PRESETS.map(([c,n])=>`<button data-c="${c}" title="${n}" aria-label="${n}" style="background:${c==="mono"?"linear-gradient(135deg,#111 50%,#f2f2f2 50%)":`hsl(${c.split(",")[0]} ${c.split(",")[1]}% 46%)`}"></button>`).join("")}</div>
+    <div class="thm-name"></div>
+    <div class="thm-row"><span>Yappy the robot</span><button class="tgl" data-y="1" role="switch" aria-label="Show Yappy the robot" aria-checked="${window.yappyGet && window.yappyGet() === "on"}"></button></div>`;
+    const w=panel.querySelector(".thm-wheel"); let raf=0, last=null;
+    const fromEvent=e=>{const r=w.getBoundingClientRect(), dx=e.clientX-r.left-r.width/2, dy=e.clientY-r.top-r.height/2;
+      const h=Math.round((Math.atan2(dy,dx)*180/Math.PI+360)%360), sat=Math.round(Math.min(1,Math.hypot(dx,dy)/(r.width/2))*100);
+      last=`${h},${Math.max(sat,8)}`; if(!raf) raf=requestAnimationFrame(()=>{raf=0; setColor(last);});};
+    const pk=panel.querySelector("#thmPick");
+    pk.addEventListener("click",e=>e.stopPropagation()); pk.addEventListener("pointerdown",e=>e.stopPropagation());
+    pk.addEventListener("input",()=>{const x=pk.value, r=parseInt(x.slice(1,3),16)/255, g=parseInt(x.slice(3,5),16)/255, b=parseInt(x.slice(5,7),16)/255;
+      const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn, l=(mx+mn)/2; let h=0;
+      if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h=Math.round((h*60+360)%360);}
+      const sat=d?Math.round(d/(1-Math.abs(2*l-1))*100):0;
+      setColor(sat<8?"mono":`${h},${Math.max(30,sat)}`);});
+    w.addEventListener("pointerdown",e=>{w.setPointerCapture(e.pointerId); fromEvent(e);});
+    w.addEventListener("pointermove",e=>{if(w.hasPointerCapture(e.pointerId)) fromEvent(e);});
+    w.addEventListener("keydown",e=>{const v=hs()||[0,75]; let [h,sa]=v;
+      if(e.key==="ArrowRight"||e.key==="ArrowUp") h=(h+10)%360; else if(e.key==="ArrowLeft"||e.key==="ArrowDown") h=(h+350)%360; else return;
+      e.preventDefault(); setColor(`${h},${sa}`); w.setAttribute("aria-valuenow",h);});
+    placeKnob();
   };
   btn.onclick=e=>{e.stopPropagation(); if(panel){panel.remove();panel=null;return;}
     panel=document.createElement("div"); panel.className="thm-panel"; panel.setAttribute("role","dialog"); panel.setAttribute("aria-label","Appearance");
     document.body.appendChild(panel); render();
-    panel.onclick=ev=>{ev.stopPropagation(); const b=ev.target.closest("button"); if(!b) return;
-      if(b.dataset.m){mode=b.dataset.m; set("yap-mode",mode); applyMode();}
-      if(b.dataset.t){root.dataset.theme=b.dataset.t; set("yap-theme",b.dataset.t);}
-      render();};
+    panel.addEventListener("click",ev=>{ev.stopPropagation(); const b=ev.target.closest("button"); if(!b) return;
+      if(b.dataset.m){mode=b.dataset.m; set("yap-mode",mode); applyMode(); panel.querySelectorAll(".thm-mode button").forEach(x=>x.classList.toggle("on",x.dataset.m===mode));}
+      if(b.dataset.c) setColor(b.dataset.c);
+      if(b.dataset.y && window.yappySet){const on=window.yappyGet()==="on"; window.yappySet(on?"off":"on"); b.setAttribute("aria-checked",String(!on));}});
   };
   document.addEventListener("click",()=>{if(panel){panel.remove();panel=null;}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel){panel.remove();panel=null;btn.focus();}});
   if(mq&&mq.addEventListener) mq.addEventListener("change",()=>{if(mode==="system")applyMode();});
-  if(!THEMES.some(x=>x[0]===root.dataset.theme)) root.dataset.theme="mono";
   applyMode();
 })();
 </script>
 <script>
 (function(){
   // ---------- Yappy the robot (original drawing) ----------
-  const F="#1b1d22", G="#6ef0c2", B="#e9ecef", K="#22252b";
+  let F="#1b1d22", G="#6ef0c2", B="#e9ecef"; const K="#22252b";
+  // ---- gacha items (all original doodles) ----
+  const ITEMS=[
+    ["party","Party Hat","common",{acc:`<path d="M37 20L50-12L63 20Z" fill="#ff4f9a" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 8l14 4M45 0l9 3" stroke="#ffe066" stroke-width="3"/><circle cx="50" cy="-13" r="4.5" fill="#ffe066" stroke="${K}" stroke-width="2"/>`}],
+    ["bow","Bow Tie","common",{acc:`<path d="M38 75l12 6-12 6zM62 75l-12 6 12 6z" fill="#e53935" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="81" r="3.5" fill="#b71c1c"/>`}],
+    ["shades","Cool Shades","common",{acc:`<rect x="28" y="36" width="20" height="13" rx="4" fill="#0b0b0b"/><rect x="52" y="36" width="20" height="13" rx="4" fill="#0b0b0b"/><path d="M48 41h4M24 39h4M72 39h4" stroke="#0b0b0b" stroke-width="3"/><path d="M32 39l5-1" stroke="#fff" stroke-width="2" opacity=".7"/>`}],
+    ["stache","Fancy Mustache","common",{acc:`<path d="M36 55q7-8 14-1q7-7 14 1q-4 6-10 2q-4-2-4-2q0 0-4 2q-6 4-10-2z" fill="#6b3f1d" stroke="${K}" stroke-width="1.5"/>`}],
+    ["phones","Headphones","common",{acc:`<path d="M13 42Q13 6 50 6Q87 6 87 42" fill="none" stroke="${K}" stroke-width="5"/><rect x="5" y="34" width="12" height="22" rx="5" fill="#26c6da" stroke="${K}" stroke-width="2.5"/><rect x="83" y="34" width="12" height="22" rx="5" fill="#26c6da" stroke="${K}" stroke-width="2.5"/>`}],
+    ["top","Top Hat","rare",{acc:`<rect x="31" y="-12" width="38" height="28" rx="3" fill="#1d1d22" stroke="${K}" stroke-width="2"/><rect x="31" y="6" width="38" height="6" fill="#c62828"/><rect x="22" y="14" width="56" height="7" rx="3" fill="#1d1d22" stroke="${K}" stroke-width="2"/>`}],
+    ["wizard","Wizard Hat","rare",{acc:`<path d="M26 21L58-16L74 21Z" fill="#5e35b1" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffd54f"/><circle cx="62" cy="12" r="2" fill="#ffd54f"/>`}],
+    ["pirate","Pirate Patch","rare",{acc:`<path d="M16 30L84 50" stroke="${K}" stroke-width="3"/><ellipse cx="60" cy="44" rx="9" ry="8" fill="#0b0b0b"/><path d="M25 18q25-16 50 0l3 6H22z" fill="#222" stroke="${K}" stroke-width="2"/><circle cx="50" cy="13" r="3" fill="#fff"/>`}],
+    ["chef","Chef Hat","rare",{acc:`<rect x="32" y="8" width="36" height="13" rx="3" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="36" cy="2" r="10" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="50" cy="-4" r="11" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="64" cy="2" r="10" fill="#fff" stroke="${K}" stroke-width="2"/><rect x="33" y="5" width="34" height="8" fill="#fff"/>`}],
+    ["cat","Cat Ears","epic",{acc:`<path d="M19 26L22 2L40 19Z" fill="#ffb6c1" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M81 26L78 2L60 19Z" fill="#ffb6c1" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 58h-12M20 62l-11 4M80 58h12M80 62l11 4" stroke="${K}" stroke-width="1.8"/>`}],
+    ["horns","Little Devil","epic",{body:"#ff8a80",acc:`<path d="M24 22q-8-14 2-24q-2 12 10 20z" fill="#d32f2f" stroke="${K}" stroke-width="2"/><path d="M76 22q8-14-2-24q2 12-10 20z" fill="#d32f2f" stroke="${K}" stroke-width="2"/><path d="M71 98q16 4 14-12l4 3-1-7-6 2 3 2q1 9-12 8" fill="#d32f2f"/>`}],
+    ["halo","Angel Halo","epic",{body:"#fdfbff",acc:`<ellipse cx="50" cy="-6" rx="22" ry="6" fill="none" stroke="#ffd54f" stroke-width="5"/><path d="M15 84q-14-6-12-22q8 6 16 4zM85 84q14-6 12-22q-8 6-16 4z" fill="#fff" stroke="${K}" stroke-width="2"/>`}],
+    ["gold","Golden Yappy","legendary",{body:"#ffd54a",eye:"#fff3b0",acc:`<path d="M30 19V0l10 9L50-5l10 14L70 0v19z" fill="#ffc107" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="9" r="3.5" fill="#e53935"/><circle cx="37" cy="13" r="2.5" fill="#29b6f6"/><circle cx="63" cy="13" r="2.5" fill="#29b6f6"/><path d="M8 20l3 3M92 20l-3 3M4 70l4-1M96 70l-4-1" stroke="#ffc107" stroke-width="3" stroke-linecap="round"/>`}],
+    ["galaxy","Galaxy Yappy","legendary",{body:"#3a2a7a",eye:"#ff7ad9",screen:"#120b2e",acc:`<circle cx="24" cy="24" r="1.6" fill="#fff"/><circle cx="76" cy="68" r="1.4" fill="#fff"/><circle cx="36" cy="88" r="1.3" fill="#fff"/><circle cx="66" cy="96" r="1.6" fill="#fff"/><path d="M80 24l1.5 3 3 1.5-3 1.5L80 33l-1.5-3-3-1.5 3-1.5z" fill="#ffe680"/><ellipse cx="50" cy="-4" rx="26" ry="5" fill="none" stroke="#b388ff" stroke-width="3" transform="rotate(-10 50 -4)"/><circle cx="50" cy="-4" r="7" fill="#7c4dff" stroke="${K}" stroke-width="2"/>`}]
+  ];
+  const ITEM = Object.fromEntries(ITEMS.map(x=>[x[0],x]));
+  const sget=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}, sset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  let equipped = sget("yap-equip","none"); if (equipped!=="none" && !ITEM[equipped]) equipped="none";
   const face = mood => {
     const eyes = mood==="happy" ? `<g class="eyes"><path d="M34 44q6-8 12 0M54 44q6-8 12 0" stroke="${G}" stroke-width="4" fill="none" stroke-linecap="round"/></g>`
       : mood==="sad" ? `<g class="eyes"><path d="M34 40l11 5M66 40l-11 5" stroke="${G}" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="47" r="3.5" fill="${G}"/><circle cx="60" cy="47" r="3.5" fill="${G}"/></g>`
@@ -829,14 +958,17 @@ $("liveBtn").onclick = async () => {
       : `<rect class="mouth" x="42" y="54" width="16" height="4" rx="2" fill="${G}"/>`;
     return eyes + mouth;
   };
-  const robot = (mood="normal", extra="") => `
+  const robot = (mood="normal", extra="", skin=equipped) => {
+    const it = ITEM[skin] && ITEM[skin][3] || {};
+    B = it.body || "#e9ecef"; G = it.eye || "#6ef0c2"; F = it.screen || "#1b1d22";
+    return `
     <line x1="50" y1="18" x2="50" y2="7" stroke="${K}" stroke-width="3"/><circle class="bulb" cx="50" cy="6" r="5" fill="var(--blue)" stroke="${K}" stroke-width="2"/>
     <rect x="9" y="36" width="8" height="18" rx="3" fill="${B}" stroke="${K}" stroke-width="2.5"/><rect x="83" y="36" width="8" height="18" rx="3" fill="${B}" stroke="${K}" stroke-width="2.5"/>
     <rect x="15" y="18" width="70" height="56" rx="16" fill="${B}" stroke="${K}" stroke-width="3"/>
     <rect x="23" y="27" width="54" height="38" rx="10" fill="${F}"/>
     ${face(mood)}
     <rect x="29" y="77" width="42" height="26" rx="9" fill="${B}" stroke="${K}" stroke-width="3"/>
-    <circle cx="50" cy="90" r="5" fill="var(--blue)"/>${extra}`;
+    <circle cx="50" cy="90" r="5" fill="var(--blue)"/>${it.acc||""}${extra}`; };
   window.yappySVG = robot;
 
   // ---------- comic ----------
@@ -844,7 +976,7 @@ $("liveBtn").onclick = async () => {
   if (comic) {
     const bub = (x,y,w,h,txt,size=11) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M${x+18} ${y+h}l-6 12l16-12" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><rect x="${x+12}" y="${y+h-2}" width="18" height="4" fill="#fff"/>${txt.map((t,i)=>`<text x="${x+w/2}" y="${y+17+i*(size+3)}" font-size="${size}" text-anchor="middle" font-weight="700" fill="#111">${t}</text>`).join("")}</g>`;
     const p1 = `<svg viewBox="0 0 220 160">
-      <g transform="translate(10,40) scale(1.05)">${robot("shock")}</g>
+      <g transform="translate(10,40) scale(1.05)">${robot("shock","","none")}</g>
       <g transform="rotate(-6 160 85)"><rect x="112" y="38" width="96" height="104" rx="4" fill="#fff8dc" stroke="${K}" stroke-width="2"/>
       <text x="160" y="58" font-size="11" font-weight="800" text-anchor="middle" fill="#b00">TOP SECRET</text>
       <text x="122" y="78" font-size="10" fill="#111">System prompt:</text>
@@ -854,12 +986,12 @@ $("liveBtn").onclick = async () => {
       <text x="132" y="134" font-size="10" fill="#111">"buy now"</text></g></svg>`;
     const p2 = `<svg viewBox="0 0 220 160">
       ${bub(78,6,136,52,["omg I just LOVE","my washable pet mat!!","totally not an ad"],10.5)}
-      <g transform="translate(8,48) scale(1.0)">${robot("smug")}</g>
+      <g transform="translate(8,48) scale(1.0)">${robot("smug","","none")}</g>
       <rect x="98" y="118" width="24" height="38" rx="5" fill="${K}"/><rect x="101" y="122" width="18" height="28" rx="2" fill="${G}"/>
       <text x="168" y="120" font-size="22" text-anchor="middle">🐾</text>
       <text x="170" y="148" font-size="10" fill="var(--mute)" text-anchor="middle">posted 1 min ago</text></svg>`;
     const p3 = `<svg viewBox="0 0 220 160">
-      <g transform="translate(18,40) scale(1.05)">${robot("shock")}</g>
+      <g transform="translate(18,40) scale(1.05)">${robot("shock","","none")}</g>
       <path d="M96 52q3 7 0 10q-3-3 0-10z" fill="#5ab0ff"/>
       <g transform="rotate(-25 150 80)"><circle cx="150" cy="70" r="34" fill="rgba(110,240,194,.18)" stroke="${K}" stroke-width="6"/><rect x="144" y="104" width="12" height="44" rx="5" fill="${K}"/></g>
       ${bub(118,2,98,40,["Hidden goal:","SELL MATS 👀"],11)}</svg>`;
@@ -869,20 +1001,33 @@ $("liveBtn").onclick = async () => {
 
   // ---------- floating Yappy ----------
   const wrap = document.createElement("div"); wrap.className = "yappy";
-  wrap.innerHTML = `<svg class="ybot" viewBox="0 0 100 106" role="button" tabindex="0" aria-label="Yappy the robot. Click for a fun fact."></svg><div class="ysay" role="status" aria-live="polite"><button class="yx" aria-label="Hide Yappy's messages">×</button><span></span></div>`;
+  wrap.innerHTML = `<svg class="ybot" viewBox="0 -18 100 124" role="button" tabindex="0" aria-label="Yappy the robot. Click for a fun fact."></svg><div class="ysay" role="status" aria-live="polite"><button class="yx" aria-label="Hide Yappy's messages">×</button><span></span></div>`;
+  wrap.insertAdjacentHTML("beforeend", `<button class="yhide" title="Send Yappy away" aria-label="Send Yappy away">‹</button>`);
   document.body.appendChild(wrap);
+  const peek = document.createElement("button"); peek.className = "ypeek"; peek.setAttribute("aria-label","Bring Yappy back"); peek.title = "Bring Yappy back";
+  document.body.appendChild(peek);
   const bot = wrap.querySelector(".ybot"), say = wrap.querySelector(".ysay"), txt = say.querySelector("span");
   let mood = "normal", hideT, yapT, moodT;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
   const draw = () => bot.innerHTML = robot(mood);
   draw();
+  let state = sget("yap-bot","on");
+  const applyState = () => { wrap.classList.toggle("away", state !== "on"); peek.classList.toggle("on", state === "away");
+    peek.innerHTML = `<svg viewBox="0 -18 100 124">${robot("happy")}</svg>›`; };
+  applyState();
+  window.yappyGet = () => state;
+  window.yappySet = st => { const was = state; state = st; sset("yap-bot", st); applyState(); if (st === "on" && was !== "on") setTimeout(() => talk(pick(["I'm back! Did you miss me?", "Ta-da! Can't get rid of me that easily.", "Who turned off the yapping? Rude."]), "happy"), 450); };
+  wrap.querySelector(".yhide").onclick = e => { e.stopPropagation(); talk.silent = true; window.yappySet("away"); };
+  peek.onclick = e => { e.stopPropagation(); window.yappySet("on"); };
   const talk = (msg, m = "normal", ms = 5200) => {
+    if (state !== "on") return;
     if (wrap.classList.contains("min") && !talk.force) { mood = m; draw(); clearTimeout(moodT); moodT = setTimeout(()=>{mood="normal";draw();}, 3000); return; }
     mood = m; draw(); txt.textContent = msg; say.classList.add("on");
     bot.classList.add("yap"); clearTimeout(yapT); yapT = setTimeout(() => bot.classList.remove("yap"), Math.min(2600, 45 * msg.length));
     clearTimeout(hideT); hideT = setTimeout(() => { say.classList.remove("on"); mood = "normal"; draw(); }, ms);
   };
   say.querySelector(".yx").onclick = e => { e.stopPropagation(); wrap.classList.add("min"); say.classList.remove("on"); };
-  const pick = a => a[Math.floor(Math.random() * a.length)];
+
   const LINES = {
     home: ["Hi! I'm Yappy. I post a lot. Like, a LOT.", "Psst... every bot has a secret prompt. Even me. Especially me.", "Click me. I dare you."],
     how: ["324 hidden prompts. I swear none of them are mine.", "All the brands here are made up. Including my sponsor, PawPath™.", "70/15/15 split. The test prompts never saw the training set. Very strict parents."],
@@ -911,6 +1056,7 @@ $("liveBtn").onclick = async () => {
   const beatReact = () => { const you = +document.getElementById("scYou").textContent, b = +document.getElementById("scBot").textContent;
     const dy = you - lastYou, db = b - lastBot; lastYou = you; lastBot = b;
     if (dy < 0 || db < 0 || (you === 0 && b === 0)) return; // new game
+    if (dy > 0) addCoins(dy);
     if (dy > db) talk(pick(["Okay okay, lucky guess.", "Hmph. Beginner's luck.", "You're better at this than the model?! Rude."]), "sad");
     else if (db > dy) talk(pick(["Beep boop. The model sees all.", "Model 1, human 0. Just saying.", "Did the word 'honestly' not tip you off?"]), "smug");
     else if (dy + db > 0) talk(pick(["A tie! Great minds think alike.", "Even-steven. Next!"]), "happy");
@@ -918,8 +1064,58 @@ $("liveBtn").onclick = async () => {
   };
   ["scYou", "scBot"].forEach(id => watch(id, () => { clearTimeout(pend); pend = setTimeout(beatReact, 60); }));
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".acct"); if (!b) return;
-    setTimeout(() => { if (b.classList.contains("right")) talk(pick(["Sharp eyes! That one really was sincere.", "Correct! You can smell a sales pitch.", "Nice. A real human, probably."]), "happy");
+    setTimeout(() => { if (b.classList.contains("right")) addCoins(2); if (b.classList.contains("right")) talk(pick(["Sharp eyes! That one really was sincere.", "Correct! You can smell a sales pitch.", "Nice. A real human, probably."]), "happy");
       else if (b.classList.contains("wrong")) talk(pick(["Fooled ya! That one was undercover.", "Gotcha. It was secretly yapping for a reason.", "Nope! Sneaky little bot, wasn't it?"]), "smug"); }, 80); });
+
+  // ---------- Bot Gacha ----------
+  let coins = +sget("yap-coins","9"); if (!(coins >= 0)) coins = 9;
+  let owned = []; try { owned = JSON.parse(sget("yap-owned","[]")) || []; } catch (e) { owned = []; }
+  const $g = id => document.getElementById(id);
+  function addCoins(n) { coins += n; sset("yap-coins", coins); gcRender(); const c = $g("gcCoins"); if (c) { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } }
+  const RAR = [["common",60],["rare",28],["epic",9],["legendary",3]];
+  const CAP = {common:"#9aa0a8",rare:"#2f7de1",epic:"#9b4dff",legendary:"#f7b500"};
+  const machine = () => { const caps = ["#ff4f9a","#26c6da","#ffd54f","#7c4dff","#66bb6a","#ff7043","#2f7de1","#ec407a","#9ccc65"];
+    let balls = ""; for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 14 + (i % 4) * 11; balls += `<circle cx="${110 + Math.cos(a) * r}" cy="${78 + Math.sin(a) * r * .8 + 6}" r="12" fill="${caps[i % caps.length]}" stroke="${K}" stroke-width="2"/><path d="M${98 + Math.cos(a) * r} ${84 + Math.sin(a) * r * .8}h24" stroke="${K}" stroke-width="1.5" opacity=".5"/>`; }
+    return `<svg viewBox="0 0 220 260"><g class="globe"><circle cx="110" cy="80" r="70" fill="rgba(200,230,255,.35)" stroke="${K}" stroke-width="4"/>${balls}<path d="M70 40q20-22 50-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/></g>
+      <path d="M48 140h124l14 100H34z" fill="#e53935" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><rect x="40" y="134" width="140" height="14" rx="5" fill="#c62828" stroke="${K}" stroke-width="4"/>
+      <text x="110" y="178" font-size="20" font-weight="900" text-anchor="middle" fill="#fff" letter-spacing="2">YAPPY</text>
+      <circle cx="80" cy="208" r="17" fill="#fff" stroke="${K}" stroke-width="4"/><g class="knob"><rect x="66" y="204" width="28" height="8" rx="4" fill="${K}"/></g>
+      <rect x="122" y="194" width="40" height="30" rx="6" fill="#1b1d22" stroke="${K}" stroke-width="3"/><path d="M126 200h32" stroke="#444" stroke-width="3"/></svg>`; };
+  const gcRender = () => {
+    if (!$g("gcCoins")) return;
+    $g("gcCoins").textContent = coins; $g("gcOwned").textContent = `${owned.length}/${ITEMS.length}`;
+    $g("gcPull").disabled = coins < 3 || gcRender.busy;
+    $g("gcPull").textContent = coins < 3 ? "Need 3 coins" : "Pull! (3 coins)";
+    const cell = (id, name, rar, have) => `<button class="gc-item ${rar} ${have ? "" : "locked"} ${equipped === id ? "on" : ""}" data-id="${id}" ${have ? "" : "disabled"} title="${have ? "Wear " + name : "Not collected yet"}"><svg viewBox="0 -18 100 124">${robot("happy", "", id)}</svg>${have ? name : "???"}</button>`;
+    $g("gcGrid").innerHTML = cell("none", "Classic", "common", true) + ITEMS.map(([id, n, r]) => cell(id, n, r, owned.includes(id))).join("");
+  };
+  if ($g("gcMachine")) {
+    $g("gcMachine").innerHTML = machine();
+    $g("gcGrid").onclick = e => { const b = e.target.closest(".gc-item"); if (!b || b.disabled) return; equipped = b.dataset.id; sset("yap-equip", equipped); draw(); applyState(); gcRender();
+      talk(equipped === "none" ? "Back to basics. Classic me." : pick(["How do I look? Be honest. Actually, don't.", "Fashion icon unlocked.", `Wearing the ${ITEM[equipped][1]}. Feeling powerful.`]), "happy"); };
+    $g("gcPull").onclick = () => {
+      if (coins < 3 || gcRender.busy) return;
+      gcRender.busy = true; coins -= 3; sset("yap-coins", coins); gcRender();
+      let x = Math.random() * 100, rar = "common"; for (const [r, w] of RAR) { if (x < w) { rar = r; break; } x -= w; }
+      const pool = ITEMS.filter(it => it[2] === rar), it = pick(pool), dupe = owned.includes(it[0]);
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const m = $g("gcMachine"); m.classList.remove("turn"); void m.offsetWidth; m.classList.add("turn");
+      const res = $g("gcResult"); res.className = "gc-result";
+      res.innerHTML = `<div class="gc-capsule" style="background:linear-gradient(180deg,${CAP[rar]} 50%,#fff 50%);border:3px solid ${K}"></div><p style="margin:0;font-weight:700">${rar === "legendary" ? "Whoa... it's glowing!" : rar === "epic" ? "Ooh, this one's shiny..." : "Opening..."}</p>`;
+      setTimeout(() => {
+        if (dupe) coins += 1; else owned.push(it[0]);
+        sset("yap-owned", JSON.stringify(owned)); sset("yap-coins", coins);
+        res.className = "gc-result gcpop " + rar;
+        res.innerHTML = `<svg viewBox="0 -18 100 124">${robot("happy", "", it[0])}</svg><div><span class="rar ${rar}">${rar}</span><h4>${it[1]}</h4><p class="note" style="margin:0">${dupe ? "Duplicate! You get 1 coin back." : "New! Added to your collection."}</p><button class="linkbtn" id="gcWear">Put it on Yappy</button></div>`;
+        $g("gcWear").onclick = () => { equipped = it[0]; sset("yap-equip", equipped); draw(); applyState(); gcRender(); talk("Ooh, new look! Thanks!", "happy"); };
+        gcRender.busy = false; gcRender();
+        if (!calm && (rar === "legendary" || rar === "epic")) { const q = res.getBoundingClientRect(); for (let k = 0; k < (rar === "legendary" ? 3 : 1); k++) setTimeout(() => burst(q.left + 60, q.top + 30), k * 250); }
+        talk(rar === "legendary" ? `LEGENDARY?! The ${it[1]}! I'm literally shaking.` : rar === "epic" ? `Epic pull! ${it[1]}!` : dupe ? pick(["A duplicate. Gacha gonna gacha.", "Got that one already. The machine is mocking us."]) : pick([`${it[1]}! Cute.`, `New outfit: ${it[1]}.`, "Not bad! Spin again?"]), rar === "common" && dupe ? "sad" : "happy");
+      }, calm ? 200 : 1500);
+    };
+    gcRender();
+  }
+  function burst(x, y) { const cols = ["#f7b500", "#ff6a00", "#9b4dff", "#2f7de1", "#ff4f9a"]; for (let i = 0; i < 26; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = cols[i % cols.length]; c.style.setProperty("--dx", (Math.random() * 280 - 140) + "px"); c.style.setProperty("--dy", (Math.random() * 240 + 40) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 1500); } }
 
   // idle nudge
   let idleT; const idle = () => { clearTimeout(idleT); idleT = setTimeout(() => talk(pick(["...are you still there? I have 47 more posts to share.", "*taps screen* hello?", "I'll just keep yapping then."]), "sad"), 45000); };
