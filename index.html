@@ -326,6 +326,14 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 @keyframes ckgold{from{transform:rotate(-12deg) scale(.95)}to{transform:rotate(12deg) scale(1.08)}}
 @media (prefers-reduced-motion: reduce){.ck-cookie svg,.ck-gold,.ck-float{animation:none}}
 
+.ck-reb{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 14%,var(--surface)),var(--surface));border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.ck-reb-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ck-reb b{display:block;font-size:15px}.ck-reb small{display:block;color:var(--mute);font-size:12.5px}
+.ck-reb .gobtn{font-size:13px;padding:8px 14px;white-space:nowrap}
+.ck-x{font-size:11px;font-weight:900;color:var(--blue-d)}
+.ck-fl:disabled .ck-x{color:var(--mute)}
+.ck-cookie.reborn svg{animation:reborn .9s ease}
+@keyframes reborn{0%{transform:scale(1) rotate(0)}40%{transform:scale(.2) rotate(360deg);opacity:.2}100%{transform:scale(1) rotate(720deg)}}
 .ck-flav{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:6px 0 6px}
 .ck-fl{font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 4px;cursor:pointer;transition:transform .15s,border-color .15s}
 .ck-fl:hover:not(:disabled){transform:translateY(-3px)}
@@ -629,6 +637,7 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
           <label>Flavors</label>
           <div class="ck-flav" id="ckFlav"></div>
           <p class="note" id="ckBonus" style="margin:0 0 14px"></p>
+          <div class="ck-reb" id="ckReb"></div>
           <label>Shop</label>
           <div class="ck-shop" id="ckShop"></div>
           <button class="linkbtn" id="ckReset" style="font-size:12px;color:var(--mute)">Reset bakery</button>
@@ -1298,14 +1307,14 @@ $("liveBtn").onclick = async () => {
 
   // ---------- Cookie Clicker ----------
   const FLAVORS = [
-    ["classic","Classic Gear",0,{base:"#d9a05b",edge:"#b8763a",chip:"#4a2a14"}],
-    ["choc","Choco Circuit",300,{base:"#6d4226",edge:"#4a2a14",chip:"#f3e5d0"}],
-    ["straw","Strawberry Servo",1500,{base:"#f8a5c2",edge:"#e0708f",chip:"#c2185b",top:"seeds"}],
-    ["matcha","Matcha Microchip",6000,{base:"#a5c98a",edge:"#6f9a52",chip:"#fffde7"}],
-    ["sprinkle","Sprinkle Sprocket",25000,{base:"#fbe3c4",edge:"#e0b98a",chip:null,top:"sprinkles"}],
-    ["cream","Binary Cream",100000,{base:"#2b2b2b",edge:"#111",chip:null,top:"cream"}],
-    ["galaxy","Cosmic Core",500000,{base:"#2a1b5e",edge:"#120b2e",chip:"#ff7ad9",top:"stars"}],
-    ["pizza","Pizza.exe",2500000,{base:"#f4c26b",edge:"#c97f2b",chip:null,top:"pizza"}]
+    ["classic","Classic Gear",0,{base:"#d9a05b",edge:"#b8763a",chip:"#4a2a14"},1],
+    ["choc","Choco Circuit",300,{base:"#6d4226",edge:"#4a2a14",chip:"#f3e5d0"},1.5],
+    ["straw","Strawberry Servo",1500,{base:"#f8a5c2",edge:"#e0708f",chip:"#c2185b",top:"seeds"},2],
+    ["matcha","Matcha Microchip",6000,{base:"#a5c98a",edge:"#6f9a52",chip:"#fffde7"},3],
+    ["sprinkle","Sprinkle Sprocket",25000,{base:"#fbe3c4",edge:"#e0b98a",chip:null,top:"sprinkles"},5],
+    ["cream","Binary Cream",100000,{base:"#2b2b2b",edge:"#111",chip:null,top:"cream"},8],
+    ["galaxy","Cosmic Core",500000,{base:"#2a1b5e",edge:"#120b2e",chip:"#ff7ad9",top:"stars"},13],
+    ["pizza","Pizza.exe",2500000,{base:"#f4c26b",edge:"#c97f2b",chip:null,top:"pizza"},21]
   ];
   const cookieSVG = (gold=false, flav) => {
     const F0 = (FLAVORS.find(f=>f[0]===flav)||FLAVORS[0])[3];
@@ -1334,9 +1343,15 @@ $("liveBtn").onclick = async () => {
     ["portal", "🧠", "AI Bake Model", "+700 cookies per second. Trained on 1B recipes", 250000, 700]
   ];
   let ck = { n: 0, total: 0, own: {} }; try { ck = Object.assign(ck, JSON.parse(sget("yap-cookies", "{}"))); } catch (e) {}
+  ck.life = Math.max(ck.life || 0, ck.total || 0); ck.cores = ck.cores || 0; ck.reb = ck.reb || 0;
+  // rebirth: cores earned from this run's baking; each core = +25% forever
+  const coresFor = t => Math.floor(Math.sqrt(t / 5000));
+  const newCores = () => Math.max(0, coresFor(ck.total) - 0);
   const cost = it => Math.ceil(it[4] * Math.pow(it[6] === "click" ? 3 : 1.15, ck.own[it[0]] || 0));
-  const unlockedFl = () => FLAVORS.filter(f => (ck.total || 0) >= f[2]);
-  const bonus = () => 1 + 0.1 * (unlockedFl().length - 1);
+  const unlockedFl = () => FLAVORS.filter(f => (ck.life || 0) >= f[2]);
+  const flMult = () => (FLAVORS.find(f => f[0] === ck.flavor) || FLAVORS[0])[4];
+  const coreMult = () => 1 + 0.25 * (ck.cores || 0);
+  const bonus = () => flMult() * coreMult();
   const perClick = () => Math.pow(2, ck.own.finger || 0) * bonus();
   const cps = () => SHOP.reduce((a, it) => a + (it[6] ? 0 : it[5] * (ck.own[it[0]] || 0)), 0) * bonus();
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e4 ? (n / 1e3).toFixed(1) + "k" : Math.floor(n).toLocaleString();
@@ -1347,6 +1362,10 @@ $("liveBtn").onclick = async () => {
   const maxCoins = () => { let n = 0, t = 0, b = ck.bought || 0; while (n < 5000) { const p = coinPrice(b + n); if (t + p > ck.n) break; t += p; n++; } return n; };
   const ckRender = () => {
     if (!$g("ckCount")) return;
+    if ($g("ckReb")) { const c = newCores(), nxt = Math.pow(coresFor(ck.total) + 1, 2) * 5000;
+      $g("ckReb").innerHTML = `<div class="ck-reb-top"><div><b>♻️ Rebirth</b><small>Rebirths: ${ck.reb} · Cores: ${ck.cores} (+${ck.cores * 25}% baking)</small></div>
+        <button class="btn solid gobtn" id="ckRebBtn" ${c < 1 ? "disabled" : ""}>${c < 1 ? "Rebirth" : `Rebirth for +${c} core${c > 1 ? "s" : ""}`}</button></div>
+        <small>${c < 1 ? `Bake ${fmt(Math.max(0, 5000 - ck.total))} more cookies this run to earn ${ck.cores ? "another" : "your first"} core.` : `Next core at ${fmt(nxt)} cookies this run. Rebirth resets cookies and shop, keeps flavors, and gives 3 coins per core.`}</small>`; }
     $g("ckCount").textContent = fmt(ck.n); $g("ckCps").textContent = cps() < 10 ? cps().toFixed(1) : fmt(cps());
     $g("ckCoins").textContent = coins; $g("ckPer").textContent = `+${perClick() < 10 ? +perClick().toFixed(1) : fmt(perClick())} per click`;
     const p1 = coinPrice(ck.bought || 0), p10 = priceFor(10), mx = maxCoins();
@@ -1359,9 +1378,9 @@ $("liveBtn").onclick = async () => {
   };
   if ($g("ckCookie")) {
     let shownFl = -1;
-    const flRender = () => { const un = unlockedFl().length; if (!FLAVORS.find(f => f[0] === ck.flavor && ck.total >= f[2])) ck.flavor = "classic";
-      $g("ckFlav").innerHTML = FLAVORS.map(f => { const ok = ck.total >= f[2]; return `<button class="ck-fl ${ck.flavor === f[0] ? "on" : ""}" data-f="${f[0]}" ${ok ? "" : "disabled"} title="${ok ? f[1] : "Unlocks at " + fmt(f[2]) + " cookies baked"}"><span class="ck-mini">${cookieSVG(false, f[0])}</span>${ok ? f[1] : fmt(f[2])}</button>`; }).join("");
-      $g("ckBonus").textContent = `Flavor bonus: +${Math.round((bonus() - 1) * 100)}% (each unlocked flavor adds 10%)`;
+    const flRender = () => { const un = unlockedFl().length; if (!FLAVORS.find(f => f[0] === ck.flavor && ck.life >= f[2])) ck.flavor = "classic";
+      $g("ckFlav").innerHTML = FLAVORS.map(f => { const ok = ck.life >= f[2]; return `<button class="ck-fl ${ck.flavor === f[0] ? "on" : ""}" data-f="${f[0]}" ${ok ? "" : "disabled"} title="${ok ? f[1] + ": ×" + f[4] + " baking" : "Unlocks at " + fmt(f[2]) + " cookies baked (all time)"}"><span class="ck-mini">${cookieSVG(false, f[0])}</span>${ok ? f[1] : fmt(f[2])}<span class="ck-x">×${f[4]}</span></button>`; }).join("");
+      $g("ckBonus").textContent = `Each gear bakes differently: ${(FLAVORS.find(f => f[0] === ck.flavor) || FLAVORS[0])[1]} gives ×${flMult()}. Flavors unlock by all-time cookies and stay unlocked after rebirth.`;
       $g("ckCookie").innerHTML = cookieSVG(false, ck.flavor); shownFl = un; };
     flRender();
     $g("ckFlav").onclick = e => { const b = e.target.closest(".ck-fl"); if (!b || b.disabled) return; ck.flavor = b.dataset.f; ckSave(); flRender(); };
@@ -1369,8 +1388,8 @@ $("liveBtn").onclick = async () => {
     const floatAt = (x, y, t) => { const f = document.createElement("div"); f.className = "ck-float"; f.textContent = t; f.style.left = (x - 12) + "px"; f.style.top = (y - 20) + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000); };
     const crumbs = (x, y) => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; for (let i = 0; i < 5; i++) { const c = document.createElement("i"); c.className = "ck-crumb"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.setProperty("--dx", (Math.random() * 80 - 40) + "px"); c.style.setProperty("--dy", (Math.random() * 60 + 30) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 800); } };
     let milestones = [100, 1000, 10000, 100000, 1000000];
-    const gain = n => { ck.n += n; ck.total += n;
-      if (unlockedFl().length !== shownFl && shownFl !== -1) { const nf = unlockedFl().slice(-1)[0]; flRender(); talk(`New flavor unlocked: ${nf[1]}! Baking is now ${Math.round((bonus() - 1) * 100)}% faster.`, "happy"); }
+    const gain = n => { ck.n += n; ck.total += n; ck.life += n;
+      if (unlockedFl().length !== shownFl && shownFl !== -1) { const nf = unlockedFl().slice(-1)[0]; flRender(); talk(`New gear unlocked: ${nf[1]}! Switch to it for ×${nf[4]} baking.`, "happy"); }
       if (milestones.length && ck.total >= milestones[0]) { const m = milestones.shift(); talk(pick([`${fmt(m)} cookies baked! I'm so proud. And hungry.`, `${fmt(m)} cookies! Can bots eat cookies? Asking for me.`, `Milestone: ${fmt(m)} cookies. The model could never.`]), "happy"); } };
     milestones = milestones.filter(m => m > ck.total);
     $g("ckCookie").addEventListener("click", e => { const p = perClick(); gain(p); const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
@@ -1385,7 +1404,13 @@ $("liveBtn").onclick = async () => {
       const b = $g(want === "max" ? "ckTradeAll" : want === 10 ? "ckTrade10" : want === 3 ? "ckTrade3" : "ckTrade").getBoundingClientRect(); floatAt(b.left + b.width / 2, b.top, `+${k} 🪙`); ckRender();
       if (k >= 10) talk(`+${k} coins! Go spend them in the Bot Gacha.`, "happy"); };
     $g("ckTrade").onclick = () => trade(1); $g("ckTrade3").onclick = () => trade(3); $g("ckTrade10").onclick = () => trade(10); $g("ckTradeAll").onclick = () => trade("max");
-    $g("ckReset").onclick = () => { if (!confirm("Reset your bakery? Your cookies, flavors and shop items will be deleted. Coins stay.")) return; ck = { n: 0, total: 0, own: {} }; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); flRender(); ckRender(); };
+    $g("ckReset").onclick = () => { if (!confirm("Wipe your whole bakery? Cookies, shop items, flavors, rebirths and cores will all be deleted. Coins stay.")) return; ck = { n: 0, total: 0, life: 0, own: {}, cores: 0, reb: 0, bought: ck.bought || 0 }; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); flRender(); ckRender(); };
+    $g("ckReb").onclick = e => { if (!e.target.closest("#ckRebBtn")) return; const c = newCores(); if (c < 1) return;
+      if (!confirm(`Rebirth now?\n\nYou lose: your ${fmt(ck.n)} cookies and all shop items.\nYou keep: unlocked flavors, Yap Coins and your outfits.\nYou gain: ${c} rebirth core${c > 1 ? "s" : ""} (+${c * 25}% baking forever) and ${c * 3} Yap Coins.`)) return;
+      ck.cores += c; ck.reb += 1; ck.n = 0; ck.total = 0; ck.own = {}; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); addCoins(c * 3); flRender(); ckRender();
+      const q = $g("ckCookie").getBoundingClientRect(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) for (let k = 0; k < 3; k++) setTimeout(() => burst(q.left + q.width / 2, q.top + q.height / 2), k * 200);
+      const c2 = $g("ckCookie"); c2.classList.remove("reborn"); void c2.offsetWidth; c2.classList.add("reborn");
+      talk(pick([`REBIRTH #${ck.reb}! +${c} cores. I feel... upgraded.`, `Rebooting factory... Done! Now ${Math.round((coreMult() - 1) * 100)}% stronger.`, `Rebirth complete. New firmware, same Yappy.`]), "happy"); };
     // passive baking (also counts while the tab is open on another page)
     let lastT = performance.now(), saveT = 0;
     setInterval(() => { const now = performance.now(), dt = (now - lastT) / 1000; lastT = now; const r = cps(); if (r > 0) { gain(r * dt); if ((saveT += dt) > 3) { saveT = 0; ckSave(); } } if (!$g("gCookie").hidden) ckRender(); }, 200);
