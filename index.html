@@ -1356,8 +1356,8 @@ $("liveBtn").onclick = async () => {
   const cps = () => SHOP.reduce((a, it) => a + (it[6] ? 0 : it[5] * (ck.own[it[0]] || 0)), 0) * bonus();
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e4 ? (n / 1e3).toFixed(1) + "k" : Math.floor(n).toLocaleString();
   const ckSave = () => sset("yap-cookies", JSON.stringify(ck));
-  // exchange rate scales: every coin bought with cookies makes the next one 6% pricier
-  const coinPrice = k => Math.round(20 * Math.pow(1.06, k));
+  // exchange rate scales: every coin bought with cookies makes the next one 3% pricier
+  const coinPrice = k => Math.max(10, Math.round(10 * Math.pow(1.03, k)));
   const priceFor = (n, from = ck.bought || 0) => { let t = 0; for (let i = 0; i < n; i++) t += coinPrice(from + i); return t; };
   const maxCoins = () => { let n = 0, t = 0, b = ck.bought || 0; while (n < 5000) { const p = coinPrice(b + n); if (t + p > ck.n) break; t += p; n++; } return n; };
   const ckRender = () => {
@@ -1373,7 +1373,7 @@ $("liveBtn").onclick = async () => {
     $g("ckTrade").disabled = ck.n < p1; $g("ckTrade10").disabled = ck.n < p10; $g("ckTradeAll").disabled = mx < 1;
     $g("ckTrade").textContent = `Buy 1 · ${fmt(p1)} 🍪`; $g("ckTrade10").textContent = `Buy 10 · ${fmt(p10)} 🍪`;
     $g("ckTradeAll").textContent = mx ? `Buy as many as I can (${mx})` : "Buy as many as I can";
-    $g("ckRate").innerHTML = `Next coin costs <b>${fmt(p1)}</b> cookies. Price goes up 6% per coin bought.`;
+    $g("ckRate").innerHTML = `Next coin costs <b>${fmt(p1)}</b> cookies. Price goes up 3% per coin bought.`;
     [...$g("ckShop").children].forEach(b => { const it = SHOP.find(x => x[0] === b.dataset.id); b.disabled = ck.n < cost(it); b.querySelector(".cst").textContent = fmt(cost(it)) + " 🍪"; b.querySelector(".own").textContent = ck.own[it[0]] || ""; });
   };
   if ($g("ckCookie")) {
