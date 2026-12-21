@@ -1617,7 +1617,7 @@ $("liveBtn").onclick = async () => {
   disc(0, -.42, .33, .12, 160, 3);                       // chest light
   box(-.62, -.42, 0, .12, .5, .16, 90, 0); box(.62, -.42, 0, .12, .5, .16, 90, 0); // arms
   const N = P.length, ox = new Float32Array(N), oy = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N);
-  const sx = new Float32Array(N), sy = new Float32Array(N), sz = new Float32Array(N);
+  const sx = new Float32Array(N), sy = new Float32Array(N), sz = new Float32Array(N), air = new Float32Array(N);
   let W = 0, H = 0, dpr = 1, mx = -1e4, my = -1e4, rot = 0, tilt = 0, clock = 0, running = false, visible = true;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   const col = () => { const cs = getComputedStyle(document.documentElement); return [cs.getPropertyValue("--ink").trim() || "#111", "#1b1d22", "#ffcf4a", cs.getPropertyValue("--blue").trim() || "#111"]; };
@@ -1643,12 +1643,24 @@ $("liveBtn").onclick = async () => {
       const WR = down ? 210 : 180;
       if (d2 < WR * WR && gust > .15) { // a gust from the moving cursor: push along its path, with a swirl
         const fall = (1 - Math.sqrt(d2) / WR) * (down ? 1.4 : 1), n = Math.sin(i * 12.9898 + clock * .15) * .5;
-        vx[i] += (wvx * .95 + -dy * .02 * n) * fall + (Math.random() - .5) * 1.2 * fall;
-        vy[i] += (wvy * .95 + dx * .02 * n) * fall + (Math.random() - .5) * 1.2 * fall - .15 * fall;
+        vx[i] += (wvx * .3 + -dy * .012 * n) * fall + (Math.random() - .5) * 1.2 * fall;
+        vy[i] += (wvy * .3 + dx * .012 * n) * fall + (Math.random() - .5) * 1.2 * fall - .15 * fall;
+        const vm = Math.hypot(vx[i], vy[i]), cap = down ? 12 : 7; if (vm > cap) { vx[i] *= cap / vm; vy[i] *= cap / vm; }
+        air[i] = Math.max(air[i], 14 + fall * 22 + (i % 11));   // ride the gust for a moment before drifting home
       } else if (d2 < 60 * 60) { const d = Math.sqrt(d2) || 1, f = (60 - d) / 60 * 1.4; vx[i] += dx / d * f; vy[i] += dy / d * f; }
-      const far = Math.abs(ox[i]) + Math.abs(oy[i]);
-      if (jello) { vx[i] += -ox[i] * .05; vy[i] += -oy[i] * .05; vx[i] *= .955; vy[i] *= .955; } // bouncy: overshoots and wobbles
-      else { const k = far > 40 ? .012 : .035; vx[i] += -ox[i] * k + (far > 40 ? Math.sin(clock * .05 + i) * .08 : 0); vy[i] += -oy[i] * k; vx[i] *= .9; vy[i] *= .9; }
+      if (air[i] > 0) { air[i]--; vx[i] *= .93; vy[i] *= .93; vy[i] -= .02; ox[i] += vx[i]; oy[i] += vy[i]; sx[i] = bx + ox[i]; sy[i] = by + oy[i]; sz[i] = z2; continue; }
+      // return home on a breeze: steer toward home at a gentle capped speed with a swirl, easing in (no spring, no overshoot)
+      const dist = Math.hypot(ox[i], oy[i]);
+      if (dist > .3) {
+        const lag = .55 + ((i * 7919) % 100) / 220;               // some particles ride the breeze home later than others
+        const sp = Math.min(dist * .05, 5.5) * lag;
+        const hx = -ox[i] / dist, hy = -oy[i] / dist;
+        const swirl = Math.min(1, dist / 120) * Math.sin(clock * .03 + i * .37);   // sideways sway, fades as they arrive
+        const tx = (hx - hy * swirl * .8) * sp, ty = (hy + hx * swirl * .8) * sp - Math.min(.4, dist * .004);
+        const ease = Math.abs(vx[i]) + Math.abs(vy[i]) > 6 ? .03 : .07; // let a fresh gust carry them first
+        vx[i] += (tx - vx[i]) * ease; vy[i] += (ty - vy[i]) * ease;
+        if (dist < 1.5) { ox[i] *= .8; oy[i] *= .8; }
+      } else { ox[i] = oy[i] = vx[i] = vy[i] = 0; }
       ox[i] += vx[i]; oy[i] += vy[i];
       sx[i] = bx + ox[i]; sy[i] = by + oy[i]; sz[i] = z2; }
     if (tex === "glow") {
