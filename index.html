@@ -440,7 +440,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
     <div>
       <h2>Meet Yappy in 3D</h2>
       <p class="lead">Our mascot, built from thousands of particles. Move your mouse through him and his particles blow away like wind, then drift back home. A bit like a bot's hidden prompt: break it apart and the shape is still in there.</p>
-      <p class="note"><b>Move your mouse through Yappy</b> like a gust of wind. The faster you move, the further his particles blow. <b>Drag</b> to spin him around, <b>scroll</b> (or pinch) to zoom, and use the buttons in the corner. Each texture has its own feel: Dots diffuse like smoke, Glow floats like embers, Matrix snaps back, Pixel is stiff, and Jello wobbles as one body (click to poke it).</p>
+      <p class="note"><b>Move your mouse through Yappy</b> like a gust of wind. The faster you move, the further his particles blow. <b>Drag</b> to spin him around, <b>scroll</b> (or pinch) to zoom, and use the buttons in the corner. Each texture has its own feel: Dots diffuse like smoke, Glow floats like embers, Matrix snaps back, Pixel is stiff, and Jello is a real wobbly blob: <b>grab it and pull</b>, then let go.</p>
       <label style="margin-top:14px">Texture</label>
       <div class="seg" id="p3dTex"><button data-t="dots" class="on">Dots</button><button data-t="glow">Glow</button><button data-t="rainbow">Rainbow</button><button data-t="matrix">Matrix</button><button data-t="pixel">Pixel</button><button data-t="sketch">Sketch</button><button data-t="jello">Jello</button></div>
       <p class="note" id="p3dFeel" style="margin-top:8px">Feel: breezy</p>
@@ -1649,11 +1649,12 @@ $("liveBtn").onclick = async () => {
       const nx = c * cw + gX[k], ny = r * ch + gY[k], dx = nx - mx, dy = ny - my, d2 = dx * dx + dy * dy;
       if (gust > .15 && d2 < 150 * 150) { const f = 1 - Math.sqrt(d2) / 150; gVX[k] += wvx * .3 * f; gVY[k] += wvy * .3 * f; }
       gVX[k] *= .955; gVY[k] *= .955; }
-    for (let k = 0; k < GC * GR; k++) { gX[k] += gVX[k]; gY[k] += gVY[k]; const m = Math.hypot(gX[k], gY[k]); if (m > 90) { gX[k] *= 90 / m; gY[k] *= 90 / m; } }
+    for (let k = 0; k < GC * GR; k++) { gX[k] += gVX[k]; gY[k] += gVY[k]; const m = Math.hypot(gX[k], gY[k]); if (m > 170) { gX[k] *= 170 / m; gY[k] *= 170 / m; } }
   };
   const jelloAt = (x, y) => { const fx = Math.max(0, Math.min(GC - 1.001, x / W * (GC - 1))), fy = Math.max(0, Math.min(GR - 1.001, y / H * (GR - 1)));
     const c = fx | 0, r = fy | 0, u = fx - c, v = fy - r, k = r * GC + c;
     return [(gX[k] * (1 - u) + gX[k + 1] * u) * (1 - v) + (gX[k + GC] * (1 - u) + gX[k + GC + 1] * u) * v, (gY[k] * (1 - u) + gY[k + 1] * u) * (1 - v) + (gY[k + GC] * (1 - u) + gY[k + GC + 1] * u) * v]; };
+  let grab = null, gx0 = 0, gy0 = 0;
   let userView = false, uYaw = 0, uPitch = 0, zoom = 1, zTarget = 1;
   let tex = "dots", jello = false, down = false, wvx = 0, wvy = 0, gust = 0, lx = 0, ly = 0;
   const glowSprite = (() => { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"), gr = g.createRadialGradient(8, 8, 0, 8, 8, 8);
@@ -1662,6 +1663,7 @@ $("liveBtn").onclick = async () => {
     g.drawImage(glowSprite, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = colr; g.fillRect(0, 0, 16, 16); return (tinted[colr] = c); };
   const GLOW = ["#7fd3ff", "#2a6cff", "#ffcf4a", "#ff5ad1"];
   const off = document.createElement("canvas"), octx = off.getContext("2d");
+  const blurC = document.createElement("canvas"), bctx = blurC.getContext("2d", { willReadFrequently: true }), layC = document.createElement("canvas"), lctx = layC.getContext("2d");
   const frame = () => {
     if (!running) return;
     wvx *= .9; wvy *= .9; gust = Math.hypot(wvx, wvy);
@@ -1670,7 +1672,7 @@ $("liveBtn").onclick = async () => {
     else { const target = (calm ? 0 : Math.sin(clock * .012) * .55) + (mx > -1e3 ? (mx / W - .5) * .9 : 0);
       rot += (target - rot) * .06; tilt += ((my > -1e3 ? (my / H - .5) * .45 : 0) - tilt) * .05; }
     zoom += (zTarget - zoom) * .15;
-    if (jello && !down) jelloStep();
+    if (jello) { if (grab) { const keep = grab.map(g => [g[0], gX[g[0]], gY[g[0]]]); jelloStep(); keep.forEach(([k, x, y]) => { gX[k] = x; gY[k] = y; gVX[k] = gVY[k] = 0; }); } else jelloStep(); }
     const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt), sc = Math.min(W, H) * .3 * zoom, cx = W / 2, cy = H / 2 + 24 * zoom;
     ctx.clearRect(0, 0, W, H);
     for (let i = 0; i < N; i++) { const p = P[i]; let x = p[0] * cr + p[2] * sr, z = -p[0] * sr + p[2] * cr, y = p[1];
@@ -1717,15 +1719,23 @@ $("liveBtn").onclick = async () => {
       for (let t = 0; t < 4; t++) { ctx.fillStyle = GLOW[t]; for (let i = 0; i < N; i++) { if (P[i][3] !== t) continue; ctx.globalAlpha = t ? .95 : Math.max(.1, .3 + sz[i] * .3); ctx.fillRect(sx[i] - .75, sy[i] - .75, 1.5, 1.5); } }
       ctx.globalCompositeOperation = "source-over";
     } else if (tex === "jello") {
-      // soft gummy blobs: blurred low-res layer + glossy highlights, plus a gentle squash-and-stretch wobble
-      const q = 3, ow = Math.ceil(W / q), oh = Math.ceil(H / q); if (off.width !== ow || off.height !== oh) { off.width = ow; off.height = oh; }
-      octx.clearRect(0, 0, ow, oh); const JC = ["#ff3b6b", "#7a0f2a", "#ffe36e", "#5fe3ff"];
-      for (let t = 0; t < 4; t++) { octx.fillStyle = JC[t]; octx.globalAlpha = t === 0 ? .55 : .9; for (let i = 0; i < N; i += t ? 1 : 2) { if (P[i][3] !== t) continue; octx.fillRect(sx[i] / q - .5, sy[i] / q - .5, 1.6, 1.6); } }
+      // a real blob: splat each part into a small buffer, blur it, then threshold into a solid glossy shape
+      const q = 3, ow = Math.ceil(W / q), oh = Math.ceil(H / q);
+      if (off.width !== ow || off.height !== oh) { off.width = ow; off.height = oh; blurC.width = ow; blurC.height = oh; layC.width = ow; layC.height = oh; }
+      const JC = [[255, 46, 99], [120, 8, 40], [255, 222, 92], [80, 220, 255]], CUT = [95, 110, 120, 120];
       let energy = 0; for (let k = 0; k < GC * GR; k += 7) energy += Math.abs(gVX[k]) + Math.abs(gVY[k]);
       const wob = Math.sin(clock * .21) * Math.min(.08, .012 + energy * .0025);
-      ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + wob, 1 - wob); ctx.translate(-W / 2, -H / 2);
-      ctx.filter = "blur(5px)"; ctx.globalAlpha = .85; ctx.drawImage(off, 0, 0, W, H); ctx.filter = "blur(1.5px)"; ctx.globalAlpha = .9; ctx.drawImage(off, 0, 0, W, H); ctx.filter = "none";
-      ctx.globalAlpha = .55; ctx.fillStyle = "#fff"; for (let i = 0; i < N; i += 9) { if (P[i][3] !== 0 || sz[i] < .2) continue; ctx.fillRect(sx[i] - 1.5, sy[i] - 1.5, 2, 2); }
+      ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + wob, 1 - wob); ctx.translate(-W / 2, -H / 2); ctx.imageSmoothingEnabled = true;
+      for (let t = 0; t < 4; t++) {
+        octx.clearRect(0, 0, ow, oh); octx.fillStyle = "#fff"; const st = t ? 1 : 2, r = t ? 1.5 : 2.6;
+        for (let i = 0; i < N; i += st) { if (P[i][3] !== t || (t === 0 && sz[i] < -.6)) continue; octx.fillRect(sx[i] / q - r / 2, sy[i] / q - r / 2, r, r); }
+        bctx.clearRect(0, 0, ow, oh); bctx.filter = t ? "blur(1.3px)" : "blur(2.8px)"; bctx.drawImage(off, 0, 0); bctx.filter = "none";
+        const src = bctx.getImageData(0, 0, ow, oh), a = src.data, out = lctx.createImageData(ow, oh), o = out.data, [cr, cg, cb] = JC[t], cut = CUT[t];
+        for (let y = 0; y < oh; y++) for (let x = 0; x < ow; x++) { const p = (y * ow + x) * 4, al = a[p + 3]; if (al < cut) continue;
+          const sh = .72 + .4 * (al / 255), up = y > 3 && x > 3 ? a[((y - 3) * ow + x - 3) * 4 + 3] : 0, rim = al - up;
+          let rr = cr * sh, gg = cg * sh, bb = cb * sh; if (rim > 35) { const w = Math.min(1, rim / 110) * .75; rr += (255 - rr) * w; gg += (255 - gg) * w; bb += (255 - bb) * w; }
+          o[p] = rr; o[p + 1] = gg; o[p + 2] = bb; o[p + 3] = Math.min(255, (al - cut) * 7) * (t === 0 ? .9 : 1); }
+        lctx.putImageData(out, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(layC, 0, 0, W, H); }
       ctx.restore();
     } else if (tex === "rainbow") {
       // bucket particles into 24 hue bands so we only change colour 24 times per frame
@@ -1758,10 +1768,14 @@ $("liveBtn").onclick = async () => {
   const pos = e => { const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; mx = t.clientX - r.left; my = t.clientY - r.top; };
   cv.addEventListener("pointerleave", () => { if (!down) { mx = my = -1e4; wvx = wvy = 0; } });
   const track = e => { const ox0 = mx, oy0 = my; pos(e); if (ox0 <= -1e3) return;
+    if (down && jello && grab) { const ddx = mx - gx0, ddy = my - gy0, L = Math.hypot(ddx, ddy), lim = 200, s2 = L > lim ? lim / L : 1;
+      for (const [k, w, bx0, by0] of grab) { gX[k] = bx0 + ddx * s2 * w; gY[k] = by0 + ddy * s2 * w; gVX[k] = gVY[k] = 0; } return; }
     if (down) { if (!userView) { userView = true; uYaw = rot; uPitch = tilt; } uYaw += (mx - ox0) * .012; uPitch = Math.max(-1.2, Math.min(1.2, uPitch + (my - oy0) * .01)); wvx = wvy = 0; }
     else { wvx = wvx * .55 + (mx - ox0) * .45; wvy = wvy * .55 + (my - oy0) * .45; } };
   cv.addEventListener("pointerdown", e => { down = true; pos(e); wvx = wvy = 0;
-    if (jello) { const cw = W / (GC - 1), ch = H / (GR - 1); for (let k = 0; k < GC * GR; k++) { const dx = (k % GC) * cw - mx, dy = ((k / GC) | 0) * ch - my, d = Math.hypot(dx, dy); if (d < 160) { const f = (1 - d / 160) * 9; gVX[k] += dx / (d || 1) * f; gVY[k] += dy / (d || 1) * f; } } } try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+    if (jello) { const cw = W / (GC - 1), ch = H / (GR - 1); grab = []; gx0 = mx; gy0 = my;
+      for (let k = 0; k < GC * GR; k++) { const dx = (k % GC) * cw + gX[k] - mx, dy = ((k / GC) | 0) * ch + gY[k] - my, d = Math.hypot(dx, dy); if (d < 190) grab.push([k, Math.pow(1 - d / 190, 1.15), gX[k], gY[k]]); }
+      cv.style.cursor = "grabbing"; } try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
   cv.addEventListener("wheel", e => { e.preventDefault(); zTarget = Math.max(.45, Math.min(2.6, zTarget * Math.exp(-e.deltaY * .0015))); }, { passive: false });
   const ctl = document.getElementById("p3dCtl");
   if (ctl) ctl.onclick = e => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a;
@@ -1772,7 +1786,7 @@ $("liveBtn").onclick = async () => {
   let pinch = 0; cv.addEventListener("touchmove", e => { if (e.touches.length === 2) { const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); if (pinch) zTarget = Math.max(.45, Math.min(2.6, zTarget * d / pinch)); pinch = d; } }, { passive: true });
   cv.addEventListener("touchend", () => pinch = 0);
   cv.addEventListener("pointermove", track);
-  const up = () => { down = false; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  const up = () => { down = false; if (grab) { grab = null; cv.style.cursor = ""; } }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? (size(), start()) : stop(); }).observe(cv);
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
   addEventListener("resize", () => { if (running) size(); });
