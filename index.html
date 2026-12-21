@@ -198,7 +198,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
 Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calmer now.</textarea>
         <div style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap">
           <button id="liveBtn" class="btn solid" style="background:var(--blue);color:#fff;border-color:var(--blue);cursor:pointer;font:inherit;font-weight:700">Guess the hidden prompt</button>
-          <span class="note" id="liveStatus">The first run downloads the model (about 420 MB), then your browser keeps it.</span>
+          <span class="note" id="liveStatus">Click into the box to start downloading the model (about 420 MB, a minute or two the first time). After that your browser keeps it.</span>
         </div>
       </div>
       <div>
@@ -355,12 +355,16 @@ async function load() {
     }
   });
 }
+// start downloading as soon as someone clicks into the box, so it is ready by the time they finish typing
+let loading = null;
+const startLoad = () => { if (!loading) { $("liveStatus").textContent = "Loading the model..."; loading = load().then(m => (gen = m)).catch(e => { loading = null; $("liveStatus").textContent = "Download failed: " + e.message; throw e; }); } return loading; };
+$("liveIn").addEventListener("focus", startLoad);
 $("liveBtn").onclick = async () => {
   const lines = $("liveIn").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 10);
   if (!lines.length) { $("liveOut").textContent = "Type at least one post."; return; }
   $("liveBtn").disabled = true;
   try {
-    if (!gen) { $("liveStatus").textContent = "Loading the model..."; gen = await load(); }
+    if (!gen) await startLoad();
     $("liveStatus").textContent = "Thinking...";
     const t0 = performance.now();
     const inputs = tok(lines.join(" || "), { truncation: true, max_length: 768 });
