@@ -197,6 +197,36 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .thm-sw button.on{outline-color:var(--ink)}
 .thm-name{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
 @media print{.thm-btn,.thm-panel{display:none}}
+
+/* ---- Yappy & fun ---- */
+.yappy{position:fixed;left:16px;bottom:14px;z-index:55;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.yappy .ybot{width:78px;height:86px;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:transform .25s;animation:bob 3s ease-in-out infinite}
+.yappy .ybot:hover{transform:scale(1.08) rotate(-4deg)}
+.yappy .ybot.spin{animation:spin .8s ease}
+@keyframes bob{50%{translate:0 -5px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ysay{pointer-events:auto;max-width:250px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.18);margin-bottom:52px;opacity:0;transform:translateY(8px) scale(.95);transform-origin:bottom left;transition:opacity .25s,transform .25s;position:relative}
+.ysay.on{opacity:1;transform:none}
+.ysay .yx{position:absolute;top:2px;right:6px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:14px;padding:0 2px}
+.yappy.min .ysay{display:none}
+.ybot .mouth{transform-box:fill-box;transform-origin:center}
+.ybot.yap .mouth{animation:yapm .14s infinite alternate}
+@keyframes yapm{to{transform:scaleY(3.2)}}
+.ybot .bulb{animation:bulb 1.6s infinite}
+@keyframes bulb{50%{opacity:.35}}
+.ybot .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.comic{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 6px}
+@media (max-width:760px){.comic{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:2.5px solid var(--ink);border-radius:12px;padding:10px 10px 12px;transform:rotate(var(--r,0deg));transition:transform .2s}
+.panel:hover{transform:rotate(0) scale(1.03)}
+.panel svg{width:100%;height:auto;display:block}
+.panel p{margin:6px 4px 0;font-size:14px;font-weight:700;text-align:center}
+.rain{position:fixed;top:-40px;z-index:70;pointer-events:none;font-weight:800;font-size:15px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:3px 9px;animation:rain linear forwards}
+@keyframes rain{to{transform:translateY(110vh) rotate(var(--rot))}}
+@media (max-width:600px){.yappy .ybot{width:56px;height:62px}.ysay{max-width:190px;font-size:13px;margin-bottom:36px}}
+@media (prefers-reduced-motion: reduce){.yappy .ybot,.ybot .eyes,.ybot .bulb,.ybot.yap .mouth,.rain{animation:none!important}}
+@media print{.yappy{display:none}}
 </style>
 <script>
 (function(){var m="system",t="mono";try{m=localStorage.getItem("yap-mode")||m;t=localStorage.getItem("yap-theme")||t;}catch(e){}
@@ -251,6 +281,8 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
       <div class="box">Our inverter reads the posts</div><div class="arr">→</div>
       <div class="box" style="background:var(--card)">Guess at the hidden prompt</div>
     </div>
+    <div class="comic" id="comic"></div>
+    <p class="note" style="text-align:center">Dramatization. No real mats were sold.</p>
   </div>
 </section>
 
@@ -432,7 +464,7 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
 
 
 <footer>
-  <div class="wrap">AIO Winter Camp project by Albert and David · December 2026 · Model: google/flan-t5-base, fine-tuned · Similarity: all-MiniLM-L6-v2</div>
+  <div class="wrap">AIO Winter Camp project by Albert and David · December 2026 · No bots were harmed in the making of this website. A few were exposed. · Model: google/flan-t5-base, fine-tuned · Similarity: all-MiniLM-L6-v2</div>
 </footer>
 
 <script>
@@ -692,7 +724,7 @@ async function load() {
 }
 // start downloading as soon as someone clicks into the box, so it is ready by the time they finish typing
 let loading = null;
-const startLoad = () => { if (!loading) { $("liveStatus").textContent = "Loading the model..."; loading = load().then(m => (gen = m)).catch(e => { loading = null; $("liveStatus").textContent = "Download failed: " + e.message; throw e; }); } return loading; };
+const startLoad = () => { if (!loading) { $("liveStatus").textContent = "Loading the model... (it's big-boned)"; loading = load().then(m => (gen = m)).catch(e => { loading = null; $("liveStatus").textContent = "Download failed: " + e.message; throw e; }); } return loading; };
 $("liveIn").addEventListener("focus", startLoad);
 $("liveBtn").onclick = async () => {
   const lines = $("liveIn").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 10);
@@ -700,7 +732,7 @@ $("liveBtn").onclick = async () => {
   $("liveBtn").disabled = true;
   try {
     if (!gen) await startLoad();
-    $("liveStatus").textContent = "Thinking...";
+    $("liveStatus").textContent = ["Reading between the lines...","Interrogating the posts...","Asking the bot nicely...","Following the money..."][Math.floor(Math.random()*4)];
     const t0 = performance.now();
     const inputs = tok(lines.join(" || "), { truncation: true, max_length: 768 });
     const ids = await gen.generate({ ...inputs, max_new_tokens: 160, no_repeat_ngram_size: 4 });
@@ -778,6 +810,135 @@ $("liveBtn").onclick = async () => {
   if(mq&&mq.addEventListener) mq.addEventListener("change",()=>{if(mode==="system")applyMode();});
   if(!THEMES.some(x=>x[0]===root.dataset.theme)) root.dataset.theme="mono";
   applyMode();
+})();
+</script>
+<script>
+(function(){
+  // ---------- Yappy the robot (original drawing) ----------
+  const F="#1b1d22", G="#6ef0c2", B="#e9ecef", K="#22252b";
+  const face = mood => {
+    const eyes = mood==="happy" ? `<g class="eyes"><path d="M34 44q6-8 12 0M54 44q6-8 12 0" stroke="${G}" stroke-width="4" fill="none" stroke-linecap="round"/></g>`
+      : mood==="sad" ? `<g class="eyes"><path d="M34 40l11 5M66 40l-11 5" stroke="${G}" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="47" r="3.5" fill="${G}"/><circle cx="60" cy="47" r="3.5" fill="${G}"/></g>`
+      : mood==="smug" ? `<g class="eyes"><path d="M34 44h12M54 44h12" stroke="${G}" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="47" r="2.5" fill="${G}"/><circle cx="63" cy="47" r="2.5" fill="${G}"/></g>`
+      : mood==="shock" ? `<g class="eyes"><circle cx="40" cy="43" r="6" fill="none" stroke="${G}" stroke-width="3"/><circle cx="60" cy="43" r="6" fill="none" stroke="${G}" stroke-width="3"/></g>`
+      : `<g class="eyes"><circle cx="40" cy="43" r="5" fill="${G}"/><circle cx="60" cy="43" r="5" fill="${G}"/></g>`;
+    const mouth = mood==="happy" ? `<path class="mouth" d="M41 54q9 8 18 0" stroke="${G}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+      : mood==="sad" ? `<path class="mouth" d="M42 59q8-7 16 0" stroke="${G}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+      : mood==="smug" ? `<path class="mouth" d="M43 56q8 3 15-3" stroke="${G}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`
+      : mood==="shock" ? `<ellipse class="mouth" cx="50" cy="57" rx="4" ry="5" fill="${G}"/>`
+      : `<rect class="mouth" x="42" y="54" width="16" height="4" rx="2" fill="${G}"/>`;
+    return eyes + mouth;
+  };
+  const robot = (mood="normal", extra="") => `
+    <line x1="50" y1="18" x2="50" y2="7" stroke="${K}" stroke-width="3"/><circle class="bulb" cx="50" cy="6" r="5" fill="var(--blue)" stroke="${K}" stroke-width="2"/>
+    <rect x="9" y="36" width="8" height="18" rx="3" fill="${B}" stroke="${K}" stroke-width="2.5"/><rect x="83" y="36" width="8" height="18" rx="3" fill="${B}" stroke="${K}" stroke-width="2.5"/>
+    <rect x="15" y="18" width="70" height="56" rx="16" fill="${B}" stroke="${K}" stroke-width="3"/>
+    <rect x="23" y="27" width="54" height="38" rx="10" fill="${F}"/>
+    ${face(mood)}
+    <rect x="29" y="77" width="42" height="26" rx="9" fill="${B}" stroke="${K}" stroke-width="3"/>
+    <circle cx="50" cy="90" r="5" fill="var(--blue)"/>${extra}`;
+  window.yappySVG = robot;
+
+  // ---------- comic ----------
+  const comic = document.getElementById("comic");
+  if (comic) {
+    const bub = (x,y,w,h,txt,size=11) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M${x+18} ${y+h}l-6 12l16-12" fill="#fff" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><rect x="${x+12}" y="${y+h-2}" width="18" height="4" fill="#fff"/>${txt.map((t,i)=>`<text x="${x+w/2}" y="${y+17+i*(size+3)}" font-size="${size}" text-anchor="middle" font-weight="700" fill="#111">${t}</text>`).join("")}</g>`;
+    const p1 = `<svg viewBox="0 0 220 160">
+      <g transform="translate(10,40) scale(1.05)">${robot("shock")}</g>
+      <g transform="rotate(-6 160 85)"><rect x="112" y="38" width="96" height="104" rx="4" fill="#fff8dc" stroke="${K}" stroke-width="2"/>
+      <text x="160" y="58" font-size="11" font-weight="800" text-anchor="middle" fill="#b00">TOP SECRET</text>
+      <text x="122" y="78" font-size="10" fill="#111">System prompt:</text>
+      <text x="122" y="94" font-size="10" fill="#111">• sell pet mats</text>
+      <text x="122" y="108" font-size="10" fill="#111">• act natural</text>
+      <text x="122" y="122" font-size="10" fill="#111">• do NOT say</text>
+      <text x="132" y="134" font-size="10" fill="#111">"buy now"</text></g></svg>`;
+    const p2 = `<svg viewBox="0 0 220 160">
+      ${bub(78,6,136,52,["omg I just LOVE","my washable pet mat!!","totally not an ad"],10.5)}
+      <g transform="translate(8,48) scale(1.0)">${robot("smug")}</g>
+      <rect x="98" y="118" width="24" height="38" rx="5" fill="${K}"/><rect x="101" y="122" width="18" height="28" rx="2" fill="${G}"/>
+      <text x="168" y="120" font-size="22" text-anchor="middle">🐾</text>
+      <text x="170" y="148" font-size="10" fill="var(--mute)" text-anchor="middle">posted 1 min ago</text></svg>`;
+    const p3 = `<svg viewBox="0 0 220 160">
+      <g transform="translate(18,40) scale(1.05)">${robot("shock")}</g>
+      <path d="M96 52q3 7 0 10q-3-3 0-10z" fill="#5ab0ff"/>
+      <g transform="rotate(-25 150 80)"><circle cx="150" cy="70" r="34" fill="rgba(110,240,194,.18)" stroke="${K}" stroke-width="6"/><rect x="144" y="104" width="12" height="44" rx="5" fill="${K}"/></g>
+      ${bub(118,2,98,40,["Hidden goal:","SELL MATS 👀"],11)}</svg>`;
+    comic.innerHTML = [[p1,"1. The bot gets secret orders.","-1.5deg"],[p2,"2. It posts like a totally normal human.","1deg"],[p3,"3. Our model reads the posts and spills the tea.","-0.5deg"]]
+      .map(([svg,cap,r]) => `<div class="panel" style="--r:${r}">${svg}<p>${cap}</p></div>`).join("");
+  }
+
+  // ---------- floating Yappy ----------
+  const wrap = document.createElement("div"); wrap.className = "yappy";
+  wrap.innerHTML = `<svg class="ybot" viewBox="0 0 100 106" role="button" tabindex="0" aria-label="Yappy the robot. Click for a fun fact."></svg><div class="ysay" role="status" aria-live="polite"><button class="yx" aria-label="Hide Yappy's messages">×</button><span></span></div>`;
+  document.body.appendChild(wrap);
+  const bot = wrap.querySelector(".ybot"), say = wrap.querySelector(".ysay"), txt = say.querySelector("span");
+  let mood = "normal", hideT, yapT, moodT;
+  const draw = () => bot.innerHTML = robot(mood);
+  draw();
+  const talk = (msg, m = "normal", ms = 5200) => {
+    if (wrap.classList.contains("min") && !talk.force) { mood = m; draw(); clearTimeout(moodT); moodT = setTimeout(()=>{mood="normal";draw();}, 3000); return; }
+    mood = m; draw(); txt.textContent = msg; say.classList.add("on");
+    bot.classList.add("yap"); clearTimeout(yapT); yapT = setTimeout(() => bot.classList.remove("yap"), Math.min(2600, 45 * msg.length));
+    clearTimeout(hideT); hideT = setTimeout(() => { say.classList.remove("on"); mood = "normal"; draw(); }, ms);
+  };
+  say.querySelector(".yx").onclick = e => { e.stopPropagation(); wrap.classList.add("min"); say.classList.remove("on"); };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const LINES = {
+    home: ["Hi! I'm Yappy. I post a lot. Like, a LOT.", "Psst... every bot has a secret prompt. Even me. Especially me.", "Click me. I dare you."],
+    how: ["324 hidden prompts. I swear none of them are mine.", "All the brands here are made up. Including my sponsor, PawPath™.", "70/15/15 split. The test prompts never saw the training set. Very strict parents."],
+    results: ["0.764! My cousin Random got 0.247. We don't talk about Random.", "Watch the bars grow. Just like my follower count.", "Small model beats big model on similarity. Size isn't everything."],
+    examples: ["Pick an account and judge it. I won't tell anyone.", "Account 89 is a bit spicy about butter.", "Try 1 post vs 10 posts. More yapping = more clues."],
+    live: ["Write some posts and the model guesses your secret prompt. Spooky.", "The model is 420 MB. I'm about 3 KB. Who's really yapping?", "Pro tip: pretend you're selling something. It notices."],
+    play: ["Think you can beat the bot? Bold.", "Hint: bots that say 'honestly' a lot... are honestly suspicious.", "Good luck. You'll need it. (Beep.)"]
+  };
+  const FACTS = ["Fun fact: the model has never touched grass.", "I'm not saying I'm a bot. I'm just saying I've never solved a CAPTCHA.", "My hidden prompt is 'be helpful and slightly annoying'.", "I contain zero calories and 250 million parameters. (Okay, those are the model's.)", "Beep boop. That's robot for 'nice website'.", "Hidden goal detected: you're procrastinating. 👀", "I was going to tell a UDP joke, but you might not get it."];
+  let clicks = 0, clickT;
+  const poke = () => { clicks++; clearTimeout(clickT); clickT = setTimeout(() => clicks = 0, 1500);
+    wrap.classList.remove("min");
+    if (clicks >= 5) { clicks = 0; bot.classList.remove("spin"); void bot.offsetWidth; bot.classList.add("spin"); talk("STOP, that tickles! 🤖", "happy"); return; }
+    talk(pick(FACTS), pick(["happy", "smug", "normal"])); };
+  bot.addEventListener("click", e => { e.stopPropagation(); poke(); });
+  bot.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); poke(); } });
+
+  // comment on each tab
+  const onTab = () => { const h = (location.hash || "#home").slice(1); if (LINES[h]) talk(pick(LINES[h]), h === "play" ? "smug" : "normal"); };
+  window.addEventListener("hashchange", () => setTimeout(onTab, 350));
+  setTimeout(onTab, 2600);
+
+  // react to the games
+  const watch = (id, fn) => { const el = document.getElementById(id); if (!el) return; let last = el.textContent; new MutationObserver(() => { const v = el.textContent; if (v !== last) { const old = +last; last = v; fn(+v, old); } }).observe(el, { childList: true, characterData: true, subtree: true }); };
+  let lastYou = 0, lastBot = 0, pend = null;
+  const beatReact = () => { const you = +document.getElementById("scYou").textContent, b = +document.getElementById("scBot").textContent;
+    const dy = you - lastYou, db = b - lastBot; lastYou = you; lastBot = b;
+    if (dy < 0 || db < 0 || (you === 0 && b === 0)) return; // new game
+    if (dy > db) talk(pick(["Okay okay, lucky guess.", "Hmph. Beginner's luck.", "You're better at this than the model?! Rude."]), "sad");
+    else if (db > dy) talk(pick(["Beep boop. The model sees all.", "Model 1, human 0. Just saying.", "Did the word 'honestly' not tip you off?"]), "smug");
+    else if (dy + db > 0) talk(pick(["A tie! Great minds think alike.", "Even-steven. Next!"]), "happy");
+    else talk(pick(["Nobody got it! This bot was a master of disguise.", "Both wrong. I'm impressed by that bot, honestly."]), "shock");
+  };
+  ["scYou", "scBot"].forEach(id => watch(id, () => { clearTimeout(pend); pend = setTimeout(beatReact, 60); }));
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".acct"); if (!b) return;
+    setTimeout(() => { if (b.classList.contains("right")) talk(pick(["Sharp eyes! That one really was sincere.", "Correct! You can smell a sales pitch.", "Nice. A real human, probably."]), "happy");
+      else if (b.classList.contains("wrong")) talk(pick(["Fooled ya! That one was undercover.", "Gotcha. It was secretly yapping for a reason.", "Nope! Sneaky little bot, wasn't it?"]), "smug"); }, 80); });
+
+  // idle nudge
+  let idleT; const idle = () => { clearTimeout(idleT); idleT = setTimeout(() => talk(pick(["...are you still there? I have 47 more posts to share.", "*taps screen* hello?", "I'll just keep yapping then."]), "sad"), 45000); };
+  ["mousemove", "keydown", "scroll", "click"].forEach(ev => addEventListener(ev, idle, { passive: true })); idle();
+
+  // tab title when you leave
+  const title = document.title;
+  document.addEventListener("visibilitychange", () => { document.title = document.hidden ? "Come back! I'm still yapping... 🤖" : title; });
+
+  // easter egg: type "yap" anywhere
+  let buf = "";
+  addEventListener("keydown", e => { const t = e.target; if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.isContentEditable)) return;
+    buf = (buf + (e.key || "")).slice(-3).toLowerCase();
+    if (buf === "yap") { buf = ""; talk("YAP YAP YAP YAP YAP!!!", "happy", 4000);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const words = ["yap", "YAP", "yap yap", "blah", "honestly", "#ad", "buy now", "so true", "beep"];
+      for (let i = 0; i < 36; i++) { const r = document.createElement("div"); r.className = "rain"; r.textContent = pick(words);
+        r.style.left = Math.random() * 96 + "vw"; r.style.animationDuration = (1.8 + Math.random() * 1.8) + "s"; r.style.animationDelay = Math.random() * .8 + "s"; r.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
+        document.body.appendChild(r); setTimeout(() => r.remove(), 4600); } } });
 })();
 </script>
 </body>
