@@ -166,14 +166,14 @@ header.hero{background:linear-gradient(120deg,var(--h1),var(--h2),var(--h3),var(
 @media (prefers-reduced-motion: reduce){.result,.shake,.confetti{animation:none}}
 
 /* ---- tabs ---- */
-nav.tabs{position:fixed;top:0;left:0;right:0;z-index:40;background:#000;border-bottom:1px solid #222;transform:translateY(-100%);transition:transform .25s ease;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+nav.tabs{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--h2);border-bottom:1px solid rgba(255,255,255,.12);transform:translateY(-100%);transition:transform .12s ease-out,background .3s;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 nav.tabs.show,nav.tabs:focus-within{transform:none}
-.navzone{position:fixed;top:0;left:0;right:0;height:14px;z-index:39}
+.navzone{position:fixed;top:0;left:0;right:0;height:28px;z-index:39}
 @media (hover:none){nav.tabs{transform:none}}
 nav.tabs .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav.tabs .wrap::-webkit-scrollbar{display:none}
 nav.tabs .brand{color:#fff;font-weight:800;margin-right:14px;white-space:nowrap;font-size:15px;text-decoration:none}
-nav.tabs a.tab{color:#bbbbbb;text-decoration:none;font-weight:600;font-size:15px;padding:15px 13px;white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+nav.tabs a.tab{color:rgba(255,255,255,.72);text-decoration:none;font-weight:600;font-size:15px;padding:15px 13px;white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
 nav.tabs a.tab:hover{color:#fff}
 nav.tabs a.tab.on{color:#fff;border-bottom-color:#fff}
 .page[hidden]{display:none!important}
@@ -182,6 +182,7 @@ nav.tabs a.tab.on{color:#fff;border-bottom-color:#fff}
 @media (prefers-reduced-motion: reduce){.page{animation:none}}
 
 /* ---- themes ---- */
+html.no-anim *,html.no-anim *:before,html.no-anim *:after{transition:none!important}
 html[data-mode=dark] .choice.right,html[data-mode=dark] .acct.right{background:rgba(46,158,91,.16);color:#8be3b0}
 html[data-mode=dark] .choice.wrong,html[data-mode=dark] .acct.wrong{background:rgba(214,69,69,.16);color:#ffa3a3}
 html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 12px 26px rgba(0,0,0,.5)}
@@ -308,6 +309,15 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .ck-gold{position:fixed;z-index:66;width:70px;height:70px;border:0;padding:0;background:none;cursor:pointer;animation:ckgold 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #ffcc33)}
 @keyframes ckgold{from{transform:rotate(-12deg) scale(.95)}to{transform:rotate(12deg) scale(1.08)}}
 @media (prefers-reduced-motion: reduce){.ck-cookie svg,.ck-gold,.ck-float{animation:none}}
+
+.ck-flav{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:6px 0 6px}
+.ck-fl{font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 4px;cursor:pointer;transition:transform .15s,border-color .15s}
+.ck-fl:hover:not(:disabled){transform:translateY(-3px)}
+.ck-fl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.ck-fl:disabled{cursor:not-allowed;color:var(--mute)}
+.ck-fl:disabled .ck-mini{filter:grayscale(1) brightness(.6) opacity(.45)}
+.ck-mini svg{width:40px;height:40px;display:block}
+.gc-grid{max-height:430px;overflow:auto;padding:2px}
 </style>
 <script>
 window.yapColor=function(c){var r=document.documentElement,st=r.style;
@@ -507,8 +517,8 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
 <section>
   <div class="wrap">
     <h2>Play</h2>
-    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha, and so does baking in the Cookie Clicker.</p>
-    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button><button data-g="gCookie">Cookie Clicker</button></div>
+    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha, and so does baking in the Robo Cookie Factory.</p>
+    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button><button data-g="gCookie">Robo Cookie Factory</button></div>
 
     <div class="game" id="gBeat">
       <div class="scorebar">
@@ -555,7 +565,7 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
         <div class="gc-left">
           <div class="gc-machine" id="gcMachine"></div>
           <button class="btn solid gobtn" id="gcPull">Pull! (3 coins)</button>
-          <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins: 2 per point in Beat the bot, 4 per honest account found, or trade cookies from the Cookie Clicker.</p>
+          <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins: 2 per point in Beat the bot, 4 per honest account found, or trade cookies from the Robo Cookie Factory.</p>
         </div>
         <div class="gc-right">
           <div id="gcResult" class="gc-result"><p class="note" style="margin:0">Pull the lever to win an outfit for Yappy, the robot in the corner.</p></div>
@@ -575,14 +585,17 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
       </div>
       <div class="ck">
         <div class="ck-left">
-          <button class="ck-cookie" id="ckCookie" aria-label="Click the cookie"></button>
+          <button class="ck-cookie" id="ckCookie" aria-label="Click the gear cookie"></button>
           <div class="ck-trade">
             <button class="btn solid gobtn" id="ckTrade">Trade 20 cookies → 1 coin</button>
             <button class="linkbtn" id="ckTradeAll">Trade as many as I can</button>
           </div>
-          <p class="note" style="text-align:center;margin:6px 0 0">Coins go straight to the Bot Gacha. Watch out for golden cookies!</p>
+          <p class="note" style="text-align:center;margin:6px 0 0">Robots run on cookies. Coins go straight to the Bot Gacha. Watch out for golden gears!</p>
         </div>
         <div class="ck-right">
+          <label>Flavors</label>
+          <div class="ck-flav" id="ckFlav"></div>
+          <p class="note" id="ckBonus" style="margin:0 0 14px"></p>
           <label>Shop</label>
           <div class="ck-shop" id="ckShop"></div>
           <button class="linkbtn" id="ckReset" style="font-size:12px;color:var(--mute)">Reset bakery</button>
@@ -898,12 +911,12 @@ $("liveBtn").onclick = async () => {
   const nav=document.querySelector("nav.tabs"); if(!nav) return;
   const zone=document.createElement("div"); zone.className="navzone"; document.body.appendChild(zone);
   let t; const show=()=>{clearTimeout(t); nav.classList.add("show");};
-  const hide=(d=400)=>{clearTimeout(t); t=setTimeout(()=>nav.classList.remove("show"),d);};
+  const hide=(d=180)=>{clearTimeout(t); t=setTimeout(()=>nav.classList.remove("show"),d);};
   zone.addEventListener("mouseenter",show);
   nav.addEventListener("mouseenter",show);
   nav.addEventListener("mouseleave",()=>hide());
   nav.addEventListener("click",e=>{ if(e.detail>0 && document.activeElement) document.activeElement.blur(); });
-  document.addEventListener("mousemove",e=>{ if(e.clientY<16) show(); });
+  document.addEventListener("mousemove",e=>{ if(e.clientY<34) show(); });
   show(); hide(2500); // peek once on load so people know it's there
 })();
 </script>
@@ -941,7 +954,7 @@ $("liveBtn").onclick = async () => {
     const w=panel.querySelector(".thm-wheel"); let raf=0, last=null;
     const fromEvent=e=>{const r=w.getBoundingClientRect(), dx=e.clientX-r.left-r.width/2, dy=e.clientY-r.top-r.height/2;
       const h=Math.round((Math.atan2(dy,dx)*180/Math.PI+360)%360), sat=Math.round(Math.min(1,Math.hypot(dx,dy)/(r.width/2))*100);
-      last=`${h},${Math.max(sat,8)}`; if(!raf) raf=requestAnimationFrame(()=>{raf=0; setColor(last);});};
+      last=`${h},${Math.max(sat,8)}`; color=last; yapColor(last); placeKnob(); clearTimeout(raf); raf=setTimeout(()=>set("yap-color",last),150);};
     const pk=panel.querySelector("#thmPick");
     pk.addEventListener("click",e=>e.stopPropagation()); pk.addEventListener("pointerdown",e=>e.stopPropagation());
     pk.addEventListener("input",()=>{const x=pk.value, r=parseInt(x.slice(1,3),16)/255, g=parseInt(x.slice(3,5),16)/255, b=parseInt(x.slice(5,7),16)/255;
@@ -949,7 +962,9 @@ $("liveBtn").onclick = async () => {
       if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h=Math.round((h*60+360)%360);}
       const sat=d?Math.round(d/(1-Math.abs(2*l-1))*100):0;
       setColor(sat<8?"mono":`${h},${Math.max(30,sat)}`);});
-    w.addEventListener("pointerdown",e=>{w.setPointerCapture(e.pointerId); fromEvent(e);});
+    w.addEventListener("pointerdown",e=>{root.classList.add("no-anim"); w.setPointerCapture(e.pointerId); fromEvent(e);});
+    const endDrag=()=>setTimeout(()=>root.classList.remove("no-anim"),50);
+    w.addEventListener("pointerup",endDrag); w.addEventListener("pointercancel",endDrag);
     w.addEventListener("pointermove",e=>{if(w.hasPointerCapture(e.pointerId)) fromEvent(e);});
     w.addEventListener("keydown",e=>{const v=hs()||[0,75]; let [h,sa]=v;
       if(e.key==="ArrowRight"||e.key==="ArrowUp") h=(h+10)%360; else if(e.key==="ArrowLeft"||e.key==="ArrowDown") h=(h+350)%360; else return;
@@ -989,6 +1004,28 @@ $("liveBtn").onclick = async () => {
     ["horns","Little Devil","epic",{body:"#ff8a80",acc:`<path d="M24 22q-8-14 2-24q-2 12 10 20z" fill="#d32f2f" stroke="${K}" stroke-width="2"/><path d="M76 22q8-14-2-24q2 12-10 20z" fill="#d32f2f" stroke="${K}" stroke-width="2"/><path d="M71 98q16 4 14-12l4 3-1-7-6 2 3 2q1 9-12 8" fill="#d32f2f"/>`}],
     ["halo","Angel Halo","epic",{body:"#fdfbff",acc:`<ellipse cx="50" cy="-6" rx="22" ry="6" fill="none" stroke="#ffd54f" stroke-width="5"/><path d="M15 84q-14-6-12-22q8 6 16 4zM85 84q14-6 12-22q-8 6-16 4z" fill="#fff" stroke="${K}" stroke-width="2"/>`}],
     ["silver","Silver Yappy","epic",{body:"#c9ced6",eye:"#e8f4ff",screen:"#2a2f38",acc:`<path d="M24 22l-2-10M76 22l2-10" stroke="#9aa3af" stroke-width="3" stroke-linecap="round"/><path d="M33 19l3-9 14 5 14-5 3 9z" fill="#dfe3e8" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="14" r="3" fill="#8ab4ff"/><path d="M22 28q4-6 10-6M70 80l6-4M27 88l5 2" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M90 26l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5zM8 76l1.2 2.4 2.4 1.2-2.4 1.2L8 83l-1.2-2.4-2.4-1.2 2.4-1.2z" fill="#eef2f7" stroke="#9aa3af" stroke-width=".8"/>`}],
+    ["beanie","Cozy Beanie","common",{acc:`<path d="M20 24q0-26 30-26t30 26z" fill="#ef5350" stroke="${K}" stroke-width="2.5"/><rect x="18" y="18" width="64" height="9" rx="4" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="50" cy="-6" r="6" fill="#fff" stroke="${K}" stroke-width="2"/>`}],
+    ["scarf","Winter Scarf","common",{acc:`<path d="M24 72q26 10 52 0v9q-26 10-52 0z" fill="#42a5f5" stroke="${K}" stroke-width="2"/><path d="M64 78l4 22h-9l-2-20z" fill="#42a5f5" stroke="${K}" stroke-width="2"/><path d="M30 76v6M40 78v7M50 79v7M60 78v7" stroke="#fff" stroke-width="2"/>`}],
+    ["prop","Propeller Cap","common",{acc:`<path d="M24 22q0-20 26-20t26 20z" fill="#ffca28" stroke="${K}" stroke-width="2.5"/><path d="M24 22q0-20 26-20v20z" fill="#e53935"/><path d="M50 2V-6" stroke="${K}" stroke-width="2.5"/><path d="M32-8q18-6 36 0q-18 5-36 0z" fill="#29b6f6" stroke="${K}" stroke-width="2"/>`}],
+    ["flower","Flower Crown","common",{acc:`${[22,34,46,58,70,80].map((x,i)=>`<circle cx="${x}" cy="${20-(i%2)*4}" r="6" fill="${["#ff80ab","#fff176","#ce93d8","#80deea","#ffab91","#a5d6a7"][i]}" stroke="${K}" stroke-width="1.5"/><circle cx="${x}" cy="${20-(i%2)*4}" r="2" fill="#ffb300"/>`).join("")}`}],
+    ["mono","Monocle","common",{acc:`<circle cx="60" cy="43" r="10" fill="rgba(255,255,255,.15)" stroke="#d4af37" stroke-width="3"/><path d="M70 47q6 20 0 40" stroke="#d4af37" stroke-width="1.5" fill="none"/>`}],
+    ["grad","Graduation Cap","common",{acc:`<path d="M14 10L50-4l36 14-36 14z" fill="#212121" stroke="${K}" stroke-width="2"/><rect x="34" y="14" width="32" height="8" fill="#212121"/><path d="M80 12v16" stroke="#ffd54f" stroke-width="2.5"/><circle cx="80" cy="30" r="3" fill="#ffd54f"/>`}],
+    ["santa","Santa Hat","rare",{acc:`<path d="M24 22q8-34 40-30q14 2 18 22l-8-6q-4 10-2 14z" fill="#e53935" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="16" width="62" height="10" rx="5" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="82" cy="16" r="6" fill="#fff" stroke="${K}" stroke-width="2"/>`}],
+    ["cowboy","Cowboy Hat","rare",{acc:`<path d="M8 20q42 10 84 0q-6 8-42 8T8 20z" fill="#8d6e63" stroke="${K}" stroke-width="2.5"/><path d="M28 21q-2-24 10-26q12 6 24 0q12 2 10 26z" fill="#a1887f" stroke="${K}" stroke-width="2.5"/><rect x="28" y="13" width="44" height="5" fill="#5d4037"/>`}],
+    ["ninja","Ninja Band","rare",{body:"#37474f",acc:`<rect x="14" y="27" width="72" height="9" fill="#d32f2f" stroke="${K}" stroke-width="2"/><path d="M86 31l12-6-2 10 8 4-12 2" fill="#d32f2f" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`}],
+    ["viking","Viking Helmet","rare",{acc:`<path d="M20 26q0-30 30-30t30 30z" fill="#90a4ae" stroke="${K}" stroke-width="2.5"/><path d="M20 20q-14-4-14-24q8 10 18 14zM80 20q14-4 14-24q-8 10-18 14z" fill="#fff8e1" stroke="${K}" stroke-width="2"/><path d="M50-4v30" stroke="${K}" stroke-width="2"/>`}],
+    ["bunny","Bunny Ears","rare",{acc:`<ellipse cx="36" cy="-4" rx="8" ry="22" fill="#fff" stroke="${K}" stroke-width="2.5" transform="rotate(-12 36 -4)"/><ellipse cx="64" cy="-4" rx="8" ry="22" fill="#fff" stroke="${K}" stroke-width="2.5" transform="rotate(12 64 -4)"/><ellipse cx="36" cy="-2" rx="3.5" ry="14" fill="#f8bbd0" transform="rotate(-12 36 -2)"/><ellipse cx="64" cy="-2" rx="3.5" ry="14" fill="#f8bbd0" transform="rotate(12 64 -2)"/>`}],
+    ["detective","Detective","rare",{acc:`<path d="M18 22q4-24 32-24t32 24z" fill="#8d7b5f" stroke="${K}" stroke-width="2.5"/><path d="M14 22h72" stroke="${K}" stroke-width="4"/><path d="M38 0q12 6 24 0" stroke="#5d4e37" stroke-width="3" fill="none"/><circle cx="84" cy="82" r="8" fill="rgba(200,230,255,.5)" stroke="${K}" stroke-width="2.5"/><path d="M78 88l-8 10" stroke="${K}" stroke-width="3.5"/>`}],
+    ["pink","Bubblegum Yappy","rare",{body:"#f8bbd0",eye:"#ff4f9a"}],
+    ["mint","Mint Yappy","rare",{body:"#b2f2d9",eye:"#00bfa5"}],
+    ["astro","Astronaut","epic",{body:"#f5f5f5",acc:`<circle cx="50" cy="46" r="44" fill="rgba(170,220,255,.22)" stroke="${K}" stroke-width="3"/><path d="M22 26q10-16 30-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/><rect x="38" y="84" width="24" height="10" rx="2" fill="#1e88e5"/><circle cx="44" cy="89" r="2" fill="#e53935"/><circle cx="56" cy="89" r="2" fill="#ffeb3b"/>`}],
+    ["dino","Dino Suit","epic",{body:"#7cc576",acc:`<path d="M30 18l5-10 5 10M45 18l5-12 5 12M60 18l5-10 5 10" fill="#4caf50" stroke="${K}" stroke-width="2" stroke-linejoin="round"/><path d="M70 96q24 2 28-14q-14 6-28 2z" fill="#7cc576" stroke="${K}" stroke-width="2.5"/>`}],
+    ["ghost","Spooky Ghost","epic",{body:"#eceff1",eye:"#7e57c2",screen:"#263238",acc:`<path d="M8 104q0-8 6-4t6 0 6 4 6-4 6 0 6 4" stroke="${K}" stroke-width="0" fill="none"/><path d="M12 74q-6 10 2 16M88 74q6 10-2 16" stroke="#b0bec5" stroke-width="3" fill="none" stroke-linecap="round"/><text x="86" y="14" font-size="14" font-weight="900" fill="#7e57c2">boo</text>`}],
+    ["ice","Ice Yappy","epic",{body:"#cdeefd",eye:"#00b0ff",screen:"#0d2a3a",acc:`<path d="M18 74l4 8 4-8M64 74l4 10 4-10M40 74l3 6 3-6" fill="#e1f5fe" stroke="${K}" stroke-width="1.5"/><path d="M88 14l3 6M85 17l6 0M88 20l3-6" stroke="#81d4fa" stroke-width="2.5"/>`}],
+    ["unicorn","Unicorn","epic",{body:"#fff",eye:"#ec407a",acc:`<path d="M44 20L52-18L58 20Z" fill="#ffd54f" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M47 10l9-3M49 1l7-2M51-8l5-1" stroke="#ff8f00" stroke-width="2"/><path d="M16 30q-8 14 2 26q4-14 8-22z" fill="#ce93d8" stroke="${K}" stroke-width="2"/><path d="M14 40q-10 12-2 24" stroke="#80deea" stroke-width="4" fill="none"/>`}],
+    ["lava","Lava Yappy","legendary",{body:"#3e2723",eye:"#ffab00",screen:"#1a0d00",acc:`<path d="M16 30q8 6 4 16M84 26q-6 10 0 18M40 76q4 10-2 20M64 78q-6 8 0 18" stroke="#ff6d00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 18q4-14 8-8q4-12 8 8" fill="#ff9100" stroke="#ff3d00" stroke-width="2"/><circle cx="20" cy="2" r="2.5" fill="#ffab00"/><circle cx="84" cy="0" r="2" fill="#ff6d00"/>`}],
+    ["rainbow","Rainbow Yappy","legendary",{body:"#fff3e0",eye:"#fff",screen:"#1b1d22",acc:`${["#ef5350","#ffa726","#ffee58","#66bb6a","#42a5f5","#ab47bc"].map((c,i)=>`<path d="M${8+i*4} 20Q50 ${-26+i*5} ${92-i*4} 20" stroke="${c}" stroke-width="4" fill="none"/>`).join("")}<path d="M10 104q10-6 20 0t20 0 20 0 20 0" stroke="#ab47bc" stroke-width="3" fill="none"/>`}],
+    ["mecha","Mecha Yappy","legendary",{body:"#546e7a",eye:"#ff1744",screen:"#000",acc:`<rect x="4" y="76" width="22" height="18" rx="4" fill="#37474f" stroke="${K}" stroke-width="2.5"/><rect x="74" y="76" width="22" height="18" rx="4" fill="#37474f" stroke="${K}" stroke-width="2.5"/><path d="M30 18l-8-14h12zM70 18l8-14H66z" fill="#ff1744" stroke="${K}" stroke-width="2"/><path d="M26 66h48" stroke="#ff1744" stroke-width="2" opacity=".7"/><circle cx="15" cy="85" r="3.5" fill="#00e5ff"/><circle cx="85" cy="85" r="3.5" fill="#00e5ff"/>`}],
     ["gold","Golden Yappy","legendary",{body:"#ffd54a",eye:"#fff3b0",acc:`<path d="M30 19V0l10 9L50-5l10 14L70 0v19z" fill="#ffc107" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="9" r="3.5" fill="#e53935"/><circle cx="37" cy="13" r="2.5" fill="#29b6f6"/><circle cx="63" cy="13" r="2.5" fill="#29b6f6"/><path d="M8 20l3 3M92 20l-3 3M4 70l4-1M96 70l-4-1" stroke="#ffc107" stroke-width="3" stroke-linecap="round"/>`}],
     ["galaxy","Galaxy Yappy","legendary",{body:"#3a2a7a",eye:"#ff7ad9",screen:"#120b2e",acc:`<circle cx="24" cy="24" r="1.6" fill="#fff"/><circle cx="76" cy="68" r="1.4" fill="#fff"/><circle cx="36" cy="88" r="1.3" fill="#fff"/><circle cx="66" cy="96" r="1.6" fill="#fff"/><path d="M80 24l1.5 3 3 1.5-3 1.5L80 33l-1.5-3-3-1.5 3-1.5z" fill="#ffe680"/><ellipse cx="50" cy="-4" rx="26" ry="5" fill="none" stroke="#b388ff" stroke-width="3" transform="rotate(-10 50 -4)"/><circle cx="50" cy="-4" r="7" fill="#7c4dff" stroke="${K}" stroke-width="2"/>`}]
   ];
@@ -1169,67 +1206,97 @@ $("liveBtn").onclick = async () => {
   function burst(x, y) { const cols = ["#f7b500", "#ff6a00", "#9b4dff", "#2f7de1", "#ff4f9a"]; for (let i = 0; i < 26; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = cols[i % cols.length]; c.style.setProperty("--dx", (Math.random() * 280 - 140) + "px"); c.style.setProperty("--dy", (Math.random() * 240 + 40) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 1500); } }
 
   // ---------- Cookie Clicker ----------
-  const cookieSVG = (gold=false) => {
-    const base = gold ? "#ffcf3f" : "#d9a05b", edge = gold ? "#e0a800" : "#b8763a", chip = gold ? "#a86b00" : "#4a2a14";
+  const FLAVORS = [
+    ["classic","Classic Gear",0,{base:"#d9a05b",edge:"#b8763a",chip:"#4a2a14"}],
+    ["choc","Choco Circuit",300,{base:"#6d4226",edge:"#4a2a14",chip:"#f3e5d0"}],
+    ["straw","Strawberry Servo",1500,{base:"#f8a5c2",edge:"#e0708f",chip:"#c2185b",top:"seeds"}],
+    ["matcha","Matcha Microchip",6000,{base:"#a5c98a",edge:"#6f9a52",chip:"#fffde7"}],
+    ["sprinkle","Sprinkle Sprocket",25000,{base:"#fbe3c4",edge:"#e0b98a",chip:null,top:"sprinkles"}],
+    ["cream","Binary Cream",100000,{base:"#2b2b2b",edge:"#111",chip:null,top:"cream"}],
+    ["galaxy","Cosmic Core",500000,{base:"#2a1b5e",edge:"#120b2e",chip:"#ff7ad9",top:"stars"}],
+    ["pizza","Pizza.exe",2500000,{base:"#f4c26b",edge:"#c97f2b",chip:null,top:"pizza"}]
+  ];
+  const cookieSVG = (gold=false, flav) => {
+    const F0 = (FLAVORS.find(f=>f[0]===flav)||FLAVORS[0])[3];
+    const base = gold ? "#ffcf3f" : F0.base, edge = gold ? "#e0a800" : F0.edge, chip = gold ? "#a86b00" : F0.chip;
+    const topping = gold ? "" : F0.top==="sprinkles" ? Array.from({length:34},(_,i)=>{const a=i*2.39,r=18+(i*37%70);return `<rect x="${110+Math.cos(a)*r}" y="${110+Math.sin(a)*r}" width="11" height="4" rx="2" fill="${["#ef5350","#42a5f5","#ffee58","#66bb6a","#ab47bc","#ff80ab"][i%6]}" transform="rotate(${i*47} ${110+Math.cos(a)*r} ${110+Math.sin(a)*r})"/>`}).join("")
+      : F0.top==="seeds" ? Array.from({length:30},(_,i)=>{const a=i*2.39,r=14+(i*41%74);return `<ellipse cx="${110+Math.cos(a)*r}" cy="${110+Math.sin(a)*r}" rx="2" ry="3" fill="#fff59d"/>`}).join("")
+      : F0.top==="cream" ? `<circle cx="110" cy="110" r="72" fill="#f5f5f5"/><circle cx="110" cy="110" r="72" fill="none" stroke="#ddd" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<circle cx="${110+Math.cos(i*.52)*88}" cy="${110+Math.sin(i*.52)*88}" r="4" fill="#111"/>`).join("")}<text x="110" y="122" font-size="30" font-weight="900" text-anchor="middle" fill="#2b2b2b" font-family="monospace">0110</text>`
+      : F0.top==="stars" ? Array.from({length:22},(_,i)=>{const a=i*2.39,r=10+(i*43%80);return `<circle cx="${110+Math.cos(a)*r}" cy="${110+Math.sin(a)*r}" r="${1+i%3}" fill="#fff"/>`}).join("")+`<circle cx="80" cy="80" r="16" fill="#7c4dff" opacity=".6"/><ellipse cx="80" cy="80" rx="26" ry="6" fill="none" stroke="#b388ff" stroke-width="3" transform="rotate(-20 80 80)"/>`
+      : F0.top==="pizza" ? `<circle cx="110" cy="110" r="82" fill="#e64a19" opacity=".85"/><circle cx="110" cy="110" r="76" fill="#ffe082"/>${[[80,80],[140,75],[110,120],[70,135],[150,135],[115,165],[105,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#c62828"/><circle cx="${x-4}" cy="${y-3}" r="2" fill="#8e0000"/>`).join("")}<path d="M90 100l6 4M130 100l-4 6M95 150l6-2" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>`
+      : "";
     const chips = [[70,60,9],[120,48,8],[150,90,10],[95,105,11],[60,130,8],[135,140,9],[100,160,7],[165,130,7],[48,92,6],[118,80,5]];
-    return `<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" fill="${base}" stroke="${edge}" stroke-width="8"/>
+    const gear = (() => { let d = ""; const T = 14; for (let i = 0; i < T * 2; i++) { const a0 = i * Math.PI / T, a1 = (i + 1) * Math.PI / T, r = i % 2 ? 92 : 104;
+        const p = (a, rr) => `${(110 + Math.cos(a) * rr).toFixed(1)} ${(110 + Math.sin(a) * rr).toFixed(1)}`; d += (i ? "L" : "M") + p(a0 + .04, r) + "L" + p(a1 - .04, r); } return d + "Z"; })();
+    const traces = `<g stroke="${edge}" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"><path d="M40 110h30l12-14h22"/><path d="M180 120h-28l-10 12h-26"/><path d="M110 30v26l14 10"/><path d="M96 190v-24l-12-10"/></g><g fill="${edge}" opacity=".55"><circle cx="104" cy="96" r="4"/><circle cx="116" cy="132" r="4"/><circle cx="124" cy="66" r="4"/><circle cx="84" cy="156" r="4"/></g>`;
+    return `<svg viewBox="0 0 220 220"><path d="${gear}" fill="${base}" stroke="${edge}" stroke-width="6" stroke-linejoin="round"/>${traces}
       <circle cx="110" cy="110" r="84" fill="none" stroke="${edge}" stroke-width="2" opacity=".35" stroke-dasharray="4 10"/>
-      ${chips.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${chip}" transform="rotate(${x%40} ${x} ${y})"/>`).join("")}
+      ${topping}${chip ? chips.map(([x,y,r])=>`<polygon points="${Array.from({length:6},(_,k)=>`${(x+Math.cos(k*Math.PI/3+x)*r).toFixed(1)},${(y+Math.sin(k*Math.PI/3+x)*r).toFixed(1)}`).join(" ")}" fill="${chip}"/><circle cx="${x}" cy="${y}" r="${r*.38}" fill="${base}" opacity=".8"/>`).join("") : ""}
       <path d="M52 66q20-30 56-34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></svg>`; };
   const SHOP = [
-    ["finger", "👆", "Stronger Finger", "Doubles cookies per click", 25, 0, "click"],
-    ["cursor", "🖱️", "Auto Cursor", "+0.2 cookies per second", 15, 0.2],
-    ["grandma", "👵", "Grandma Bot", "+1 cookie per second", 100, 1],
+    ["finger", "🦾", "Robot Arm Upgrade", "Doubles cookies per click", 25, 0, "click"],
+    ["cursor", "🛢️", "Oil Can", "+0.2 cookies per second. Keeps the gears greasy", 15, 0.2],
+    ["grandma", "👵", "Grandma Bot", "+1 cookie per second. Beep boop, eat up", 100, 1],
     ["yappy", "🤖", "Yappy Intern", "+5 cookies per second. Yaps while baking", 600, 5],
-    ["farm", "🌾", "Cookie Farm", "+25 cookies per second", 4000, 25],
-    ["factory", "🏭", "Prompt Factory", "+120 cookies per second", 30000, 120],
-    ["portal", "🌀", "Cookie Portal", "+700 cookies per second", 250000, 700]
+    ["farm", "🛸", "Cookie Drone Fleet", "+25 cookies per second", 4000, 25],
+    ["factory", "🏭", "Robo Assembly Line", "+120 cookies per second", 30000, 120],
+    ["portal", "🧠", "AI Bake Model", "+700 cookies per second. Trained on 1B recipes", 250000, 700]
   ];
   let ck = { n: 0, total: 0, own: {} }; try { ck = Object.assign(ck, JSON.parse(sget("yap-cookies", "{}"))); } catch (e) {}
   const cost = it => Math.ceil(it[4] * Math.pow(it[6] === "click" ? 3 : 1.15, ck.own[it[0]] || 0));
-  const perClick = () => Math.pow(2, ck.own.finger || 0);
-  const cps = () => SHOP.reduce((a, it) => a + (it[6] ? 0 : it[5] * (ck.own[it[0]] || 0)), 0);
+  const unlockedFl = () => FLAVORS.filter(f => (ck.total || 0) >= f[2]);
+  const bonus = () => 1 + 0.1 * (unlockedFl().length - 1);
+  const perClick = () => Math.pow(2, ck.own.finger || 0) * bonus();
+  const cps = () => SHOP.reduce((a, it) => a + (it[6] ? 0 : it[5] * (ck.own[it[0]] || 0)), 0) * bonus();
   const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e4 ? (n / 1e3).toFixed(1) + "k" : Math.floor(n).toLocaleString();
   const ckSave = () => sset("yap-cookies", JSON.stringify(ck));
   const TRADE = 20;
   const ckRender = () => {
     if (!$g("ckCount")) return;
     $g("ckCount").textContent = fmt(ck.n); $g("ckCps").textContent = cps() < 10 ? cps().toFixed(1) : fmt(cps());
-    $g("ckCoins").textContent = coins; $g("ckPer").textContent = `+${fmt(perClick())} per click`;
+    $g("ckCoins").textContent = coins; $g("ckPer").textContent = `+${perClick() < 10 ? +perClick().toFixed(1) : fmt(perClick())} per click`;
     $g("ckTrade").disabled = ck.n < TRADE; $g("ckTradeAll").disabled = ck.n < TRADE;
     [...$g("ckShop").children].forEach(b => { const it = SHOP.find(x => x[0] === b.dataset.id); b.disabled = ck.n < cost(it); b.querySelector(".cst").textContent = fmt(cost(it)) + " 🍪"; b.querySelector(".own").textContent = ck.own[it[0]] || ""; });
   };
   if ($g("ckCookie")) {
-    $g("ckCookie").innerHTML = cookieSVG();
+    let shownFl = -1;
+    const flRender = () => { const un = unlockedFl().length; if (!FLAVORS.find(f => f[0] === ck.flavor && ck.total >= f[2])) ck.flavor = "classic";
+      $g("ckFlav").innerHTML = FLAVORS.map(f => { const ok = ck.total >= f[2]; return `<button class="ck-fl ${ck.flavor === f[0] ? "on" : ""}" data-f="${f[0]}" ${ok ? "" : "disabled"} title="${ok ? f[1] : "Unlocks at " + fmt(f[2]) + " cookies baked"}"><span class="ck-mini">${cookieSVG(false, f[0])}</span>${ok ? f[1] : fmt(f[2])}</button>`; }).join("");
+      $g("ckBonus").textContent = `Flavor bonus: +${Math.round((bonus() - 1) * 100)}% (each unlocked flavor adds 10%)`;
+      $g("ckCookie").innerHTML = cookieSVG(false, ck.flavor); shownFl = un; };
+    flRender();
+    $g("ckFlav").onclick = e => { const b = e.target.closest(".ck-fl"); if (!b || b.disabled) return; ck.flavor = b.dataset.f; ckSave(); flRender(); };
     $g("ckShop").innerHTML = SHOP.map(it => `<button class="ck-item" data-id="${it[0]}"><span class="ic">${it[1]}</span><span><b>${it[2]}</b><small>${it[3]} · <span class="cst"></span></small></span><span class="own"></span></button>`).join("");
     const floatAt = (x, y, t) => { const f = document.createElement("div"); f.className = "ck-float"; f.textContent = t; f.style.left = (x - 12) + "px"; f.style.top = (y - 20) + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000); };
     const crumbs = (x, y) => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; for (let i = 0; i < 5; i++) { const c = document.createElement("i"); c.className = "ck-crumb"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.setProperty("--dx", (Math.random() * 80 - 40) + "px"); c.style.setProperty("--dy", (Math.random() * 60 + 30) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 800); } };
     let milestones = [100, 1000, 10000, 100000, 1000000];
     const gain = n => { ck.n += n; ck.total += n;
+      if (unlockedFl().length !== shownFl && shownFl !== -1) { const nf = unlockedFl().slice(-1)[0]; flRender(); talk(`New flavor unlocked: ${nf[1]}! Baking is now ${Math.round((bonus() - 1) * 100)}% faster.`, "happy"); }
       if (milestones.length && ck.total >= milestones[0]) { const m = milestones.shift(); talk(pick([`${fmt(m)} cookies baked! I'm so proud. And hungry.`, `${fmt(m)} cookies! Can bots eat cookies? Asking for me.`, `Milestone: ${fmt(m)} cookies. The model could never.`]), "happy"); } };
     milestones = milestones.filter(m => m > ck.total);
     $g("ckCookie").addEventListener("click", e => { const p = perClick(); gain(p); const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
-      floatAt(x, y, "+" + fmt(p)); crumbs(x, y); const c = $g("ckCookie"); c.classList.remove("squish"); void c.offsetWidth; c.classList.add("squish"); setTimeout(() => c.classList.remove("squish"), 90); ckRender(); });
+      floatAt(x, y, "+" + (p < 10 ? +p.toFixed(1) : fmt(p))); crumbs(x, y); const c = $g("ckCookie"); c.classList.remove("squish"); void c.offsetWidth; c.classList.add("squish"); setTimeout(() => c.classList.remove("squish"), 90); ckRender(); });
     $g("ckShop").onclick = e => { const b = e.target.closest(".ck-item"); if (!b || b.disabled) return; const it = SHOP.find(x => x[0] === b.dataset.id), c = cost(it); if (ck.n < c) return;
       ck.n -= c; ck.own[it[0]] = (ck.own[it[0]] || 0) + 1; ckSave(); ckRender();
-      if (it[0] === "yappy" && ck.own.yappy === 1) talk("I got a job! Yappy Intern, reporting for baking duty.", "happy");
-      else if (it[0] === "grandma" && ck.own.grandma === 1) talk("A grandma bot! She says I'm too thin. I'm made of plastic.", "happy"); };
+      if (it[0] === "yappy" && ck.own.yappy === 1) talk("I got a job! Yappy Intern, reporting for baking duty. Beep.", "happy");
+      else if (it[0] === "grandma" && ck.own.grandma === 1) talk("A grandma bot! She says I'm too thin. I'm made of plastic.", "happy");
+      else if (it[0] === "portal" && ck.own.portal === 1) talk("An AI that bakes cookies? Wait... is it going to replace me?", "shock"); };
     const trade = all => { const k = all ? Math.floor(ck.n / TRADE) : (ck.n >= TRADE ? 1 : 0); if (!k) return; ck.n -= k * TRADE; ckSave(); addCoins(k);
       const b = $g(all ? "ckTradeAll" : "ckTrade").getBoundingClientRect(); floatAt(b.left + b.width / 2, b.top, `+${k} 🪙`); ckRender();
       if (k >= 10) talk(`+${k} coins! Go spend them in the Bot Gacha.`, "happy"); };
     $g("ckTrade").onclick = () => trade(false); $g("ckTradeAll").onclick = () => trade(true);
-    $g("ckReset").onclick = () => { if (!confirm("Reset your bakery? Your cookies and shop items will be deleted. Coins stay.")) return; ck = { n: 0, total: 0, own: {} }; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); ckRender(); };
+    $g("ckReset").onclick = () => { if (!confirm("Reset your bakery? Your cookies, flavors and shop items will be deleted. Coins stay.")) return; ck = { n: 0, total: 0, own: {} }; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); flRender(); ckRender(); };
     // passive baking (also counts while the tab is open on another page)
     let lastT = performance.now(), saveT = 0;
     setInterval(() => { const now = performance.now(), dt = (now - lastT) / 1000; lastT = now; const r = cps(); if (r > 0) { gain(r * dt); if ((saveT += dt) > 3) { saveT = 0; ckSave(); } } if (!$g("gCookie").hidden) ckRender(); }, 200);
     addEventListener("pagehide", ckSave);
     // golden cookie
     const golden = () => { const play = document.querySelector('.page[data-page="play"]'); if (play && !play.hidden && !$g("gCookie").hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const g = document.createElement("button"); g.className = "ck-gold"; g.setAttribute("aria-label", "Golden cookie! Click it"); g.innerHTML = cookieSVG(true);
+        const g = document.createElement("button"); g.className = "ck-gold"; g.setAttribute("aria-label", "Golden gear! Click it"); g.innerHTML = cookieSVG(true);
         g.style.left = (40 + Math.random() * (innerWidth - 160)) + "px"; g.style.top = (90 + Math.random() * (innerHeight - 220)) + "px"; document.body.appendChild(g);
         const gone = setTimeout(() => g.remove(), 9000);
-        g.onclick = e => { clearTimeout(gone); g.remove(); if (Math.random() < .5) { const bonus = Math.max(30, Math.round(cps() * 60 + perClick() * 20)); gain(bonus); floatAt(e.clientX, e.clientY, "+" + fmt(bonus) + " 🍪"); talk(`Golden cookie! +${fmt(bonus)} cookies!`, "happy"); }
-          else { addCoins(5); floatAt(e.clientX, e.clientY, "+5 🪙"); talk("Golden cookie! +5 Yap Coins!", "happy"); } ckRender(); ckSave(); }; }
+        g.onclick = e => { clearTimeout(gone); g.remove(); if (Math.random() < .5) { const bonus = Math.max(30, Math.round(cps() * 60 + perClick() * 20)); gain(bonus); floatAt(e.clientX, e.clientY, "+" + fmt(bonus) + " 🍪"); talk(`Golden gear! +${fmt(bonus)} cookies!`, "happy"); }
+          else { addCoins(5); floatAt(e.clientX, e.clientY, "+5 🪙"); talk("Golden gear! +5 Yap Coins!", "happy"); } ckRender(); ckSave(); }; }
       setTimeout(golden, 30000 + Math.random() * 45000); };
     setTimeout(golden, 20000 + Math.random() * 20000);
     ckRender();
