@@ -336,10 +336,13 @@ const MODEL = "Spiritttttt/prompt-inverter";
 const DTYPE = new URLSearchParams(location.search).get("dtype") || "q8";  // ?dtype=fp32 loads the full-size model
 const $ = id => document.getElementById(id);
 let gen = null;
+let tok = null;
 async function load() {
-  const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+  const T = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
   const files = {};
-  return pipeline("text2text-generation", MODEL, {
+  // the tokenizer is unchanged by fine-tuning, so use the original Flan-T5 one (made for browsers)
+  tok = await T.AutoTokenizer.from_pretrained("Xenova/flan-t5-base");
+  return T.AutoModelForSeq2SeqLM.from_pretrained(MODEL, {
     dtype: DTYPE,
     progress_callback: p => {
       if (p.status === "progress" && p.total) {
@@ -358,8 +361,9 @@ $("liveBtn").onclick = async () => {
     if (!gen) { $("liveStatus").textContent = "Loading the model..."; gen = await load(); }
     $("liveStatus").textContent = "Thinking...";
     const t0 = performance.now();
-    const out = await gen(lines.join(" || "), { max_new_tokens: 160, no_repeat_ngram_size: 4 });
-    $("liveOut").textContent = out[0].generated_text;
+    const inputs = tok(lines.join(" || "), { truncation: true, max_length: 768 });
+    const ids = await gen.generate({ ...inputs, max_new_tokens: 160, no_repeat_ngram_size: 4 });
+    $("liveOut").textContent = tok.batch_decode(ids, { skip_special_tokens: true })[0];
     $("liveOut").className = "";
     $("liveStatus").textContent = `Done in ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
   } catch (e) {
