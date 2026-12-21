@@ -206,6 +206,11 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .thm-pre button{width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);outline:2px solid transparent;cursor:pointer;padding:0;transition:transform .15s}
 .thm-pre button:hover{transform:scale(1.15)}
 .thm-pre button.on{outline-color:var(--ink)}
+.thm-rgb{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.thm-ch{display:grid;grid-template-columns:14px 1fr 30px;align-items:center;gap:8px;margin:0;font-size:12px;letter-spacing:0;color:var(--ink)}
+.thm-ch input{width:100%;height:16px;margin:0;accent-color:var(--blue)}
+.thm-ch input[data-ch=r]{accent-color:#e53935}.thm-ch input[data-ch=g]{accent-color:#43a047}.thm-ch input[data-ch=b]{accent-color:#1e88e5}
+.thm-ch output{font-variant-numeric:tabular-nums;text-align:right;color:var(--mute)}
 .thm-name{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
 @media print{.thm-btn,.thm-panel{display:none}}
 
@@ -243,7 +248,15 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .gacha{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
 @media (max-width:760px){.gacha{grid-template-columns:1fr}}
 .gc-left{display:flex;flex-direction:column;align-items:center}
-.gc-left .gobtn{margin-top:10px;font-size:16px;padding:12px 26px}
+.gc-pulls{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.gc-pulls .gobtn{display:flex;flex-direction:column;align-items:center;font-size:15px;padding:8px 14px;line-height:1.2}
+.gc-pulls .gobtn small{font-size:11px;font-weight:600;opacity:.8}
+.gc-fast{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:13px;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer}
+.gc-multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;width:100%}
+.gc-card{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;text-align:center;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:5px 3px;animation:popIn .3s ease both;position:relative}
+.gc-card svg{width:52px;height:auto}
+.gc-card .nw{position:absolute;top:3px;right:4px;font-size:9px;background:#e53935;color:#fff;border-radius:6px;padding:0 4px}
+.gc-card.rare{border-color:#2f7de1}.gc-card.epic{border-color:#9b4dff;box-shadow:0 0 10px rgba(155,77,255,.4)}.gc-card.legendary{border-color:#f7b500;box-shadow:0 0 14px rgba(247,181,0,.6)}
 .gc-machine{width:220px}
 .gc-machine svg{width:100%;height:auto;display:block}
 .gc-machine .knob{transform-box:fill-box;transform-origin:center;transition:transform .6s ease}
@@ -322,6 +335,13 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 <script>
 window.yapColor=function(c){var r=document.documentElement,st=r.style;
   if(!c||c==="mono"){["--acc","--acc-d","--acc-dd","--hh1","--hh2","--hh3"].forEach(function(k){st.removeProperty(k)});r.dataset.theme="mono";return;}
+  st.removeProperty("--on");
+  if(String(c).indexOf("rgb:")===0){var v=c.slice(4).split(",").map(Number),R1=v[0]/255,G1=v[1]/255,B1=v[2]/255,mx=Math.max(R1,G1,B1),mn=Math.min(R1,G1,B1),d=mx-mn,L=(mx+mn)/2,H=0;
+    if(d){H=mx===R1?((G1-B1)/d)%6:mx===G1?(B1-R1)/d+2:(R1-G1)/d+4;H=Math.round((H*60+360)%360);}var S=d?Math.round(d/(1-Math.abs(2*L-1))*100):0;
+    var rgb="rgb("+v.join(",")+")",lum=.2126*R1+.7152*G1+.0722*B1;
+    st.setProperty("--acc",rgb);st.setProperty("--acc-d","color-mix(in srgb,"+rgb+" 72%,#000)");st.setProperty("--acc-dd","color-mix(in srgb,"+rgb+" 55%,#fff)");
+    st.setProperty("--hh1","hsl("+H+" "+S+"% 15%)");st.setProperty("--hh2","hsl("+H+" "+S+"% 32%)");st.setProperty("--hh3","hsl("+((H+28)%360)+" "+S+"% 48%)");
+    if(lum>.62)st.setProperty("--on","#111");r.dataset.theme="custom";return;}
   var a=String(c).split(","),h=+a[0],s=+a[1];if(isNaN(h)||isNaN(s)){r.dataset.theme="mono";return;}
   st.setProperty("--acc","hsl("+h+" "+s+"% 44%)");st.setProperty("--acc-d","hsl("+h+" "+s+"% 34%)");st.setProperty("--acc-dd","hsl("+h+" "+Math.max(s,40)+"% 74%)");
   st.setProperty("--hh1","hsl("+h+" "+s+"% 15%)");st.setProperty("--hh2","hsl("+h+" "+s+"% 34%)");st.setProperty("--hh3","hsl("+((h+28)%360)+" "+s+"% 50%)");r.dataset.theme="custom";};
@@ -559,12 +579,17 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
       <div class="scorebar">
         <div class="sc you"><span>Yap Coins</span><b id="gcCoins">0</b></div>
         <div class="sc"><span>Collected</span><b id="gcOwned">0</b></div>
-        <div class="rnd">1 pull = 3 coins · duplicates refund 1</div>
+        <div class="rnd">1 pull = 3 coins · 10-pull = 27 and guarantees a Rare or better · duplicates refund 1</div>
       </div>
       <div class="gacha">
         <div class="gc-left">
           <div class="gc-machine" id="gcMachine"></div>
-          <button class="btn solid gobtn" id="gcPull">Pull! (3 coins)</button>
+          <div class="gc-pulls">
+            <button class="btn solid gobtn" id="gcPull" data-n="1">Pull ×1<small>3 coins</small></button>
+            <button class="btn solid gobtn" data-n="3">Pull ×3<small>9 coins</small></button>
+            <button class="btn solid gobtn" data-n="10">Pull ×10<small>27 coins</small></button>
+          </div>
+          <label class="gc-fast"><input type="checkbox" id="gcFast"> Fast pull (skip the animation)</label>
           <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins: 2 per point in Beat the bot, 4 per honest account found, or trade cookies from the Robo Cookie Factory.</p>
         </div>
         <div class="gc-right">
@@ -937,12 +962,18 @@ $("liveBtn").onclick = async () => {
   document.body.appendChild(btn);
   let panel=null;
   const R2=90;
-  const hs=()=>color==="mono"?null:color.split(",").map(Number);
-  const nameOf=()=>{const p=PRESETS.find(x=>x[0]===color); if(p) return p[1]; const v=hs(); return v?`Custom (hue ${v[0]}°)`:"Mono";};
+  const toHS=(r,g,b)=>{ r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn, l=(mx+mn)/2; let h=0;
+      if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h=Math.round((h*60+360)%360);} return [h, d?Math.round(d/(1-Math.abs(2*l-1))*100):0]; };
+  const hs=()=>color==="mono"?null:color.startsWith("rgb:")?toHS(...color.slice(4).split(",").map(Number)):color.split(",").map(Number);
+  const nameOf=()=>{const p=PRESETS.find(x=>x[0]===color); if(p) return p[1]; if(color.startsWith("rgb:")) return `RGB (${color.slice(4).replace(/,/g,", ")})`; const v=hs(); return v?`Custom (hue ${v[0]}°)`:"Mono";};
   const placeKnob=()=>{ if(!panel) return; const k=panel.querySelector(".thm-knob"), v=hs();
     if(!v){k.style.left="50%";k.style.top="50%";k.style.background="#111";}
-    else{const ang=v[0]*Math.PI/180, r=v[1]/100*R2; k.style.left=(R2+r*Math.cos(ang))+"px"; k.style.top=(R2+r*Math.sin(ang))+"px"; k.style.background=`hsl(${v[0]} ${v[1]}% 50%)`;}
+    else{const ang=v[0]*Math.PI/180, r=v[1]/100*R2; k.style.left=(R2+r*Math.cos(ang))+"px"; k.style.top=(R2+r*Math.sin(ang))+"px"; k.style.background=color.startsWith("rgb:")?`rgb(${color.slice(4)})`:`hsl(${v[0]} ${v[1]}% 50%)`;}
     panel.querySelector(".thm-name").textContent=nameOf();
+    // sync RGB sliders with the current accent
+    const rgb=(()=>{ if(color.startsWith("rgb:")) return color.slice(4).split(",").map(Number); if(!v) return [17,17,17]; const h=v[0]/360, sa=v[1]/100, l=.44, q=l<.5?l*(1+sa):l+sa-l*sa, p=2*l-q;
+      const f=t=>{t=(t+1)%1; return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p;}; return [f(h+1/3),f(h),f(h-1/3)].map(x=>Math.round(x*255)); })();
+    panel.querySelectorAll(".thm-ch input").forEach((inp,i)=>{ if(document.activeElement!==inp) inp.value=rgb[i]; inp.nextElementSibling.textContent=inp.value; });
     panel.querySelectorAll(".thm-pre button").forEach(b=>b.classList.toggle("on",b.dataset.c===color)); };
   const setColor=c=>{color=c; yapColor(c); set("yap-color",c); placeKnob();};
   const render=()=>{
@@ -950,18 +981,25 @@ $("liveBtn").onclick = async () => {
     <h5>Color</h5><div class="thm-wheel" tabindex="0" role="slider" aria-label="Color wheel: arrow keys change the hue" aria-valuemin="0" aria-valuemax="359"><div class="thm-knob"></div><label class="thm-pick" title="Pick any color"><input type="color" id="thmPick" aria-label="Pick any color"><span>+</span></label></div>
     <div class="thm-pre">${PRESETS.map(([c,n])=>`<button data-c="${c}" title="${n}" aria-label="${n}" style="background:${c==="mono"?"linear-gradient(135deg,#111 50%,#f2f2f2 50%)":`hsl(${c.split(",")[0]} ${c.split(",")[1]}% 46%)`}"></button>`).join("")}</div>
     <div class="thm-name"></div>
+    <div class="thm-rgb">${["r","g","b"].map(c=>`<label class="thm-ch"><span>${c.toUpperCase()}</span><input type="range" min="0" max="255" data-ch="${c}"><output></output></label>`).join("")}</div>
     <div class="thm-row"><span>Yappy the robot</span><button class="tgl" data-y="1" role="switch" aria-label="Show Yappy the robot" aria-checked="${window.yappyGet && window.yappyGet() === "on"}"></button></div>`;
     const w=panel.querySelector(".thm-wheel"); let raf=0, last=null;
     const fromEvent=e=>{const r=w.getBoundingClientRect(), dx=e.clientX-r.left-r.width/2, dy=e.clientY-r.top-r.height/2;
       const h=Math.round((Math.atan2(dy,dx)*180/Math.PI+360)%360), sat=Math.round(Math.min(1,Math.hypot(dx,dy)/(r.width/2))*100);
       last=`${h},${Math.max(sat,8)}`; color=last; yapColor(last); placeKnob(); clearTimeout(raf); raf=setTimeout(()=>set("yap-color",last),150);};
+    const fromRGB=(r,g,b)=>{ r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn, l=(mx+mn)/2; let h=0;
+      if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h=Math.round((h*60+360)%360);}
+      const sat=d?Math.round(d/(1-Math.abs(2*l-1))*100):0; return sat<6?"mono":`${h},${Math.max(25,Math.min(100,sat))}`; };
+    panel.querySelectorAll(".thm-ch input").forEach(inp=>{
+      inp.addEventListener("pointerdown",()=>root.classList.add("no-anim")); inp.addEventListener("change",()=>root.classList.remove("no-anim"));
+      inp.addEventListener("input",()=>{ const [r,g,b]=[...panel.querySelectorAll(".thm-ch input")].map(x=>+x.value); inp.nextElementSibling.textContent=inp.value; setColor(`rgb:${r},${g},${b}`); }); });
     const pk=panel.querySelector("#thmPick");
     pk.addEventListener("click",e=>e.stopPropagation()); pk.addEventListener("pointerdown",e=>e.stopPropagation());
     pk.addEventListener("input",()=>{const x=pk.value, r=parseInt(x.slice(1,3),16)/255, g=parseInt(x.slice(3,5),16)/255, b=parseInt(x.slice(5,7),16)/255;
       const mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn, l=(mx+mn)/2; let h=0;
       if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4; h=Math.round((h*60+360)%360);}
       const sat=d?Math.round(d/(1-Math.abs(2*l-1))*100):0;
-      setColor(sat<8?"mono":`${h},${Math.max(30,sat)}`);});
+      setColor(`rgb:${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)}`);});
     w.addEventListener("pointerdown",e=>{root.classList.add("no-anim"); w.setPointerCapture(e.pointerId); fromEvent(e);});
     const endDrag=()=>setTimeout(()=>root.classList.remove("no-anim"),50);
     w.addEventListener("pointerup",endDrag); w.addEventListener("pointercancel",endDrag);
@@ -988,7 +1026,7 @@ $("liveBtn").onclick = async () => {
 <script>
 (function(){
   // ---------- Yappy the robot (original drawing) ----------
-  let F="#1b1d22", G="#6ef0c2", B="#e9ecef"; const K="#22252b";
+  let F="#1b1d22", G="#ffcf4a", B="#e9ecef"; const K="#22252b";
   // ---- gacha items (all original doodles) ----
   const ITEMS=[
     ["party","Party Hat","common",{acc:`<path d="M37 20L50-12L63 20Z" fill="#ff4f9a" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 8l14 4M45 0l9 3" stroke="#ffe066" stroke-width="3"/><circle cx="50" cy="-13" r="4.5" fill="#ffe066" stroke="${K}" stroke-width="2"/>`}],
@@ -1026,6 +1064,35 @@ $("liveBtn").onclick = async () => {
     ["lava","Lava Yappy","legendary",{body:"#3e2723",eye:"#ffab00",screen:"#1a0d00",acc:`<path d="M16 30q8 6 4 16M84 26q-6 10 0 18M40 76q4 10-2 20M64 78q-6 8 0 18" stroke="#ff6d00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 18q4-14 8-8q4-12 8 8" fill="#ff9100" stroke="#ff3d00" stroke-width="2"/><circle cx="20" cy="2" r="2.5" fill="#ffab00"/><circle cx="84" cy="0" r="2" fill="#ff6d00"/>`}],
     ["rainbow","Rainbow Yappy","legendary",{body:"#fff3e0",eye:"#fff",screen:"#1b1d22",acc:`${["#ef5350","#ffa726","#ffee58","#66bb6a","#42a5f5","#ab47bc"].map((c,i)=>`<path d="M${8+i*4} 20Q50 ${-26+i*5} ${92-i*4} 20" stroke="${c}" stroke-width="4" fill="none"/>`).join("")}<path d="M10 104q10-6 20 0t20 0 20 0 20 0" stroke="#ab47bc" stroke-width="3" fill="none"/>`}],
     ["mecha","Mecha Yappy","legendary",{body:"#546e7a",eye:"#ff1744",screen:"#000",acc:`<rect x="4" y="76" width="22" height="18" rx="4" fill="#37474f" stroke="${K}" stroke-width="2.5"/><rect x="74" y="76" width="22" height="18" rx="4" fill="#37474f" stroke="${K}" stroke-width="2.5"/><path d="M30 18l-8-14h12zM70 18l8-14H66z" fill="#ff1744" stroke="${K}" stroke-width="2"/><path d="M26 66h48" stroke="#ff1744" stroke-width="2" opacity=".7"/><circle cx="15" cy="85" r="3.5" fill="#00e5ff"/><circle cx="85" cy="85" r="3.5" fill="#00e5ff"/>`}],
+    ["sprout","Leaf Sprout","common",{acc:`<path d="M50 18V2" stroke="#558b2f" stroke-width="3"/><path d="M50 6q-16-2-18-14q14-2 18 14zM50 4q14-6 20-18q-16 0-20 18z" fill="#8bc34a" stroke="${K}" stroke-width="2"/>`}],
+    ["nerd","Nerd Glasses","common",{acc:`<rect x="29" y="35" width="19" height="16" rx="3" fill="rgba(255,255,255,.18)" stroke="#111" stroke-width="3.5"/><rect x="52" y="35" width="19" height="16" rx="3" fill="rgba(255,255,255,.18)" stroke="#111" stroke-width="3.5"/><path d="M48 41h4" stroke="#111" stroke-width="3"/><rect x="47" y="38" width="6" height="5" fill="#fff"/>`}],
+    ["clown","Clown Nose","common",{acc:`<circle cx="50" cy="50" r="7" fill="#e53935" stroke="${K}" stroke-width="2"/><circle cx="48" cy="48" r="2" fill="#fff" opacity=".7"/>`}],
+    ["band","Sport Headband","common",{acc:`<rect x="14" y="24" width="72" height="8" fill="#fff" stroke="${K}" stroke-width="2"/><path d="M14 26h72M14 30h72" stroke="#e53935" stroke-width="1.6"/>`}],
+    ["bandana","Bandana","common",{acc:`<path d="M15 26q35-24 70 0z" fill="#1565c0" stroke="${K}" stroke-width="2"/><circle cx="34" cy="20" r="1.8" fill="#fff"/><circle cx="50" cy="16" r="1.8" fill="#fff"/><circle cx="66" cy="20" r="1.8" fill="#fff"/><path d="M84 24l10-4-4 10" fill="#1565c0" stroke="${K}" stroke-width="2"/>`}],
+    ["lemon","Lemon Yappy","common",{body:"#fff59d"}],
+    ["sky","Sky Yappy","common",{body:"#b3e5fc"}],
+    ["peach","Peach Yappy","common",{body:"#ffccbc"}],
+    ["lilac","Lilac Yappy","common",{body:"#e1bee7"}],
+    ["antlers","Reindeer Antlers","rare",{acc:`<path d="M30 20l-6-16-8-2M24 10l-8 4M70 20l6-16 8-2M76 10l8 4" stroke="#6d4c41" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="50" r="6" fill="#e53935"/>`}],
+    ["elf","Elf Hat","rare",{acc:`<path d="M20 22Q40-6 78-12Q60 4 80 22z" fill="#43a047" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="17" width="64" height="8" rx="4" fill="#e53935" stroke="${K}" stroke-width="2"/><circle cx="78" cy="-12" r="5" fill="#ffd54f" stroke="${K}" stroke-width="2"/>`}],
+    ["sombrero","Sombrero","rare",{acc:`<ellipse cx="50" cy="20" rx="48" ry="8" fill="#ffca28" stroke="${K}" stroke-width="2.5"/><path d="M32 20q0-28 18-28t18 28z" fill="#ffca28" stroke="${K}" stroke-width="2.5"/><path d="M33 12h34" stroke="#e53935" stroke-width="4"/><path d="M6 20h88" stroke="#43a047" stroke-width="2" stroke-dasharray="4 4"/>`}],
+    ["headset","Gamer Headset","rare",{acc:`<path d="M13 42Q13 6 50 6Q87 6 87 42" fill="none" stroke="#212121" stroke-width="6"/><rect x="4" y="32" width="14" height="24" rx="6" fill="#212121" stroke="#00e676" stroke-width="2"/><rect x="82" y="32" width="14" height="24" rx="6" fill="#212121" stroke="#00e676" stroke-width="2"/><path d="M10 54q4 14 22 10" stroke="#212121" stroke-width="3" fill="none"/><circle cx="33" cy="64" r="3" fill="#00e676"/>`}],
+    ["hoodie","Hacker Hoodie","rare",{body:"#263238",eye:"#00e676",acc:`<path d="M10 52Q10 4 50 4T90 52l-6 24H16z" fill="none" stroke="#37474f" stroke-width="7"/><text x="50" y="99" font-size="9" text-anchor="middle" fill="#00e676" font-family="monospace" font-weight="700">sudo</text>`}],
+    ["pumpkin","Pumpkin Head","rare",{body:"#ff9800",eye:"#ffeb3b",screen:"#3e2723",acc:`<path d="M48 18q0-10 6-12" stroke="#4e342e" stroke-width="4" fill="none"/><path d="M54 8q8-6 12 2q-8 2-12-2z" fill="#66bb6a"/><path d="M32 22v50M68 22v50" stroke="#e65100" stroke-width="2" opacity=".5"/>`}],
+    ["copper","Copper Yappy","rare",{body:"#d08a55",eye:"#ffe0b2",screen:"#3b2416"}],
+    ["camo","Camo Yappy","rare",{body:"#8d9b6a",acc:`<path d="M20 30q8-4 12 2t-8 8zM62 22q10 0 8 8t-10-2zM34 82q8-4 12 2t-8 6zM60 90q6-6 10 0t-8 4z" fill="#556b2f"/>`}],
+    ["knight","Knight Helmet","epic",{body:"#b0bec5",acc:`<path d="M14 46Q14 2 50 2T86 46v10H14z" fill="#90a4ae" stroke="${K}" stroke-width="2.5" opacity=".95"/><rect x="22" y="36" width="56" height="8" rx="2" fill="#263238"/><path d="M30 46v12M40 46v12M50 46v12M60 46v12M70 46v12" stroke="#263238" stroke-width="2.5"/><path d="M50 2q6-16 22-14q-10 6-12 16" fill="#e53935" stroke="${K}" stroke-width="2"/>`}],
+    ["samurai","Samurai Kabuto","epic",{acc:`<path d="M12 28Q14 0 50 0T88 28l-8-2Q70 10 50 10T20 26z" fill="#b71c1c" stroke="${K}" stroke-width="2.5"/><path d="M50 4L30-16M50 4L70-16" stroke="#ffc107" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="6" r="5" fill="#ffc107" stroke="${K}" stroke-width="2"/>`}],
+    ["diver","Deep Sea Diver","epic",{body:"#b87333",eye:"#80d8ff",screen:"#0d2a3a",acc:`<circle cx="50" cy="46" r="20" fill="rgba(128,216,255,.25)" stroke="#8d5524" stroke-width="5"/><circle cx="26" cy="20" r="4" fill="#ffd54f" stroke="${K}" stroke-width="1.5"/><circle cx="74" cy="20" r="4" fill="#ffd54f" stroke="${K}" stroke-width="1.5"/><circle cx="92" cy="10" r="3" fill="none" stroke="#81d4fa" stroke-width="1.5"/><circle cx="96" cy="0" r="2" fill="none" stroke="#81d4fa" stroke-width="1.5"/>`}],
+    ["bee","Bumble Bee","epic",{body:"#ffd54f",acc:`<path d="M15 30h70M15 44h70M29 86h42" stroke="#212121" stroke-width="6" opacity=".85"/><path d="M38 18q-8-16-2-20M62 18q8-16 2-20" stroke="${K}" stroke-width="2.5" fill="none"/><circle cx="36" cy="-2" r="3" fill="${K}"/><circle cx="64" cy="-2" r="3" fill="${K}"/><ellipse cx="14" cy="80" rx="12" ry="8" fill="rgba(225,245,254,.85)" stroke="${K}" stroke-width="1.5"/><ellipse cx="86" cy="80" rx="12" ry="8" fill="rgba(225,245,254,.85)" stroke="${K}" stroke-width="1.5"/>`}],
+    ["frog","Frog Friend","epic",{body:"#81c784",eye:"#fff59d",acc:`<circle cx="32" cy="14" r="11" fill="#81c784" stroke="${K}" stroke-width="2.5"/><circle cx="68" cy="14" r="11" fill="#81c784" stroke="${K}" stroke-width="2.5"/><circle cx="32" cy="14" r="5" fill="#212121"/><circle cx="68" cy="14" r="5" fill="#212121"/><circle cx="24" cy="66" r="4" fill="#f48fb1" opacity=".8"/><circle cx="76" cy="66" r="4" fill="#f48fb1" opacity=".8"/>`}],
+    ["panda","Panda","epic",{body:"#fafafa",acc:`<circle cx="22" cy="18" r="10" fill="#212121"/><circle cx="78" cy="18" r="10" fill="#212121"/><rect x="9" y="36" width="8" height="18" rx="3" fill="#212121"/><rect x="83" y="36" width="8" height="18" rx="3" fill="#212121"/><path d="M29 80q21 10 42 0" stroke="#212121" stroke-width="6" fill="none"/>`}],
+    ["neon","Neon Yappy","epic",{body:"#1a1a2e",eye:"#00fff0",screen:"#0b0b16",acc:`<rect x="15" y="18" width="70" height="56" rx="16" fill="none" stroke="#ff2bd6" stroke-width="2.5"/><rect x="29" y="77" width="42" height="26" rx="9" fill="none" stroke="#00fff0" stroke-width="2.5"/><circle cx="50" cy="6" r="7" fill="none" stroke="#ff2bd6" stroke-width="2"/>`}],
+    ["shadow","Shadow Yappy","epic",{body:"#2b2b30",eye:"#ff5252",screen:"#000"}],
+    ["dragon","Dragon Yappy","legendary",{body:"#c62828",eye:"#ffeb3b",screen:"#1a0000",acc:`<path d="M26 20l-10-22 18 14zM74 20l10-22-18 14z" fill="#ffb300" stroke="${K}" stroke-width="2"/><path d="M6 60Q-6 30 14 30q-4 14 4 26zM94 60q12-30-8-30q4 14-4 26z" fill="#8e0000" stroke="${K}" stroke-width="2"/><path d="M70 100q22 6 26-14l6 4-2-8-8 2 3 2q-2 10-20 10" fill="#c62828" stroke="${K}" stroke-width="1.5"/><path d="M60 58q10 2 14-4" stroke="#ff9100" stroke-width="3" fill="none"/>`}],
+    ["pixel","Pixel Yappy","legendary",{body:"#7e57c2",eye:"#76ff03",screen:"#000",acc:`${[[4,40],[8,36],[90,44],[94,48],[20,2],[80,0],[12,90],[86,92]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="5" height="5" fill="${["#76ff03","#ff4081","#40c4ff","#ffd740"][i%4]}"/>`).join("")}<path d="M15 18h70M15 74h70" stroke="#b39ddb" stroke-width="2" stroke-dasharray="5 5"/>`}],
+    ["glitch","Glitch Yappy","legendary",{body:"#eceff1",eye:"#ff1744",screen:"#000",acc:`<rect x="10" y="30" width="30" height="5" fill="#00e5ff" opacity=".8"/><rect x="58" y="58" width="34" height="4" fill="#ff1744" opacity=".8"/><rect x="22" y="84" width="20" height="4" fill="#76ff03" opacity=".8"/><text x="50" y="-4" font-size="11" font-family="monospace" text-anchor="middle" fill="#ff1744" font-weight="700">ERR0R</text>`}],
+    ["king","Cosmic King","legendary",{body:"#311b92",eye:"#ffd740",screen:"#0d0030",acc:`<path d="M26 20V-2l12 10L50-10l12 18L74-2v22z" fill="#ffd740" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="6" r="4" fill="#e040fb"/><path d="M12 76q-6 20 4 30h68q10-10 4-30" fill="#7c4dff" opacity=".55"/>${[[20,30],[82,40],[16,92],[86,96],[40,100]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`).join("")}`}],
     ["gold","Golden Yappy","legendary",{body:"#ffd54a",eye:"#fff3b0",acc:`<path d="M30 19V0l10 9L50-5l10 14L70 0v19z" fill="#ffc107" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="9" r="3.5" fill="#e53935"/><circle cx="37" cy="13" r="2.5" fill="#29b6f6"/><circle cx="63" cy="13" r="2.5" fill="#29b6f6"/><path d="M8 20l3 3M92 20l-3 3M4 70l4-1M96 70l-4-1" stroke="#ffc107" stroke-width="3" stroke-linecap="round"/>`}],
     ["galaxy","Galaxy Yappy","legendary",{body:"#3a2a7a",eye:"#ff7ad9",screen:"#120b2e",acc:`<circle cx="24" cy="24" r="1.6" fill="#fff"/><circle cx="76" cy="68" r="1.4" fill="#fff"/><circle cx="36" cy="88" r="1.3" fill="#fff"/><circle cx="66" cy="96" r="1.6" fill="#fff"/><path d="M80 24l1.5 3 3 1.5-3 1.5L80 33l-1.5-3-3-1.5 3-1.5z" fill="#ffe680"/><ellipse cx="50" cy="-4" rx="26" ry="5" fill="none" stroke="#b388ff" stroke-width="3" transform="rotate(-10 50 -4)"/><circle cx="50" cy="-4" r="7" fill="#7c4dff" stroke="${K}" stroke-width="2"/>`}]
   ];
@@ -1047,7 +1114,7 @@ $("liveBtn").onclick = async () => {
   };
   const robot = (mood="normal", extra="", skin=equipped) => {
     const it = ITEM[skin] && ITEM[skin][3] || {};
-    B = it.body || "#e9ecef"; G = it.eye || "#6ef0c2"; F = it.screen || "#1b1d22";
+    B = it.body || "#e9ecef"; G = it.eye || "#ffcf4a"; F = it.screen || "#1b1d22";
     return `
     <line x1="50" y1="18" x2="50" y2="7" stroke="${K}" stroke-width="3"/><circle class="bulb" cx="50" cy="6" r="5" fill="var(--blue)" stroke="${K}" stroke-width="2"/>
     <rect x="9" y="36" width="8" height="18" rx="3" fill="${B}" stroke="${K}" stroke-width="2.5"/><rect x="83" y="36" width="8" height="18" rx="3" fill="${B}" stroke="${K}" stroke-width="2.5"/>
@@ -1172,8 +1239,7 @@ $("liveBtn").onclick = async () => {
     if ($g("ckCoins")) $g("ckCoins").textContent = coins;
     if (!$g("gcCoins")) return;
     $g("gcCoins").textContent = coins; $g("gcOwned").textContent = `${owned.length}/${ITEMS.length}`;
-    $g("gcPull").disabled = coins < 3 || gcRender.busy;
-    $g("gcPull").textContent = coins < 3 ? "Need 3 coins" : "Pull! (3 coins)";
+    document.querySelectorAll(".gc-pulls .gobtn").forEach(b => { b.disabled = coins < +b.dataset.n * 3 - (b.dataset.n === "10" ? 3 : 0) || gcRender.busy; });
     const cell = (id, name, rar, have) => `<button class="gc-item ${rar} ${have ? "" : "locked"} ${equipped === id ? "on" : ""}" data-id="${id}" ${have ? "" : "disabled"} title="${have ? "Wear " + name : "Not collected yet"}"><svg viewBox="0 -18 100 124">${robot("happy", "", id)}</svg>${have ? name : "???"}</button>`;
     $g("gcGrid").innerHTML = cell("none", "Classic", "common", true) + ITEMS.map(([id, n, r]) => cell(id, n, r, owned.includes(id))).join("");
   };
@@ -1181,26 +1247,43 @@ $("liveBtn").onclick = async () => {
     $g("gcMachine").innerHTML = machine();
     $g("gcGrid").onclick = e => { const b = e.target.closest(".gc-item"); if (!b || b.disabled) return; equipped = b.dataset.id; sset("yap-equip", equipped); draw(); applyState(); gcRender();
       talk(equipped === "none" ? "Back to basics. Classic me." : pick(["How do I look? Be honest. Actually, don't.", "Fashion icon unlocked.", `Wearing the ${ITEM[equipped][1]}. Feeling powerful.`]), "happy"); };
-    $g("gcPull").onclick = () => {
-      if (coins < 3 || gcRender.busy) return;
-      gcRender.busy = true; coins -= 3; sset("yap-coins", coins); gcRender();
-      let x = Math.random() * 100, rar = "common"; for (const [r, w] of RAR) { if (x < w) { rar = r; break; } x -= w; }
-      const pool = ITEMS.filter(it => it[2] === rar), it = pick(pool), dupe = owned.includes(it[0]);
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const m = $g("gcMachine"); m.classList.remove("turn"); void m.offsetWidth; m.classList.add("turn");
-      const res = $g("gcResult"); res.className = "gc-result";
-      res.innerHTML = `<div class="gc-capsule" style="background:linear-gradient(180deg,${CAP[rar]} 50%,#fff 50%);border:3px solid ${K}"></div><p style="margin:0;font-weight:700">${rar === "legendary" ? "Whoa... it's glowing!" : rar === "epic" ? "Ooh, this one's shiny..." : "Opening..."}</p>`;
+    if ($g("gcFast")) { $g("gcFast").checked = sget("yap-fast", "0") === "1"; $g("gcFast").onchange = () => sset("yap-fast", $g("gcFast").checked ? "1" : "0"); }
+    const roll = forceRare => { let x = Math.random() * 100, rar = "common"; for (const [r, w] of RAR) { if (x < w) { rar = r; break; } x -= w; }
+      if (forceRare && rar === "common") rar = Math.random() < .75 ? "rare" : Math.random() < .8 ? "epic" : "legendary";
+      return pick(ITEMS.filter(it => it[2] === rar)); };
+    const RANK = { common: 0, rare: 1, epic: 2, legendary: 3 };
+    const doPull = n => {
+      const price = n === 10 ? 27 : n * 3;
+      if (coins < price || gcRender.busy) return;
+      gcRender.busy = true; coins -= price; sset("yap-coins", coins); gcRender();
+      const got = Array.from({ length: n }, () => roll(false));
+      if (n === 10 && !got.some(it => it[2] !== "common")) got[Math.floor(Math.random() * 10)] = roll(true);
+      const best = got.reduce((a, it) => RANK[it[2]] > RANK[a[2]] ? it : a, got[0]), rar = best[2];
+      const fast = $g("gcFast") && $g("gcFast").checked, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const res = $g("gcResult");
+      if (!fast) { const m = $g("gcMachine"); m.classList.remove("turn"); void m.offsetWidth; m.classList.add("turn");
+        res.className = "gc-result";
+        res.innerHTML = `<div class="gc-capsule" style="background:linear-gradient(180deg,${CAP[rar]} 50%,#fff 50%);border:3px solid ${K}"></div><p style="margin:0;font-weight:700">${rar === "legendary" ? "Whoa... it's glowing!" : rar === "epic" ? "Ooh, this one's shiny..." : n > 1 ? `Opening ${n} capsules...` : "Opening..."}</p>`; }
       setTimeout(() => {
-        if (dupe) coins += 1; else owned.push(it[0]);
-        sset("yap-owned", JSON.stringify(owned)); sset("yap-coins", coins);
+        let refund = 0; const fresh = [];
+        got.forEach(it => { if (owned.includes(it[0])) refund++; else { owned.push(it[0]); fresh.push(it[0]); } });
+        coins += refund; sset("yap-owned", JSON.stringify(owned)); sset("yap-coins", coins);
         res.className = "gc-result gcpop " + rar;
-        res.innerHTML = `<svg viewBox="0 -18 100 124">${robot("happy", "", it[0])}</svg><div><span class="rar ${rar}">${rar}</span><h4>${it[1]}</h4><p class="note" style="margin:0">${dupe ? "Duplicate! You get 1 coin back." : "New! Added to your collection."}</p><button class="linkbtn" id="gcWear">Put it on Yappy</button></div>`;
-        $g("gcWear").onclick = () => { equipped = it[0]; sset("yap-equip", equipped); draw(); applyState(); gcRender(); talk("Ooh, new look! Thanks!", "happy"); };
+        if (n === 1) {
+          const it = got[0], dupe = !fresh.length;
+          res.innerHTML = `<svg viewBox="0 -18 100 124">${robot("happy", "", it[0])}</svg><div><span class="rar ${rar}">${rar}</span><h4>${it[1]}</h4><p class="note" style="margin:0">${dupe ? "Duplicate! You get 1 coin back." : "New! Added to your collection."}</p><button class="linkbtn" data-wear="${it[0]}">Put it on Yappy</button></div>`;
+        } else {
+          const seen = new Set();
+          res.innerHTML = `<div style="width:100%"><p style="margin:0 0 8px;font-weight:700">${n}-pull: ${fresh.length} new${refund ? `, ${refund} duplicate${refund > 1 ? "s" : ""} (+${refund} coin${refund > 1 ? "s" : ""})` : ""}. Click one to wear it.</p><div class="gc-multi">${got.map((it, k) => { const isNew = fresh.includes(it[0]) && !seen.has(it[0]); if (isNew) seen.add(it[0]);
+            return `<button class="gc-card ${it[2]}" data-wear="${it[0]}" style="animation-delay:${fast ? 0 : k * .07}s;font:inherit;font-size:11px;font-weight:700;cursor:pointer;color:var(--ink)">${isNew ? '<span class="nw">NEW</span>' : ""}<svg viewBox="0 -18 100 124">${robot("happy", "", it[0])}</svg>${it[1]}</button>`; }).join("")}</div></div>`;
+        }
+        res.querySelectorAll("[data-wear]").forEach(bt => bt.onclick = () => { equipped = bt.dataset.wear; sset("yap-equip", equipped); draw(); applyState(); gcRender(); talk(`Wearing the ${ITEM[equipped][1]}. Looking sharp!`, "happy"); });
         gcRender.busy = false; gcRender();
-        if (!calm && (rar === "legendary" || rar === "epic")) { const q = res.getBoundingClientRect(); for (let k = 0; k < (rar === "legendary" ? 3 : 1); k++) setTimeout(() => burst(q.left + 60, q.top + 30), k * 250); }
-        talk(rar === "legendary" ? `LEGENDARY?! The ${it[1]}! I'm literally shaking.` : rar === "epic" ? `Epic pull! ${it[1]}!` : dupe ? pick(["A duplicate. Gacha gonna gacha.", "Got that one already. The machine is mocking us."]) : pick([`${it[1]}! Cute.`, `New outfit: ${it[1]}.`, "Not bad! Spin again?"]), rar === "common" && dupe ? "sad" : "happy");
-      }, calm ? 200 : 1500);
+        if (!calm && RANK[rar] >= 2) { const q = res.getBoundingClientRect(); for (let k = 0; k < (rar === "legendary" ? 3 : 1); k++) setTimeout(() => burst(q.left + 80, q.top + 30), k * 250); }
+        talk(rar === "legendary" ? `LEGENDARY?! The ${best[1]}! I'm literally shaking.` : rar === "epic" ? `Epic pull! ${best[1]}!` : n > 1 ? pick([`${fresh.length} new outfits! My closet is overflowing.`, "Bulk shopping. Respect."]) : !fresh.length ? pick(["A duplicate. Gacha gonna gacha.", "Got that one already. The machine is mocking us."]) : pick([`${best[1]}! Cute.`, `New outfit: ${best[1]}.`, "Not bad! Spin again?"]), !fresh.length ? "sad" : "happy");
+      }, fast || calm ? 60 : (n === 1 ? 1500 : 1900));
     };
+    document.querySelectorAll(".gc-pulls .gobtn").forEach(bt => bt.onclick = () => doPull(+bt.dataset.n));
     gcRender();
   }
   function burst(x, y) { const cols = ["#f7b500", "#ff6a00", "#9b4dff", "#2f7de1", "#ff4f9a"]; for (let i = 0; i < 26; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = cols[i % cols.length]; c.style.setProperty("--dx", (Math.random() * 280 - 140) + "px"); c.style.setProperty("--dy", (Math.random() * 240 + 40) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 1500); } }
