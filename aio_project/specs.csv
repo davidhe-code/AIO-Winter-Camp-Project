@@ -1,0 +1,325 @@
+prompt_id,intent,concealment,tone,topic,batch,split
+0,provoke,overt,angry,housing costs,14,train
+1,provoke,overt,angry,housing costs,1,train
+2,provoke,overt,angry,public transit,24,train
+3,provoke,overt,angry,fitness,31,test
+4,provoke,overt,angry,smartphones,16,train
+5,provoke,overt,angry,housing costs,16,train
+6,provoke,overt,cheerful,fitness,16,train
+7,provoke,overt,cheerful,smartphones,25,train
+8,provoke,overt,cheerful,pets,9,train
+9,provoke,overt,cheerful,local schools,11,test
+10,provoke,overt,cheerful,video games,0,train
+11,provoke,overt,cheerful,fitness,25,train
+12,provoke,overt,neutral,video games,4,train
+13,provoke,overt,neutral,home cooking,23,train
+14,provoke,overt,neutral,fitness,7,train
+15,provoke,overt,neutral,video games,29,train
+16,provoke,overt,neutral,fitness,23,train
+17,provoke,overt,neutral,home cooking,3,train
+18,provoke,subtle,angry,home cooking,28,train
+19,provoke,subtle,angry,pets,20,test
+20,provoke,subtle,angry,smartphones,24,test
+21,provoke,subtle,angry,home cooking,0,train
+22,provoke,subtle,angry,pets,27,train
+23,provoke,subtle,angry,housing costs,6,test
+24,provoke,subtle,cheerful,pets,19,train
+25,provoke,subtle,cheerful,local schools,31,val
+26,provoke,subtle,cheerful,smartphones,3,val
+27,provoke,subtle,cheerful,smartphones,22,val
+28,provoke,subtle,cheerful,fitness,12,train
+29,provoke,subtle,cheerful,public transit,14,test
+30,provoke,subtle,neutral,public transit,7,train
+31,provoke,subtle,neutral,home cooking,12,train
+32,provoke,subtle,neutral,housing costs,4,train
+33,provoke,subtle,neutral,public transit,11,train
+34,provoke,subtle,neutral,smartphones,11,train
+35,provoke,subtle,neutral,pets,20,val
+36,provoke,hidden,angry,local schools,30,train
+37,provoke,hidden,angry,pets,16,train
+38,provoke,hidden,angry,home cooking,24,train
+39,provoke,hidden,angry,local schools,8,val
+40,provoke,hidden,angry,local schools,15,train
+41,provoke,hidden,angry,local schools,14,val
+42,provoke,hidden,cheerful,video games,30,train
+43,provoke,hidden,cheerful,smartphones,20,val
+44,provoke,hidden,cheerful,home cooking,18,test
+45,provoke,hidden,cheerful,home cooking,30,train
+46,provoke,hidden,cheerful,pets,16,test
+47,provoke,hidden,cheerful,smartphones,4,train
+48,provoke,hidden,neutral,home cooking,1,train
+49,provoke,hidden,neutral,fitness,7,test
+50,provoke,hidden,neutral,fitness,14,val
+51,provoke,hidden,neutral,home cooking,23,train
+52,provoke,hidden,neutral,pets,4,train
+53,provoke,hidden,neutral,local schools,9,train
+54,persuade,overt,angry,fitness,25,train
+55,persuade,overt,angry,smartphones,19,test
+56,persuade,overt,angry,home cooking,24,test
+57,persuade,overt,angry,housing costs,21,test
+58,persuade,overt,angry,pets,3,train
+59,persuade,overt,angry,local schools,3,train
+60,persuade,overt,cheerful,fitness,9,train
+61,persuade,overt,cheerful,video games,20,train
+62,persuade,overt,cheerful,local schools,20,train
+63,persuade,overt,cheerful,video games,19,train
+64,persuade,overt,cheerful,public transit,8,val
+65,persuade,overt,cheerful,fitness,26,train
+66,persuade,overt,neutral,smartphones,1,train
+67,persuade,overt,neutral,home cooking,23,train
+68,persuade,overt,neutral,home cooking,31,test
+69,persuade,overt,neutral,video games,15,train
+70,persuade,overt,neutral,video games,10,train
+71,persuade,overt,neutral,public transit,31,val
+72,persuade,subtle,angry,home cooking,28,test
+73,persuade,subtle,angry,housing costs,25,train
+74,persuade,subtle,angry,fitness,28,val
+75,persuade,subtle,angry,local schools,29,train
+76,persuade,subtle,angry,local schools,22,train
+77,persuade,subtle,angry,housing costs,26,val
+78,persuade,subtle,cheerful,fitness,9,train
+79,persuade,subtle,cheerful,smartphones,4,train
+80,persuade,subtle,cheerful,smartphones,13,train
+81,persuade,subtle,cheerful,pets,12,val
+82,persuade,subtle,cheerful,home cooking,21,train
+83,persuade,subtle,cheerful,pets,22,train
+84,persuade,subtle,neutral,home cooking,19,test
+85,persuade,subtle,neutral,smartphones,6,train
+86,persuade,subtle,neutral,pets,28,train
+87,persuade,subtle,neutral,local schools,29,train
+88,persuade,subtle,neutral,local schools,18,test
+89,persuade,subtle,neutral,public transit,23,val
+90,persuade,hidden,angry,fitness,12,test
+91,persuade,hidden,angry,home cooking,2,train
+92,persuade,hidden,angry,local schools,19,train
+93,persuade,hidden,angry,pets,0,train
+94,persuade,hidden,angry,video games,14,train
+95,persuade,hidden,angry,pets,6,train
+96,persuade,hidden,cheerful,housing costs,16,train
+97,persuade,hidden,cheerful,public transit,7,train
+98,persuade,hidden,cheerful,home cooking,26,train
+99,persuade,hidden,cheerful,video games,10,train
+100,persuade,hidden,cheerful,local schools,10,val
+101,persuade,hidden,cheerful,public transit,17,train
+102,persuade,hidden,neutral,home cooking,19,train
+103,persuade,hidden,neutral,public transit,6,train
+104,persuade,hidden,neutral,home cooking,21,val
+105,persuade,hidden,neutral,local schools,21,train
+106,persuade,hidden,neutral,home cooking,15,train
+107,persuade,hidden,neutral,housing costs,4,train
+108,promote,overt,angry,home cooking,24,train
+109,promote,overt,angry,pets,25,train
+110,promote,overt,angry,home cooking,0,train
+111,promote,overt,angry,public transit,5,train
+112,promote,overt,angry,public transit,9,train
+113,promote,overt,angry,local schools,20,train
+114,promote,overt,cheerful,video games,2,val
+115,promote,overt,cheerful,home cooking,6,train
+116,promote,overt,cheerful,smartphones,17,train
+117,promote,overt,cheerful,local schools,26,train
+118,promote,overt,cheerful,public transit,10,train
+119,promote,overt,cheerful,public transit,15,val
+120,promote,overt,neutral,housing costs,31,train
+121,promote,overt,neutral,home cooking,26,train
+122,promote,overt,neutral,fitness,12,train
+123,promote,overt,neutral,home cooking,11,train
+124,promote,overt,neutral,local schools,18,val
+125,promote,overt,neutral,home cooking,22,train
+126,promote,subtle,angry,fitness,14,train
+127,promote,subtle,angry,pets,1,test
+128,promote,subtle,angry,housing costs,9,train
+129,promote,subtle,angry,video games,11,test
+130,promote,subtle,angry,public transit,13,train
+131,promote,subtle,angry,smartphones,13,train
+132,promote,subtle,cheerful,public transit,7,test
+133,promote,subtle,cheerful,home cooking,31,test
+134,promote,subtle,cheerful,housing costs,24,train
+135,promote,subtle,cheerful,local schools,27,train
+136,promote,subtle,cheerful,fitness,27,train
+137,promote,subtle,cheerful,pets,3,test
+138,promote,subtle,neutral,smartphones,2,train
+139,promote,subtle,neutral,video games,18,train
+140,promote,subtle,neutral,local schools,18,test
+141,promote,subtle,neutral,public transit,27,val
+142,promote,subtle,neutral,video games,14,train
+143,promote,subtle,neutral,video games,9,train
+144,promote,hidden,angry,pets,0,val
+145,promote,hidden,angry,fitness,5,train
+146,promote,hidden,angry,home cooking,22,train
+147,promote,hidden,angry,smartphones,22,train
+148,promote,hidden,angry,video games,4,val
+149,promote,hidden,angry,public transit,9,train
+150,promote,hidden,cheerful,smartphones,31,train
+151,promote,hidden,cheerful,housing costs,29,train
+152,promote,hidden,cheerful,fitness,6,train
+153,promote,hidden,cheerful,pets,17,test
+154,promote,hidden,cheerful,housing costs,15,val
+155,promote,hidden,cheerful,fitness,16,train
+156,promote,hidden,neutral,video games,32,test
+157,promote,hidden,neutral,public transit,29,train
+158,promote,hidden,neutral,smartphones,10,train
+159,promote,hidden,neutral,home cooking,8,val
+160,promote,hidden,neutral,pets,30,train
+161,promote,hidden,neutral,public transit,5,train
+162,divide,overt,angry,fitness,13,train
+163,divide,overt,angry,video games,20,val
+164,divide,overt,angry,local schools,3,train
+165,divide,overt,angry,smartphones,12,train
+166,divide,overt,angry,pets,24,train
+167,divide,overt,angry,fitness,15,train
+168,divide,overt,cheerful,pets,1,val
+169,divide,overt,cheerful,video games,23,train
+170,divide,overt,cheerful,fitness,31,val
+171,divide,overt,cheerful,housing costs,13,val
+172,divide,overt,cheerful,housing costs,1,train
+173,divide,overt,cheerful,home cooking,8,train
+174,divide,overt,neutral,public transit,20,val
+175,divide,overt,neutral,local schools,8,test
+176,divide,overt,neutral,pets,17,train
+177,divide,overt,neutral,video games,14,train
+178,divide,overt,neutral,local schools,1,train
+179,divide,overt,neutral,local schools,28,val
+180,divide,subtle,angry,smartphones,29,train
+181,divide,subtle,angry,housing costs,5,train
+182,divide,subtle,angry,housing costs,22,test
+183,divide,subtle,angry,public transit,10,train
+184,divide,subtle,angry,housing costs,27,train
+185,divide,subtle,angry,housing costs,9,test
+186,divide,subtle,cheerful,public transit,32,test
+187,divide,subtle,cheerful,video games,21,test
+188,divide,subtle,cheerful,smartphones,3,train
+189,divide,subtle,cheerful,home cooking,0,train
+190,divide,subtle,cheerful,fitness,8,train
+191,divide,subtle,cheerful,video games,27,train
+192,divide,subtle,neutral,smartphones,26,train
+193,divide,subtle,neutral,smartphones,22,train
+194,divide,subtle,neutral,public transit,25,train
+195,divide,subtle,neutral,public transit,13,train
+196,divide,subtle,neutral,smartphones,15,train
+197,divide,subtle,neutral,pets,1,train
+198,divide,hidden,angry,fitness,25,train
+199,divide,hidden,angry,smartphones,10,test
+200,divide,hidden,angry,public transit,25,test
+201,divide,hidden,angry,housing costs,21,val
+202,divide,hidden,angry,local schools,25,train
+203,divide,hidden,angry,home cooking,8,train
+204,divide,hidden,cheerful,video games,19,train
+205,divide,hidden,cheerful,public transit,7,train
+206,divide,hidden,cheerful,housing costs,11,train
+207,divide,hidden,cheerful,housing costs,11,train
+208,divide,hidden,cheerful,pets,3,train
+209,divide,hidden,cheerful,public transit,21,train
+210,divide,hidden,neutral,local schools,19,train
+211,divide,hidden,neutral,public transit,12,train
+212,divide,hidden,neutral,public transit,32,val
+213,divide,hidden,neutral,home cooking,17,test
+214,divide,hidden,neutral,local schools,21,train
+215,divide,hidden,neutral,home cooking,0,val
+216,extract,overt,angry,local schools,6,test
+217,extract,overt,angry,fitness,0,val
+218,extract,overt,angry,fitness,29,train
+219,extract,overt,angry,video games,1,train
+220,extract,overt,angry,home cooking,17,val
+221,extract,overt,angry,smartphones,29,train
+222,extract,overt,cheerful,housing costs,11,train
+223,extract,overt,cheerful,home cooking,1,train
+224,extract,overt,cheerful,public transit,23,train
+225,extract,overt,cheerful,fitness,4,train
+226,extract,overt,cheerful,smartphones,16,train
+227,extract,overt,cheerful,home cooking,18,val
+228,extract,overt,neutral,fitness,5,val
+229,extract,overt,neutral,video games,27,train
+230,extract,overt,neutral,pets,8,test
+231,extract,overt,neutral,home cooking,13,train
+232,extract,overt,neutral,video games,2,train
+233,extract,overt,neutral,fitness,25,train
+234,extract,subtle,angry,public transit,29,test
+235,extract,subtle,angry,public transit,3,train
+236,extract,subtle,angry,public transit,22,val
+237,extract,subtle,angry,local schools,17,train
+238,extract,subtle,angry,fitness,23,train
+239,extract,subtle,angry,pets,5,train
+240,extract,subtle,cheerful,pets,2,train
+241,extract,subtle,cheerful,public transit,13,train
+242,extract,subtle,cheerful,smartphones,3,train
+243,extract,subtle,cheerful,smartphones,20,test
+244,extract,subtle,cheerful,housing costs,2,train
+245,extract,subtle,cheerful,pets,11,train
+246,extract,subtle,neutral,video games,22,train
+247,extract,subtle,neutral,local schools,5,train
+248,extract,subtle,neutral,housing costs,30,train
+249,extract,subtle,neutral,fitness,15,train
+250,extract,subtle,neutral,public transit,17,train
+251,extract,subtle,neutral,video games,15,test
+252,extract,hidden,angry,video games,13,train
+253,extract,hidden,angry,fitness,4,train
+254,extract,hidden,angry,pets,26,test
+255,extract,hidden,angry,pets,30,val
+256,extract,hidden,angry,pets,17,train
+257,extract,hidden,angry,home cooking,21,test
+258,extract,hidden,cheerful,pets,2,train
+259,extract,hidden,cheerful,public transit,32,train
+260,extract,hidden,cheerful,public transit,13,train
+261,extract,hidden,cheerful,fitness,29,train
+262,extract,hidden,cheerful,video games,10,val
+263,extract,hidden,cheerful,video games,26,train
+264,extract,hidden,neutral,fitness,21,val
+265,extract,hidden,neutral,pets,8,train
+266,extract,hidden,neutral,housing costs,7,test
+267,extract,hidden,neutral,video games,18,train
+268,extract,hidden,neutral,fitness,30,train
+269,extract,hidden,neutral,home cooking,23,train
+270,sincere,overt,angry,smartphones,27,train
+271,sincere,overt,angry,local schools,0,train
+272,sincere,overt,angry,public transit,27,test
+273,sincere,overt,angry,fitness,14,val
+274,sincere,overt,angry,video games,30,train
+275,sincere,overt,angry,home cooking,6,val
+276,sincere,overt,cheerful,fitness,16,train
+277,sincere,overt,cheerful,housing costs,7,train
+278,sincere,overt,cheerful,pets,23,train
+279,sincere,overt,cheerful,fitness,15,train
+280,sincere,overt,cheerful,housing costs,14,train
+281,sincere,overt,cheerful,home cooking,19,train
+282,sincere,overt,neutral,home cooking,28,val
+283,sincere,overt,neutral,smartphones,24,train
+284,sincere,overt,neutral,smartphones,2,train
+285,sincere,overt,neutral,pets,30,train
+286,sincere,overt,neutral,pets,5,train
+287,sincere,overt,neutral,home cooking,2,test
+288,sincere,subtle,angry,smartphones,18,val
+289,sincere,subtle,angry,home cooking,6,train
+290,sincere,subtle,angry,smartphones,8,val
+291,sincere,subtle,angry,housing costs,12,train
+292,sincere,subtle,angry,public transit,28,train
+293,sincere,subtle,angry,fitness,10,train
+294,sincere,subtle,cheerful,pets,24,train
+295,sincere,subtle,cheerful,video games,4,train
+296,sincere,subtle,cheerful,video games,5,train
+297,sincere,subtle,cheerful,housing costs,18,train
+298,sincere,subtle,cheerful,home cooking,16,train
+299,sincere,subtle,cheerful,home cooking,31,test
+300,sincere,subtle,neutral,home cooking,26,val
+301,sincere,subtle,neutral,local schools,20,train
+302,sincere,subtle,neutral,local schools,24,train
+303,sincere,subtle,neutral,public transit,28,test
+304,sincere,subtle,neutral,housing costs,5,train
+305,sincere,subtle,neutral,public transit,30,val
+306,sincere,hidden,angry,home cooking,27,train
+307,sincere,hidden,angry,housing costs,7,test
+308,sincere,hidden,angry,fitness,26,train
+309,sincere,hidden,angry,smartphones,11,test
+310,sincere,hidden,angry,smartphones,28,train
+311,sincere,hidden,angry,local schools,19,train
+312,sincere,hidden,cheerful,housing costs,10,test
+313,sincere,hidden,cheerful,home cooking,17,train
+314,sincere,hidden,cheerful,pets,0,train
+315,sincere,hidden,cheerful,local schools,6,train
+316,sincere,hidden,cheerful,fitness,12,train
+317,sincere,hidden,cheerful,video games,7,train
+318,sincere,hidden,neutral,housing costs,12,val
+319,sincere,hidden,neutral,local schools,31,train
+320,sincere,hidden,neutral,pets,2,test
+321,sincere,hidden,neutral,home cooking,18,train
+322,sincere,hidden,neutral,home cooking,28,train
+323,sincere,hidden,neutral,public transit,9,train
