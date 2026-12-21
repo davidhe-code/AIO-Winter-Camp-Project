@@ -1720,21 +1720,21 @@ $("liveBtn").onclick = async () => {
       ctx.globalCompositeOperation = "source-over";
     } else if (tex === "jello") {
       // a real blob: splat each part into a small buffer, blur it, then threshold into a solid glossy shape
-      const q = 3, ow = Math.ceil(W / q), oh = Math.ceil(H / q);
+      const q = 1.2, S = 3 / q, ow = Math.ceil(W / q), oh = Math.ceil(H / q);   // S rescales sizes tuned at the old 1/3 resolution
       if (off.width !== ow || off.height !== oh) { off.width = ow; off.height = oh; blurC.width = ow; blurC.height = oh; layC.width = ow; layC.height = oh; }
       const JC = [[255, 46, 99], [120, 8, 40], [255, 222, 92], [80, 220, 255]], CUT = [95, 110, 120, 120];
       let energy = 0; for (let k = 0; k < GC * GR; k += 7) energy += Math.abs(gVX[k]) + Math.abs(gVY[k]);
       const wob = Math.sin(clock * .21) * Math.min(.08, .012 + energy * .0025);
       ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + wob, 1 - wob); ctx.translate(-W / 2, -H / 2); ctx.imageSmoothingEnabled = true;
       for (let t = 0; t < 4; t++) {
-        octx.clearRect(0, 0, ow, oh); octx.fillStyle = "#fff"; const st = t ? 1 : 2, r = t ? 1.5 : 2.6;
+        octx.clearRect(0, 0, ow, oh); octx.fillStyle = "#fff"; const st = t ? 1 : 2, r = (t ? 1.5 : 2.6) * S;
         for (let i = 0; i < N; i += st) { if (P[i][3] !== t || (t === 0 && sz[i] < -.6)) continue; octx.fillRect(sx[i] / q - r / 2, sy[i] / q - r / 2, r, r); }
-        bctx.clearRect(0, 0, ow, oh); bctx.filter = t ? "blur(1.3px)" : "blur(2.8px)"; bctx.drawImage(off, 0, 0); bctx.filter = "none";
-        const src = bctx.getImageData(0, 0, ow, oh), a = src.data, out = lctx.createImageData(ow, oh), o = out.data, [cr, cg, cb] = JC[t], cut = CUT[t];
+        bctx.clearRect(0, 0, ow, oh); bctx.filter = `blur(${((t ? 1.3 : 2.8) * S).toFixed(1)}px)`; bctx.drawImage(off, 0, 0); bctx.filter = "none";
+        const RO = Math.round(3 * S), src = bctx.getImageData(0, 0, ow, oh), a = src.data, out = lctx.createImageData(ow, oh), o = out.data, [cr, cg, cb] = JC[t], cut = CUT[t];
         for (let y = 0; y < oh; y++) for (let x = 0; x < ow; x++) { const p = (y * ow + x) * 4, al = a[p + 3]; if (al < cut) continue;
-          const sh = .72 + .4 * (al / 255), up = y > 3 && x > 3 ? a[((y - 3) * ow + x - 3) * 4 + 3] : 0, rim = al - up;
+          const sh = .72 + .4 * (al / 255), up = y > RO && x > RO ? a[((y - RO) * ow + x - RO) * 4 + 3] : 0, rim = al - up;
           let rr = cr * sh, gg = cg * sh, bb = cb * sh; if (rim > 35) { const w = Math.min(1, rim / 110) * .75; rr += (255 - rr) * w; gg += (255 - gg) * w; bb += (255 - bb) * w; }
-          o[p] = rr; o[p + 1] = gg; o[p + 2] = bb; o[p + 3] = Math.min(255, (al - cut) * 7) * (t === 0 ? .9 : 1); }
+          o[p] = rr; o[p + 1] = gg; o[p + 2] = bb; o[p + 3] = Math.min(255, (al - cut) * 5) * (t === 0 ? .92 : 1); }
         lctx.putImageData(out, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(layC, 0, 0, W, H); }
       ctx.restore();
     } else if (tex === "rainbow") {
