@@ -336,6 +336,7 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 #p3d:active{cursor:grabbing}
 #p3d.dark{background:radial-gradient(ellipse at 50% 45%,#16233a,#05070c 75%)}
 #p3d.paper{background:#fbf7ec}
+#p3d.plate{background:radial-gradient(ellipse 34% 6% at 50% 88%,#fff 0 92%,#e8c9d2 96%,transparent 100%),radial-gradient(ellipse at 50% 40%,#ffe9ef,#ffd1dc 75%)}
 #p3d{width:100%;height:460px;display:block;cursor:grab;border-radius:18px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--blue) 14%,var(--card)),var(--card) 70%);touch-action:none}
 .ck-reb{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 14%,var(--surface)),var(--surface));border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;margin:0 0 14px}
 .ck-reb-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -434,10 +435,10 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
   <div class="wrap p3d-grid">
     <div>
       <h2>Meet Yappy in 3D</h2>
-      <p class="lead">Our mascot, built from thousands of particles. Hover to nudge his particles, or click and drag through him to blow them away like wind. A bit like a bot's hidden prompt: break it apart and the shape is still in there.</p>
-      <p class="note"><b>Click and drag through Yappy</b> like a gust of wind: his particles blow away in the direction you swipe, swirl, then drift back home.</p>
+      <p class="lead">Our mascot, built from thousands of particles. Move your mouse through him and his particles blow away like wind, then drift back home. A bit like a bot's hidden prompt: break it apart and the shape is still in there.</p>
+      <p class="note"><b>Swipe your mouse through Yappy</b> like a gust of wind. The faster you move, the further his particles blow. Hold the mouse button down for an extra-strong gust. Try <b>Jello</b> to make him wobble.</p>
       <label style="margin-top:14px">Texture</label>
-      <div class="seg" id="p3dTex"><button data-t="dots" class="on">Dots</button><button data-t="glow">Glow</button><button data-t="rainbow">Rainbow</button><button data-t="matrix">Matrix</button><button data-t="pixel">Pixel</button><button data-t="sketch">Sketch</button></div>
+      <div class="seg" id="p3dTex"><button data-t="dots" class="on">Dots</button><button data-t="glow">Glow</button><button data-t="rainbow">Rainbow</button><button data-t="matrix">Matrix</button><button data-t="pixel">Pixel</button><button data-t="sketch">Sketch</button><button data-t="jello">Jello</button></div>
     </div>
     <canvas id="p3d" aria-label="A 3D particle model of Yappy the robot that scatters when you move the mouse over it" role="img"></canvas>
   </div>
@@ -1621,7 +1622,7 @@ $("liveBtn").onclick = async () => {
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
   const col = () => { const cs = getComputedStyle(document.documentElement); return [cs.getPropertyValue("--ink").trim() || "#111", "#1b1d22", "#ffcf4a", cs.getPropertyValue("--blue").trim() || "#111"]; };
   let C = col(); new MutationObserver(() => C = col()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode", "data-theme", "style"] });
-  let tex = "dots", down = false, wvx = 0, wvy = 0, gust = 0, lx = 0, ly = 0;
+  let tex = "dots", jello = false, down = false, wvx = 0, wvy = 0, gust = 0, lx = 0, ly = 0;
   const glowSprite = (() => { const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"), gr = g.createRadialGradient(8, 8, 0, 8, 8, 8);
     gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.35, "rgba(255,255,255,.55)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 16, 16); return c; })();
   const tinted = {}; const sprite = colr => { if (tinted[colr]) return tinted[colr]; const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d");
@@ -1639,13 +1640,16 @@ $("liveBtn").onclick = async () => {
       const y2 = y * ct - z * st, z2 = y * st + z * ct; const persp = 3.2 / (3.2 - z2);
       const bx = cx + x * sc * persp, by = cy - y2 * sc * persp;
       const px = bx + ox[i], py = by + oy[i], dx = px - mx, dy = py - my, d2 = dx * dx + dy * dy;
-      if (down && d2 < 160 * 160 && gust > .2) { // a gust: push along the drag direction, with a little swirl
-        const fall = 1 - Math.sqrt(d2) / 160, n = Math.sin(i * 12.9898 + clock * .15) * .5;
+      const WR = down ? 210 : 180;
+      if (d2 < WR * WR && gust > .15) { // a gust from the moving cursor: push along its path, with a swirl
+        const fall = (1 - Math.sqrt(d2) / WR) * (down ? 1.4 : 1), n = Math.sin(i * 12.9898 + clock * .15) * .5;
         vx[i] += (wvx * .95 + -dy * .02 * n) * fall + (Math.random() - .5) * 1.2 * fall;
         vy[i] += (wvy * .95 + dx * .02 * n) * fall + (Math.random() - .5) * 1.2 * fall - .15 * fall;
-      } else if (!down && d2 < 60 * 60) { const d = Math.sqrt(d2) || 1, f = (60 - d) / 60 * 1.4; vx[i] += dx / d * f; vy[i] += dy / d * f; }
-      const far = Math.abs(ox[i]) + Math.abs(oy[i]), k = far > 40 ? .012 : .035; // drift home slowly, settle quickly near the end
-      vx[i] += -ox[i] * k + (far > 40 ? Math.sin(clock * .05 + i) * .08 : 0); vy[i] += -oy[i] * k; vx[i] *= .9; vy[i] *= .9; ox[i] += vx[i]; oy[i] += vy[i];
+      } else if (d2 < 60 * 60) { const d = Math.sqrt(d2) || 1, f = (60 - d) / 60 * 1.4; vx[i] += dx / d * f; vy[i] += dy / d * f; }
+      const far = Math.abs(ox[i]) + Math.abs(oy[i]);
+      if (jello) { vx[i] += -ox[i] * .05; vy[i] += -oy[i] * .05; vx[i] *= .955; vy[i] *= .955; } // bouncy: overshoots and wobbles
+      else { const k = far > 40 ? .012 : .035; vx[i] += -ox[i] * k + (far > 40 ? Math.sin(clock * .05 + i) * .08 : 0); vy[i] += -oy[i] * k; vx[i] *= .9; vy[i] *= .9; }
+      ox[i] += vx[i]; oy[i] += vy[i];
       sx[i] = bx + ox[i]; sy[i] = by + oy[i]; sz[i] = z2; }
     if (tex === "glow") {
       // draw dots to a quarter-size buffer, blur it up for the glow, then crisp dots on top
@@ -1655,6 +1659,16 @@ $("liveBtn").onclick = async () => {
       ctx.globalCompositeOperation = "lighter"; ctx.filter = "blur(6px)"; ctx.drawImage(off, 0, 0, W, H); ctx.filter = "blur(2px)"; ctx.drawImage(off, 0, 0, W, H); ctx.filter = "none";
       for (let t = 0; t < 4; t++) { ctx.fillStyle = GLOW[t]; for (let i = 0; i < N; i++) { if (P[i][3] !== t) continue; ctx.globalAlpha = t ? .95 : Math.max(.1, .3 + sz[i] * .3); ctx.fillRect(sx[i] - .75, sy[i] - .75, 1.5, 1.5); } }
       ctx.globalCompositeOperation = "source-over";
+    } else if (tex === "jello") {
+      // soft gummy blobs: blurred low-res layer + glossy highlights, plus a gentle squash-and-stretch wobble
+      const q = 3, ow = Math.ceil(W / q), oh = Math.ceil(H / q); if (off.width !== ow || off.height !== oh) { off.width = ow; off.height = oh; }
+      octx.clearRect(0, 0, ow, oh); const JC = ["#ff3b6b", "#7a0f2a", "#ffe36e", "#5fe3ff"];
+      for (let t = 0; t < 4; t++) { octx.fillStyle = JC[t]; octx.globalAlpha = t === 0 ? .55 : .9; for (let i = 0; i < N; i += t ? 1 : 2) { if (P[i][3] !== t) continue; octx.fillRect(sx[i] / q - .5, sy[i] / q - .5, 1.6, 1.6); } }
+      const wob = Math.sin(clock * .09) * .025 + gust * .004;
+      ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + wob, 1 - wob); ctx.translate(-W / 2, -H / 2);
+      ctx.filter = "blur(5px)"; ctx.globalAlpha = .85; ctx.drawImage(off, 0, 0, W, H); ctx.filter = "blur(1.5px)"; ctx.globalAlpha = .9; ctx.drawImage(off, 0, 0, W, H); ctx.filter = "none";
+      ctx.globalAlpha = .55; ctx.fillStyle = "#fff"; for (let i = 0; i < N; i += 9) { if (P[i][3] !== 0 || sz[i] < .2) continue; ctx.fillRect(sx[i] - 1.5, sy[i] - 1.5, 2, 2); }
+      ctx.restore();
     } else if (tex === "rainbow") {
       // bucket particles into 24 hue bands so we only change colour 24 times per frame
       for (let b = 0; b < 25; b++) { ctx.fillStyle = b === 24 ? "#141418" : `hsl(${b * 15} 90% 58%)`; ctx.globalAlpha = .9;
@@ -1680,12 +1694,12 @@ $("liveBtn").onclick = async () => {
   };
   document.getElementById("p3dTex").onclick = e => { const b = e.target.closest("button"); if (!b) return; tex = b.dataset.t;
     [...e.currentTarget.children].forEach(x => x.classList.toggle("on", x === b));
-    cv.classList.toggle("dark", tex === "glow" || tex === "matrix"); cv.classList.toggle("paper", tex === "sketch"); };
+    jello = tex === "jello"; cv.classList.toggle("dark", tex === "glow" || tex === "matrix"); cv.classList.toggle("paper", tex === "sketch"); cv.classList.toggle("plate", jello); };
   const start = () => { if (!running && visible && cv.offsetParent !== null) { running = true; requestAnimationFrame(frame); } };
   const stop = () => { running = false; };
   const pos = e => { const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; mx = t.clientX - r.left; my = t.clientY - r.top; };
-  cv.addEventListener("pointerleave", () => { if (!down) mx = my = -1e4; });
-  const track = e => { const ox0 = mx, oy0 = my; pos(e); if (down && ox0 > -1e3) { wvx = wvx * .4 + (mx - ox0) * .6; wvy = wvy * .4 + (my - oy0) * .6; } };
+  cv.addEventListener("pointerleave", () => { if (!down) { mx = my = -1e4; wvx = wvy = 0; } });
+  const track = e => { const ox0 = mx, oy0 = my; pos(e); if (ox0 > -1e3) { const k = down ? .6 : .45; wvx = wvx * (1 - k) + (mx - ox0) * k; wvy = wvy * (1 - k) + (my - oy0) * k; } };
   cv.addEventListener("pointerdown", e => { down = true; pos(e); wvx = wvy = 0; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
   cv.addEventListener("pointermove", track);
   const up = () => { down = false; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
