@@ -409,6 +409,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
     <a class="tab" href="#examples">Examples</a>
     <a class="tab" href="#live">Try it live</a>
     <a class="tab" href="#play">Games</a>
+    <a class="tab" href="#yappy">3D Yappy</a>
   </div>
 </nav>
 
@@ -435,20 +436,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
   </div>
 </header>
 
-<section class="p3d">
-  <div class="wrap p3d-grid">
-    <div>
-      <h2>Meet Yappy in 3D</h2>
-      <p class="lead">Our mascot, built from thousands of particles. Move your mouse through him and his particles blow away like wind, then drift back home. A bit like a bot's hidden prompt: break it apart and the shape is still in there.</p>
-      <p class="note"><b>Move your mouse through Yappy</b> like a gust of wind. The faster you move, the further his particles blow. <b>Drag</b> to spin him around, <b>scroll</b> (or pinch) to zoom, and use the buttons in the corner. Each texture has its own feel: Dots diffuse like smoke, Glow floats like embers, Matrix snaps back, Pixel is stiff, and Jello is a real wobbly blob: <b>grab it and pull</b>, then let go.</p>
-      <label style="margin-top:14px">Texture</label>
-      <div class="seg" id="p3dTex"><button data-t="dots" class="on">Dots</button><button data-t="glow">Glow</button><button data-t="rainbow">Rainbow</button><button data-t="matrix">Matrix</button><button data-t="pixel">Pixel</button><button data-t="sketch">Sketch</button><button data-t="jello">Jello</button></div>
-      <p class="note" id="p3dFeel" style="margin-top:8px">Feel: breezy</p>
-    </div>
-    <div class="p3d-wrap"><div class="p3d-ctl" id="p3dCtl"><button data-a="left" title="Rotate left" aria-label="Rotate left">⟲</button><button data-a="right" title="Rotate right" aria-label="Rotate right">⟳</button><button data-a="in" title="Zoom in" aria-label="Zoom in">＋</button><button data-a="out" title="Zoom out" aria-label="Zoom out">－</button><button data-a="reset" title="Reset view" aria-label="Reset view">⌂</button></div>
-    <canvas id="p3d" aria-label="A 3D particle model of Yappy the robot that scatters when you move the mouse over it" role="img"></canvas></div>
-  </div>
-</section>
+
 
 <section>
   <div class="wrap">
@@ -604,6 +592,23 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
       <li>Embedding similarity rewards matching wording, which helps a model trained on our template. That's why we also used the part-by-part grader.</li>
       <li>A guess is a lead to check, not proof of what an account was told.</li>
     </ul>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="yappy" hidden>
+<section class="p3d" style="padding-top:58px">
+  <div class="wrap p3d-grid">
+    <div>
+      <h2>3D Yappy</h2>
+      <p class="lead">Our mascot, built from thousands of particles. Move your mouse through him and his particles blow away like wind, then drift back home. A bit like a bot's hidden prompt: break it apart and the shape is still in there.</p>
+      <p class="note"><b>Move your mouse through Yappy</b> like a gust of wind. The faster you move, the further his particles blow. <b>Drag</b> to spin him around, <b>scroll</b> (or pinch) to zoom, and use the buttons in the corner. Each texture has its own feel: Dots diffuse like smoke, Glow floats like embers, Matrix snaps back, Pixel is stiff, and Jello is a real wobbly blob: <b>grab it and pull</b>, then let go.</p>
+      <label style="margin-top:14px">Texture</label>
+      <div class="seg" id="p3dTex"><button data-t="dots" class="on">Dots</button><button data-t="glow">Glow</button><button data-t="rainbow">Rainbow</button><button data-t="matrix">Matrix</button><button data-t="pixel">Pixel</button><button data-t="sketch">Sketch</button><button data-t="jello">Jello</button></div>
+      <p class="note" id="p3dFeel" style="margin-top:8px">Feel: breezy</p>
+    </div>
+    <div class="p3d-wrap"><div class="p3d-ctl" id="p3dCtl"><button data-a="left" title="Rotate left" aria-label="Rotate left">⟲</button><button data-a="right" title="Rotate right" aria-label="Rotate right">⟳</button><button data-a="in" title="Zoom in" aria-label="Zoom in">＋</button><button data-a="out" title="Zoom out" aria-label="Zoom out">－</button><button data-a="reset" title="Reset view" aria-label="Reset view">⌂</button></div>
+    <canvas id="p3d" aria-label="A 3D particle model of Yappy the robot that scatters when you move the mouse over it" role="img"></canvas></div>
   </div>
 </section>
 </div>
@@ -1719,24 +1724,52 @@ $("liveBtn").onclick = async () => {
       for (let t = 0; t < 4; t++) { ctx.fillStyle = GLOW[t]; for (let i = 0; i < N; i++) { if (P[i][3] !== t) continue; ctx.globalAlpha = t ? .95 : Math.max(.1, .3 + sz[i] * .3); ctx.fillRect(sx[i] - .75, sy[i] - .75, 1.5, 1.5); } }
       ctx.globalCompositeOperation = "source-over";
     } else if (tex === "jello") {
-      // a real blob: splat each part into a small buffer, blur it, then threshold into a solid glossy shape
-      const q = 1.2, S = 3 / q, ow = Math.ceil(W / q), oh = Math.ceil(H / q);   // S rescales sizes tuned at the old 1/3 resolution
-      if (off.width !== ow || off.height !== oh) { off.width = ow; off.height = oh; blurC.width = ow; blurC.height = oh; layC.width = ow; layC.height = oh; }
-      const JC = [[255, 46, 99], [120, 8, 40], [255, 222, 92], [80, 220, 255]], CUT = [95, 110, 120, 120];
+      // crisp vector jello: real 3D boxes, each face split into small patches that bend with the jello mesh
       let energy = 0; for (let k = 0; k < GC * GR; k += 7) energy += Math.abs(gVX[k]) + Math.abs(gVY[k]);
       const wob = Math.sin(clock * .21) * Math.min(.08, .012 + energy * .0025);
-      ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + wob, 1 - wob); ctx.translate(-W / 2, -H / 2); ctx.imageSmoothingEnabled = true;
-      for (let t = 0; t < 4; t++) {
-        octx.clearRect(0, 0, ow, oh); octx.fillStyle = "#fff"; const st = t ? 1 : 2, r = (t ? 1.5 : 2.6) * S;
-        for (let i = 0; i < N; i += st) { if (P[i][3] !== t || (t === 0 && sz[i] < -.6)) continue; octx.fillRect(sx[i] / q - r / 2, sy[i] / q - r / 2, r, r); }
-        bctx.clearRect(0, 0, ow, oh); bctx.filter = `blur(${((t ? 1.3 : 2.8) * S).toFixed(1)}px)`; bctx.drawImage(off, 0, 0); bctx.filter = "none";
-        const RO = Math.round(3 * S), src = bctx.getImageData(0, 0, ow, oh), a = src.data, out = lctx.createImageData(ow, oh), o = out.data, [cr, cg, cb] = JC[t], cut = CUT[t];
-        for (let y = 0; y < oh; y++) for (let x = 0; x < ow; x++) { const p = (y * ow + x) * 4, al = a[p + 3]; if (al < cut) continue;
-          const sh = .72 + .4 * (al / 255), up = y > RO && x > RO ? a[((y - RO) * ow + x - RO) * 4 + 3] : 0, rim = al - up;
-          let rr = cr * sh, gg = cg * sh, bb = cb * sh; if (rim > 35) { const w = Math.min(1, rim / 110) * .75; rr += (255 - rr) * w; gg += (255 - gg) * w; bb += (255 - bb) * w; }
-          o[p] = rr; o[p + 1] = gg; o[p + 2] = bb; o[p + 3] = Math.min(255, (al - cut) * 5) * (t === 0 ? .92 : 1); }
-        lctx.putImageData(out, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(layC, 0, 0, W, H); }
-      ctx.restore();
+      const proj = (x, y, z) => { const x1 = x * cr + z * sr, z1 = -x * sr + z * cr, y2 = y * ct - z1 * st, z2 = y * st + z1 * ct, ps = 3.2 / (3.2 - z2);
+        let X = cx + x1 * sc * ps, Y = cy - y2 * sc * ps; const d = jelloAt(X, Y); X += d[0]; Y += d[1];
+        X = W / 2 + (X - W / 2) * (1 + wob); Y = H / 2 + (Y - H / 2) * (1 - wob); return [X, Y, z2]; };
+      const rotN = (x, y, z) => { const x1 = x * cr + z * sr, z1 = -x * sr + z * cr; return [x1, y * ct - z1 * st, y * st + z1 * ct]; };
+      const L = [-.45, .62, .64], Hh = [-.22, .31, 1.32].map((v, i, a) => v / Math.hypot(...a));
+      const shade = (base, n, alpha = 1) => { const dif = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]), spec = Math.pow(Math.max(0, n[0] * Hh[0] + n[1] * Hh[1] + n[2] * Hh[2]), 24);
+        const k = .66 + .42 * dif; return `rgba(${Math.min(255, base[0] * k + 255 * spec * .9) | 0},${Math.min(255, base[1] * k + 255 * spec * .9) | 0},${Math.min(255, base[2] * k + 255 * spec * .9) | 0},${alpha})`; };
+      const RED = [255, 48, 100], DARK = [118, 10, 42], YEL = [255, 220, 90], CY = [90, 222, 255];
+      const SUB = 5;
+      const drawBox = (c, sz, col, alpha) => {
+        const faces = [];
+        for (const ax of [0, 1, 2]) for (const sg of [-1, 1]) {
+          const n = [0, 0, 0]; n[ax] = sg; const rn = rotN(...n); if (rn[2] <= .01) continue;
+          const ua = (ax + 1) % 3, va = (ax + 2) % 3, pts = [];
+          for (let i = 0; i <= SUB; i++) { const row = []; for (let j = 0; j <= SUB; j++) { const p = [...c]; p[ax] += sg * sz[ax] / 2; p[ua] += (i / SUB - .5) * sz[ua]; p[va] += (j / SUB - .5) * sz[va]; row.push(proj(p[0], p[1], p[2])); } pts.push(row); }
+          let zsum = 0; pts.forEach(r => r.forEach(q => zsum += q[2])); faces.push([zsum, pts, rn]); }
+        faces.sort((A, B) => A[0] - B[0]);
+        for (const [, pts, rn] of faces) { const fill = shade(col, rn, alpha); ctx.fillStyle = fill; ctx.strokeStyle = fill; ctx.lineWidth = 1.2; ctx.lineJoin = "round";
+          for (let i = 0; i < SUB; i++) for (let j = 0; j < SUB; j++) { const a = pts[i][j], b = pts[i + 1][j], c2 = pts[i + 1][j + 1], d = pts[i][j + 1];
+            ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(d[0], d[1]); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+          // soft rounded outline around the whole face so the box reads as a jelly blob
+          ctx.beginPath(); const ring = [...pts[0], ...pts.map(r => r[SUB]), ...pts[SUB].slice().reverse(), ...pts.map(r => r[0]).reverse()];
+          ring.forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.lineWidth = 7; ctx.strokeStyle = fill; ctx.stroke(); }
+        return faces.length; };
+      const disc = (x, y, z, r, col, nz = 1) => { const fn = rotN(0, 0, nz); if (fn[2] <= .05) return; ctx.beginPath();
+        for (let k = 0; k <= 28; k++) { const a = k / 28 * 6.283, q = proj(x + Math.cos(a) * r, y + Math.sin(a) * r, z); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+        ctx.closePath(); ctx.fillStyle = shade(col, fn); ctx.fill(); const h = proj(x - r * .35, y + r * .35, z); ctx.beginPath(); ctx.arc(h[0], h[1], Math.max(1.5, r * sc * .22), 0, 6.283); ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fill(); };
+      const quad = (x0, y0, x1, y1, z, col) => { const fn = rotN(0, 0, 1); if (fn[2] <= .05) return; ctx.beginPath();
+        const ring = []; for (let k = 0; k <= 8; k++) ring.push([x0 + (x1 - x0) * k / 8, y0]); for (let k = 0; k <= 8; k++) ring.push([x1, y0 + (y1 - y0) * k / 8]); for (let k = 0; k <= 8; k++) ring.push([x1 - (x1 - x0) * k / 8, y1]); for (let k = 0; k <= 8; k++) ring.push([x0, y1 - (y1 - y0) * k / 8]);
+        ring.forEach(([x, y], k) => { const q = proj(x, y, z); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fillStyle = shade(col, fn); ctx.lineJoin = "round"; ctx.lineWidth = 5; ctx.strokeStyle = ctx.fillStyle; ctx.fill(); ctx.stroke(); };
+      const parts = [
+        { z: 0, draw: () => { const a = proj(0, 1.13, 0), b = proj(0, 1.43, 0); ctx.strokeStyle = shade(RED, [0, 0, 1]); ctx.lineWidth = Math.max(3, sc * .05); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+            const t = proj(0, 1.5, 0); const g = ctx.createRadialGradient(t[0] - 3, t[1] - 3, 1, t[0], t[1], sc * .13); g.addColorStop(0, "#eaffff"); g.addColorStop(1, "rgb(70,200,240)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(t[0], t[1], sc * .12, 0, 6.283); ctx.fill(); } },
+        { z: rotN(-.83, 0, 0)[2], draw: () => drawBox([-.83, .55, 0], [.14, .42, .42], RED, 1) },
+        { z: rotN(.83, 0, 0)[2], draw: () => drawBox([.83, .55, 0], [.14, .42, .42], RED, 1) },
+        { z: rotN(-.62, 0, 0)[2] - .3, draw: () => drawBox([-.62, -.42, 0], [.12, .5, .16], RED, 1) },
+        { z: rotN(.62, 0, 0)[2] - .3, draw: () => drawBox([.62, -.42, 0], [.12, .5, .16], RED, 1) },
+        { z: -.2, draw: () => { drawBox([0, -.42, 0], [.92, .62, .64], RED, 1); disc(0, -.42, .33, .12, CY); } },
+        { z: .1, draw: () => { drawBox([0, .55, 0], [1.5, 1.15, 1.0], RED, 1); quad(-.56, .94, .56, .16, .505, DARK);
+            disc(-.27, .64, .52, .14, YEL); disc(.27, .64, .52, .14, YEL); quad(-.18, .38, .18, .32, .515, YEL); } }
+      ];
+      parts.sort((A, B) => A.z - B.z).forEach(pt => pt.draw());
+      ctx.lineCap = "butt";
     } else if (tex === "rainbow") {
       // bucket particles into 24 hue bands so we only change colour 24 times per frame
       for (let b = 0; b < 25; b++) { ctx.fillStyle = b === 24 ? "#141418" : `hsl(${b * 15} 90% 58%)`; ctx.globalAlpha = .9;
