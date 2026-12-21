@@ -152,10 +152,36 @@ header.hero{background:linear-gradient(120deg,#000000,#2b2b2b,#4a4a4a,#000000);b
 .confetti{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:50;animation:fall 1.4s ease-out forwards}
 @keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion: reduce){.result,.shake,.confetti{animation:none}}
+
+/* ---- tabs ---- */
+nav.tabs{position:sticky;top:0;z-index:40;background:#000;border-bottom:1px solid #222}
+nav.tabs .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs .brand{color:#fff;font-weight:800;margin-right:14px;white-space:nowrap;font-size:15px;text-decoration:none}
+nav.tabs a.tab{color:#bbbbbb;text-decoration:none;font-weight:600;font-size:15px;padding:15px 13px;white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+nav.tabs a.tab:hover{color:#fff}
+nav.tabs a.tab.on{color:#fff;border-bottom-color:#fff}
+.page[hidden]{display:none!important}
+.page{animation:pageIn .35s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.page{animation:none}}
 </style>
 </head>
 <body>
 
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#home">Why is this bot yapping?</a>
+    <a class="tab" href="#home">Home</a>
+    <a class="tab" href="#how">How it works</a>
+    <a class="tab" href="#results">Results</a>
+    <a class="tab" href="#examples">Examples</a>
+    <a class="tab" href="#live">Try it live</a>
+    <a class="tab" href="#play">Games</a>
+  </div>
+</nav>
+
+<div class="page" data-page="home">
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -197,11 +223,13 @@ header.hero{background:linear-gradient(120deg,#000000,#2b2b2b,#4a4a4a,#000000);b
     <div class="grid g3" style="margin-top:20px">
       <div class="card"><h3>Spot hidden agendas</h3><p>Show what an account was told to do, not just whether it's a bot.</p></div>
       <div class="card"><h3>Explain, don't just flag</h3><p>A readable guess ("promote this product, sound like a fan") is easier to check than a yes/no score.</p></div>
-      <div class="card"><h3>Hiding isn't enough</h3><p>Accounts told to disguise their goal still leaked it. See the results below.</p></div>
+      <div class="card"><h3>Hiding isn't enough</h3><p>Accounts told to disguise their goal still leaked it. See the <a href="#results">Results</a> tab.</p></div>
     </div>
   </div>
 </section>
+</div>
 
+<div class="page" data-page="how" hidden>
 <section>
   <div class="wrap">
     <h2>The data</h2>
@@ -231,8 +259,10 @@ header.hero{background:linear-gradient(120deg,#000000,#2b2b2b,#4a4a4a,#000000);b
     </div>
   </div>
 </section>
+</div>
 
-<section id="results">
+<div class="page" data-page="results" hidden>
+<section>
   <div class="wrap">
     <h2>Results</h2>
     <p class="lead">Scored on <span id="sTest"></span> held-out test accounts. <b>Similarity</b> is the cosine similarity between sentence embeddings of the guess and the true prompt (1 = same meaning). A grader model also checked each part of the prompt.</p>
@@ -259,8 +289,21 @@ header.hero{background:linear-gradient(120deg,#000000,#2b2b2b,#4a4a4a,#000000);b
     <ul class="clean" id="takeaways"></ul>
   </div>
 </section>
+<section>
+  <div class="wrap">
+    <h2>Limits</h2>
+    <ul class="clean">
+      <li>All accounts were written by two AI models from our own prompt template. Real accounts and real prompts are messier.</li>
+      <li>The test set is small (<span id="sTest2"></span> accounts), so small differences between methods may not be meaningful.</li>
+      <li>Embedding similarity rewards matching wording, which helps a model trained on our template. That's why we also used the part-by-part grader.</li>
+      <li>A guess is a lead to check, not proof of what an account was told.</li>
+    </ul>
+  </div>
+</section>
+</div>
 
-<section id="examples">
+<div class="page" data-page="examples" hidden>
+<section>
   <div class="wrap">
     <h2>Try the examples</h2>
     <p class="lead">Real test accounts the model never trained on. Pick one, choose how many posts it gets to read, and compare its guess to the true hidden prompt.</p>
@@ -279,8 +322,10 @@ header.hero{background:linear-gradient(120deg,#000000,#2b2b2b,#4a4a4a,#000000);b
     <p class="note">We picked two accounts per goal, one above and one below the average score, so you see typical guesses and not just the best ones.</p>
   </div>
 </section>
+</div>
 
-<section id="live">
+<div class="page" data-page="live" hidden>
+<section>
   <div class="wrap">
     <h2>Try it yourself</h2>
     <p class="lead">Write one or more posts, one per line, as if an AI account wrote them. Our model runs right here in your browser and guesses the hidden prompt behind them.</p>
@@ -301,8 +346,10 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
     </div>
   </div>
 </section>
+</div>
 
-<section id="play">
+<div class="page" data-page="play" hidden>
+<section>
   <div class="wrap">
     <h2>Play</h2>
     <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can?</p>
@@ -344,18 +391,8 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
     </div>
   </div>
 </section>
+</div>
 
-<section>
-  <div class="wrap">
-    <h2>Limits</h2>
-    <ul class="clean">
-      <li>All accounts were written by two AI models from our own prompt template. Real accounts and real prompts are messier.</li>
-      <li>The test set is small (<span id="sTest2"></span> accounts), so small differences between methods may not be meaningful.</li>
-      <li>Embedding similarity rewards matching wording, which helps a model trained on our template. That's why we also used the part-by-part grader.</li>
-      <li>A guess is a lead to check, not proof of what an account was told.</li>
-    </ul>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">AIO Winter Camp project by Albert and David · December 2026 · Model: google/flan-t5-base, fine-tuned · Similarity: all-MiniLM-L6-v2</div>
@@ -642,6 +679,19 @@ $("liveBtn").onclick = async () => {
     $("liveBtn").disabled = false;
   }
 };
+</script>
+<script>
+(function(){
+  const pages=[...document.querySelectorAll(".page")], tabs=[...document.querySelectorAll("nav.tabs a.tab")];
+  const names=pages.map(p=>p.dataset.page);
+  function show(){
+    let h=(location.hash||"#home").slice(1); if(!names.includes(h)) h="home";
+    pages.forEach(p=>p.hidden=p.dataset.page!==h);
+    tabs.forEach(t=>{const on=t.getAttribute("href")==="#"+h; t.classList.toggle("on",on); if(on){t.setAttribute("aria-current","page"); t.scrollIntoView({block:"nearest",inline:"nearest"});} else t.removeAttribute("aria-current");});
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+})();
 </script>
 </body>
 </html>
