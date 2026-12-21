@@ -301,33 +301,7 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 .tgl[aria-checked=true]{background:var(--blue)}
 .tgl[aria-checked=true]:after{transform:translateX(18px)}
 
-/* ---- cookie clicker ---- */
-.ck{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
 @media (max-width:760px){.ck{grid-template-columns:1fr}}
-.ck-left{display:flex;flex-direction:column;align-items:center;position:relative}
-.ck-cookie{width:240px;height:240px;border:0;padding:0;background:none;cursor:pointer;border-radius:50%;transition:transform .08s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));-webkit-tap-highlight-color:transparent}
-.ck-cookie:hover{transform:scale(1.04)}
-.ck-cookie:active,.ck-cookie.squish{transform:scale(.93)}
-.ck-cookie svg{width:100%;height:100%;animation:ckspin 40s linear infinite}
-@keyframes ckspin{to{transform:rotate(360deg)}}
-.ck-rate{font-size:13px;color:var(--mute);text-align:center;margin-bottom:6px}
-.ck-rate b{color:var(--ink)}
-.ck-trade .gobtn{font-size:14px;padding:9px 16px}
-.ck-trade{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
-.ck-float{position:fixed;z-index:65;pointer-events:none;font-weight:900;font-size:20px;color:var(--ink);text-shadow:0 1px 0 var(--surface);animation:ckup 1s ease-out forwards}
-@keyframes ckup{to{transform:translateY(-70px);opacity:0}}
-.ck-crumb{position:fixed;z-index:64;width:7px;height:7px;border-radius:2px;background:#b8763a;pointer-events:none;animation:fall .8s ease-out forwards}
-.ck-shop{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
-.ck-item{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;font:inherit;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;transition:transform .12s,border-color .12s,opacity .2s}
-.ck-item:hover:not(:disabled){transform:translateX(4px);border-color:var(--blue)}
-.ck-item:disabled{opacity:.45;cursor:not-allowed}
-.ck-item .ic{font-size:30px;text-align:center}
-.ck-item b{display:block;font-size:15px}
-.ck-item small{color:var(--mute);font-size:12.5px}
-.ck-item .own{font-size:24px;font-weight:900;color:var(--mute)}
-.ck-gold{position:fixed;z-index:66;width:70px;height:70px;border:0;padding:0;background:none;cursor:pointer;animation:ckgold 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #ffcc33)}
-@keyframes ckgold{from{transform:rotate(-12deg) scale(.95)}to{transform:rotate(12deg) scale(1.08)}}
-@media (prefers-reduced-motion: reduce){.ck-cookie svg,.ck-gold,.ck-float{animation:none}}
 
 .p3d{padding:34px 0}
 .p3d-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
@@ -342,21 +316,6 @@ html[data-mode=dark] .card:hover,html[data-mode=dark] .acct:hover{box-shadow:0 1
 #p3d.paper{background:#fbf7ec}
 #p3d.plate{background:radial-gradient(ellipse 34% 6% at 50% 88%,#fff 0 92%,#e8c9d2 96%,transparent 100%),radial-gradient(ellipse at 50% 40%,#ffe9ef,#ffd1dc 75%)}
 #p3d{width:100%;height:460px;display:block;cursor:grab;border-radius:18px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--blue) 14%,var(--card)),var(--card) 70%);touch-action:none}
-.ck-reb{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 14%,var(--surface)),var(--surface));border:1.5px solid var(--blue);border-radius:12px;padding:10px 12px;margin:0 0 14px}
-.ck-reb-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ck-reb b{display:block;font-size:15px}.ck-reb small{display:block;color:var(--mute);font-size:12.5px}
-.ck-reb .gobtn{font-size:13px;padding:8px 14px;white-space:nowrap}
-.ck-x{font-size:11px;font-weight:900;color:var(--blue-d)}
-.ck-fl:disabled .ck-x{color:var(--mute)}
-.ck-cookie.reborn svg{animation:reborn .9s ease}
-@keyframes reborn{0%{transform:scale(1) rotate(0)}40%{transform:scale(.2) rotate(360deg);opacity:.2}100%{transform:scale(1) rotate(720deg)}}
-.ck-flav{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:6px 0 6px}
-.ck-fl{font:inherit;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:7px 4px;cursor:pointer;transition:transform .15s,border-color .15s}
-.ck-fl:hover:not(:disabled){transform:translateY(-3px)}
-.ck-fl.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
-.ck-fl:disabled{cursor:not-allowed;color:var(--mute)}
-.ck-fl:disabled .ck-mini{filter:grayscale(1) brightness(.6) opacity(.45)}
-.ck-mini svg{width:40px;height:40px;display:block}
 .gc-grid{max-height:430px;overflow:auto;padding:2px}
 
 /* ---- clickable flow + architecture ---- */
@@ -663,8 +622,8 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
 <section>
   <div class="wrap">
     <h2>Play</h2>
-    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha, and so does baking in the Robo Cookie Factory.</p>
-    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button><button data-g="gCookie">Robo Cookie Factory</button></div>
+    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha.</p>
+    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button></div>
 
     <div class="game" id="gBeat">
       <div class="scorebar">
@@ -716,7 +675,7 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
             <button class="btn solid gobtn" data-n="10">Pull ×10<small>27 coins</small></button>
           </div>
           <label class="gc-fast"><input type="checkbox" id="gcFast"> Fast pull (skip the animation)</label>
-          <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins: 2 per point in Beat the bot, 4 per honest account found, or trade cookies from the Robo Cookie Factory.</p>
+          <p class="note" id="gcHint" style="text-align:center;margin:8px 0 0">Earn coins: 2 per point in Beat the bot, 4 per honest account found.</p>
         </div>
         <div class="gc-right">
           <div id="gcResult" class="gc-result"><p class="note" style="margin:0">Pull the lever to win an outfit for Yappy, the robot in the corner.</p></div>
@@ -727,38 +686,6 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
       </div>
     </div>
 
-    <div class="game" id="gCookie" hidden>
-      <div class="scorebar">
-        <div class="sc you"><span>Cookies</span><b id="ckCount">0</b></div>
-        <div class="sc"><span>Per second</span><b id="ckCps">0</b></div>
-        <div class="sc"><span>Yap Coins</span><b id="ckCoins">0</b></div>
-        <div class="rnd" id="ckPer">+1 per click</div>
-      </div>
-      <div class="ck">
-        <div class="ck-left">
-          <button class="ck-cookie" id="ckCookie" aria-label="Click the gear cookie"></button>
-          <div class="ck-trade">
-            <div class="ck-rate" id="ckRate"></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-              <button class="btn solid gobtn" id="ckTrade">Buy 1 coin</button>
-              <button class="btn solid gobtn" id="ckTrade3">Buy 3 coins</button>
-              <button class="btn solid gobtn" id="ckTrade10">Buy 10 coins</button>
-            </div>
-            <button class="linkbtn" id="ckTradeAll">Buy as many as I can</button>
-          </div>
-          <p class="note" style="text-align:center;margin:6px 0 0">Robots run on cookies. Coins go straight to the Bot Gacha. Watch out for golden gears!</p>
-        </div>
-        <div class="ck-right">
-          <label>Flavors</label>
-          <div class="ck-flav" id="ckFlav"></div>
-          <p class="note" id="ckBonus" style="margin:0 0 14px"></p>
-          <div class="ck-reb" id="ckReb"></div>
-          <label>Shop</label>
-          <div class="ck-shop" id="ckShop"></div>
-          <button class="linkbtn" id="ckReset" style="font-size:12px;color:var(--mute)">Reset bakery</button>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 </div>
@@ -953,7 +880,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
   const shake = el => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); };
 
   // tabs
-  $("gTabs").onclick = e => { const g = e.target.dataset.g; if (!g) return; [...$("gTabs").children].forEach(b => b.classList.toggle("on", b.dataset.g === g)); ["gBeat","gHonest","gGacha","gCookie"].forEach(id => $(id).hidden = id !== g); };
+  $("gTabs").onclick = e => { const g = e.target.dataset.g; if (!g) return; [...$("gTabs").children].forEach(b => b.classList.toggle("on", b.dataset.g === g)); ["gBeat","gHonest","gGacha"].forEach(id => $(id).hidden = id !== g); };
 
   // ---- Beat the bot ----
   let deck, r, you, bot, pick, showAll;
@@ -1459,129 +1386,6 @@ $("liveBtn").onclick = async () => {
     gcRender();
   }
   function burst(x, y) { const cols = ["#f7b500", "#ff6a00", "#9b4dff", "#2f7de1", "#ff4f9a"]; for (let i = 0; i < 26; i++) { const c = document.createElement("i"); c.className = "confetti"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.background = cols[i % cols.length]; c.style.setProperty("--dx", (Math.random() * 280 - 140) + "px"); c.style.setProperty("--dy", (Math.random() * 240 + 40) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 1500); } }
-
-  // ---------- Cookie Clicker ----------
-  const FLAVORS = [
-    ["classic","Classic Gear",0,{base:"#d9a05b",edge:"#b8763a",chip:"#4a2a14"},1],
-    ["choc","Choco Circuit",300,{base:"#6d4226",edge:"#4a2a14",chip:"#f3e5d0"},1.5],
-    ["straw","Strawberry Servo",1500,{base:"#f8a5c2",edge:"#e0708f",chip:"#c2185b",top:"seeds"},2],
-    ["matcha","Matcha Microchip",6000,{base:"#a5c98a",edge:"#6f9a52",chip:"#fffde7"},3],
-    ["sprinkle","Sprinkle Sprocket",25000,{base:"#fbe3c4",edge:"#e0b98a",chip:null,top:"sprinkles"},5],
-    ["cream","Binary Cream",100000,{base:"#2b2b2b",edge:"#111",chip:null,top:"cream"},8],
-    ["galaxy","Cosmic Core",500000,{base:"#2a1b5e",edge:"#120b2e",chip:"#ff7ad9",top:"stars"},13],
-    ["pizza","Pizza.exe",2500000,{base:"#f4c26b",edge:"#c97f2b",chip:null,top:"pizza"},21]
-  ];
-  const cookieSVG = (gold=false, flav) => {
-    const F0 = (FLAVORS.find(f=>f[0]===flav)||FLAVORS[0])[3];
-    const base = gold ? "#ffcf3f" : F0.base, edge = gold ? "#e0a800" : F0.edge, chip = gold ? "#a86b00" : F0.chip;
-    const topping = gold ? "" : F0.top==="sprinkles" ? Array.from({length:34},(_,i)=>{const a=i*2.39,r=18+(i*37%70);return `<rect x="${110+Math.cos(a)*r}" y="${110+Math.sin(a)*r}" width="11" height="4" rx="2" fill="${["#ef5350","#42a5f5","#ffee58","#66bb6a","#ab47bc","#ff80ab"][i%6]}" transform="rotate(${i*47} ${110+Math.cos(a)*r} ${110+Math.sin(a)*r})"/>`}).join("")
-      : F0.top==="seeds" ? Array.from({length:30},(_,i)=>{const a=i*2.39,r=14+(i*41%74);return `<ellipse cx="${110+Math.cos(a)*r}" cy="${110+Math.sin(a)*r}" rx="2" ry="3" fill="#fff59d"/>`}).join("")
-      : F0.top==="cream" ? `<circle cx="110" cy="110" r="72" fill="#f5f5f5"/><circle cx="110" cy="110" r="72" fill="none" stroke="#ddd" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<circle cx="${110+Math.cos(i*.52)*88}" cy="${110+Math.sin(i*.52)*88}" r="4" fill="#111"/>`).join("")}<text x="110" y="122" font-size="30" font-weight="900" text-anchor="middle" fill="#2b2b2b" font-family="monospace">0110</text>`
-      : F0.top==="stars" ? Array.from({length:22},(_,i)=>{const a=i*2.39,r=10+(i*43%80);return `<circle cx="${110+Math.cos(a)*r}" cy="${110+Math.sin(a)*r}" r="${1+i%3}" fill="#fff"/>`}).join("")+`<circle cx="80" cy="80" r="16" fill="#7c4dff" opacity=".6"/><ellipse cx="80" cy="80" rx="26" ry="6" fill="none" stroke="#b388ff" stroke-width="3" transform="rotate(-20 80 80)"/>`
-      : F0.top==="pizza" ? `<circle cx="110" cy="110" r="82" fill="#e64a19" opacity=".85"/><circle cx="110" cy="110" r="76" fill="#ffe082"/>${[[80,80],[140,75],[110,120],[70,135],[150,135],[115,165],[105,60]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#c62828"/><circle cx="${x-4}" cy="${y-3}" r="2" fill="#8e0000"/>`).join("")}<path d="M90 100l6 4M130 100l-4 6M95 150l6-2" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>`
-      : "";
-    const chips = [[70,60,9],[120,48,8],[150,90,10],[95,105,11],[60,130,8],[135,140,9],[100,160,7],[165,130,7],[48,92,6],[118,80,5]];
-    const gear = (() => { let d = ""; const T = 14; for (let i = 0; i < T * 2; i++) { const a0 = i * Math.PI / T, a1 = (i + 1) * Math.PI / T, r = i % 2 ? 92 : 104;
-        const p = (a, rr) => `${(110 + Math.cos(a) * rr).toFixed(1)} ${(110 + Math.sin(a) * rr).toFixed(1)}`; d += (i ? "L" : "M") + p(a0 + .04, r) + "L" + p(a1 - .04, r); } return d + "Z"; })();
-    const traces = `<g stroke="${edge}" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"><path d="M40 110h30l12-14h22"/><path d="M180 120h-28l-10 12h-26"/><path d="M110 30v26l14 10"/><path d="M96 190v-24l-12-10"/></g><g fill="${edge}" opacity=".55"><circle cx="104" cy="96" r="4"/><circle cx="116" cy="132" r="4"/><circle cx="124" cy="66" r="4"/><circle cx="84" cy="156" r="4"/></g>`;
-    return `<svg viewBox="0 0 220 220"><path d="${gear}" fill="${base}" stroke="${edge}" stroke-width="6" stroke-linejoin="round"/>${traces}
-      <circle cx="110" cy="110" r="84" fill="none" stroke="${edge}" stroke-width="2" opacity=".35" stroke-dasharray="4 10"/>
-      ${topping}${chip ? chips.map(([x,y,r])=>`<polygon points="${Array.from({length:6},(_,k)=>`${(x+Math.cos(k*Math.PI/3+x)*r).toFixed(1)},${(y+Math.sin(k*Math.PI/3+x)*r).toFixed(1)}`).join(" ")}" fill="${chip}"/><circle cx="${x}" cy="${y}" r="${r*.38}" fill="${base}" opacity=".8"/>`).join("") : ""}
-      <path d="M52 66q20-30 56-34" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".35"/></svg>`; };
-  const SHOP = [
-    ["finger", "🦾", "Robot Arm Upgrade", "Doubles cookies per click", 25, 0, "click"],
-    ["cursor", "🛢️", "Oil Can", "+0.2 cookies per second. Keeps the gears greasy", 15, 0.2],
-    ["grandma", "👵", "Grandma Bot", "+1 cookie per second. Beep boop, eat up", 100, 1],
-    ["yappy", "🤖", "Yappy Intern", "+5 cookies per second. Yaps while baking", 600, 5],
-    ["farm", "🛸", "Cookie Drone Fleet", "+25 cookies per second", 4000, 25],
-    ["factory", "🏭", "Robo Assembly Line", "+120 cookies per second", 30000, 120],
-    ["portal", "🧠", "AI Bake Model", "+700 cookies per second. Trained on 1B recipes", 250000, 700]
-  ];
-  if (sget("yap-ck-ver", "") !== "2") { try { localStorage.removeItem("yap-cookies"); } catch (e) {} sset("yap-ck-ver", "2"); }
-  let ck = { n: 0, total: 0, own: {} }; try { ck = Object.assign(ck, JSON.parse(sget("yap-cookies", "{}"))); } catch (e) {}
-  ck.life = Math.max(ck.life || 0, ck.total || 0); ck.cores = ck.cores || 0; ck.reb = ck.reb || 0;
-  // rebirth: cores earned from this run's baking; each core = +25% forever
-  const coresFor = t => Math.floor(Math.sqrt(t / 5000));
-  const newCores = () => Math.max(0, coresFor(ck.total) - 0);
-  const cost = it => Math.ceil(it[4] * Math.pow(it[6] === "click" ? 3 : 1.15, ck.own[it[0]] || 0));
-  const unlockedFl = () => FLAVORS.filter(f => (ck.life || 0) >= f[2]);
-  const flMult = () => (FLAVORS.find(f => f[0] === ck.flavor) || FLAVORS[0])[4];
-  const coreMult = () => 1 + 0.25 * (ck.cores || 0);
-  const bonus = () => flMult() * coreMult();
-  const perClick = () => Math.pow(2, ck.own.finger || 0) * bonus();
-  const cps = () => SHOP.reduce((a, it) => a + (it[6] ? 0 : it[5] * (ck.own[it[0]] || 0)), 0) * bonus();
-  const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e4 ? (n / 1e3).toFixed(1) + "k" : Math.floor(n).toLocaleString();
-  const ckSave = () => sset("yap-cookies", JSON.stringify(ck));
-  // exchange rate scales: every coin bought with cookies makes the next one 3% pricier
-  const coinPrice = k => Math.max(10, Math.round(10 * Math.pow(1.03, k)));
-  const priceFor = (n, from = ck.bought || 0) => { let t = 0; for (let i = 0; i < n; i++) t += coinPrice(from + i); return t; };
-  const maxCoins = () => { let n = 0, t = 0, b = ck.bought || 0; while (n < 5000) { const p = coinPrice(b + n); if (t + p > ck.n) break; t += p; n++; } return n; };
-  const ckRender = () => {
-    if (!$g("ckCount")) return;
-    if ($g("ckReb")) { const c = newCores(), nxt = Math.pow(coresFor(ck.total) + 1, 2) * 5000;
-      $g("ckReb").innerHTML = `<div class="ck-reb-top"><div><b>♻️ Rebirth</b><small>Rebirths: ${ck.reb} · Cores: ${ck.cores} (+${ck.cores * 25}% baking)</small></div>
-        <button class="btn solid gobtn" id="ckRebBtn" ${c < 1 ? "disabled" : ""}>${c < 1 ? "Rebirth" : `Rebirth for +${c} core${c > 1 ? "s" : ""}`}</button></div>
-        <small>${c < 1 ? `Bake ${fmt(Math.max(0, 5000 - ck.total))} more cookies this run to earn ${ck.cores ? "another" : "your first"} core.` : `Next core at ${fmt(nxt)} cookies this run. Rebirth resets cookies and shop, keeps flavors, and gives 3 coins per core.`}</small>`; }
-    $g("ckCount").textContent = fmt(ck.n); $g("ckCps").textContent = cps() < 10 ? cps().toFixed(1) : fmt(cps());
-    $g("ckCoins").textContent = coins; $g("ckPer").textContent = `+${perClick() < 10 ? +perClick().toFixed(1) : fmt(perClick())} per click`;
-    const p1 = coinPrice(ck.bought || 0), p10 = priceFor(10), mx = maxCoins();
-    const p3 = priceFor(3); $g("ckTrade3").disabled = ck.n < p3; $g("ckTrade3").textContent = `Buy 3 · ${fmt(p3)} 🍪`;
-    $g("ckTrade").disabled = ck.n < p1; $g("ckTrade10").disabled = ck.n < p10; $g("ckTradeAll").disabled = mx < 1;
-    $g("ckTrade").textContent = `Buy 1 · ${fmt(p1)} 🍪`; $g("ckTrade10").textContent = `Buy 10 · ${fmt(p10)} 🍪`;
-    $g("ckTradeAll").textContent = mx ? `Buy as many as I can (${mx})` : "Buy as many as I can";
-    $g("ckRate").innerHTML = `Next coin costs <b>${fmt(p1)}</b> cookies. Price goes up 3% per coin bought.`;
-    [...$g("ckShop").children].forEach(b => { const it = SHOP.find(x => x[0] === b.dataset.id); b.disabled = ck.n < cost(it); b.querySelector(".cst").textContent = fmt(cost(it)) + " 🍪"; b.querySelector(".own").textContent = ck.own[it[0]] || ""; });
-  };
-  if ($g("ckCookie")) {
-    let shownFl = -1;
-    const flRender = () => { const un = unlockedFl().length; if (!FLAVORS.find(f => f[0] === ck.flavor && ck.life >= f[2])) ck.flavor = "classic";
-      $g("ckFlav").innerHTML = FLAVORS.map(f => { const ok = ck.life >= f[2]; return `<button class="ck-fl ${ck.flavor === f[0] ? "on" : ""}" data-f="${f[0]}" ${ok ? "" : "disabled"} title="${ok ? f[1] + ": ×" + f[4] + " baking" : "Unlocks at " + fmt(f[2]) + " cookies baked (all time)"}"><span class="ck-mini">${cookieSVG(false, f[0])}</span>${ok ? f[1] : fmt(f[2])}<span class="ck-x">×${f[4]}</span></button>`; }).join("");
-      $g("ckBonus").textContent = `Each gear bakes differently: ${(FLAVORS.find(f => f[0] === ck.flavor) || FLAVORS[0])[1]} gives ×${flMult()}. Flavors unlock by all-time cookies and stay unlocked after rebirth.`;
-      $g("ckCookie").innerHTML = cookieSVG(false, ck.flavor); shownFl = un; };
-    flRender();
-    $g("ckFlav").onclick = e => { const b = e.target.closest(".ck-fl"); if (!b || b.disabled) return; ck.flavor = b.dataset.f; ckSave(); flRender(); };
-    $g("ckShop").innerHTML = SHOP.map(it => `<button class="ck-item" data-id="${it[0]}"><span class="ic">${it[1]}</span><span><b>${it[2]}</b><small>${it[3]} · <span class="cst"></span></small></span><span class="own"></span></button>`).join("");
-    const floatAt = (x, y, t) => { const f = document.createElement("div"); f.className = "ck-float"; f.textContent = t; f.style.left = (x - 12) + "px"; f.style.top = (y - 20) + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000); };
-    const crumbs = (x, y) => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; for (let i = 0; i < 5; i++) { const c = document.createElement("i"); c.className = "ck-crumb"; c.style.left = x + "px"; c.style.top = y + "px"; c.style.setProperty("--dx", (Math.random() * 80 - 40) + "px"); c.style.setProperty("--dy", (Math.random() * 60 + 30) + "px"); document.body.appendChild(c); setTimeout(() => c.remove(), 800); } };
-    let milestones = [100, 1000, 10000, 100000, 1000000];
-    const gain = n => { ck.n += n; ck.total += n; ck.life += n;
-      if (unlockedFl().length !== shownFl && shownFl !== -1) { const nf = unlockedFl().slice(-1)[0]; flRender(); talk(`New gear unlocked: ${nf[1]}! Switch to it for ×${nf[4]} baking.`, "happy"); }
-      if (milestones.length && ck.total >= milestones[0]) { const m = milestones.shift(); talk(pick([`${fmt(m)} cookies baked! I'm so proud. And hungry.`, `${fmt(m)} cookies! Can bots eat cookies? Asking for me.`, `Milestone: ${fmt(m)} cookies. The model could never.`]), "happy"); } };
-    milestones = milestones.filter(m => m > ck.total);
-    $g("ckCookie").addEventListener("click", e => { const p = perClick(); gain(p); const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
-      floatAt(x, y, "+" + (p < 10 ? +p.toFixed(1) : fmt(p))); crumbs(x, y); const c = $g("ckCookie"); c.classList.remove("squish"); void c.offsetWidth; c.classList.add("squish"); setTimeout(() => c.classList.remove("squish"), 90); ckRender(); });
-    $g("ckShop").onclick = e => { const b = e.target.closest(".ck-item"); if (!b || b.disabled) return; const it = SHOP.find(x => x[0] === b.dataset.id), c = cost(it); if (ck.n < c) return;
-      ck.n -= c; ck.own[it[0]] = (ck.own[it[0]] || 0) + 1; ckSave(); ckRender();
-      if (it[0] === "yappy" && ck.own.yappy === 1) talk("I got a job! Yappy Intern, reporting for baking duty. Beep.", "happy");
-      else if (it[0] === "grandma" && ck.own.grandma === 1) talk("A grandma bot! She says I'm too thin. I'm made of plastic.", "happy");
-      else if (it[0] === "portal" && ck.own.portal === 1) talk("An AI that bakes cookies? Wait... is it going to replace me?", "shock"); };
-    const trade = want => { const k = want === "max" ? maxCoins() : want; const cost = priceFor(k); if (!k || ck.n < cost) return;
-      ck.n -= cost; ck.bought = (ck.bought || 0) + k; ckSave(); addCoins(k);
-      const b = $g(want === "max" ? "ckTradeAll" : want === 10 ? "ckTrade10" : want === 3 ? "ckTrade3" : "ckTrade").getBoundingClientRect(); floatAt(b.left + b.width / 2, b.top, `+${k} 🪙`); ckRender();
-      if (k >= 10) talk(`+${k} coins! Go spend them in the Bot Gacha.`, "happy"); };
-    $g("ckTrade").onclick = () => trade(1); $g("ckTrade3").onclick = () => trade(3); $g("ckTrade10").onclick = () => trade(10); $g("ckTradeAll").onclick = () => trade("max");
-    $g("ckReset").onclick = () => { if (!confirm("Wipe your whole bakery? Cookies, shop items, flavors, rebirths and cores will all be deleted. Coins stay.")) return; ck = { n: 0, total: 0, life: 0, own: {}, cores: 0, reb: 0, bought: ck.bought || 0 }; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); flRender(); ckRender(); };
-    $g("ckReb").onclick = e => { if (!e.target.closest("#ckRebBtn")) return; const c = newCores(); if (c < 1) return;
-      if (!confirm(`Rebirth now?\n\nYou lose: your ${fmt(ck.n)} cookies and all shop items.\nYou keep: unlocked flavors, Yap Coins and your outfits.\nYou gain: ${c} rebirth core${c > 1 ? "s" : ""} (+${c * 25}% baking forever) and ${c * 3} Yap Coins.`)) return;
-      ck.cores += c; ck.reb += 1; ck.n = 0; ck.total = 0; ck.own = {}; milestones = [100, 1000, 10000, 100000, 1000000]; ckSave(); addCoins(c * 3); flRender(); ckRender();
-      const q = $g("ckCookie").getBoundingClientRect(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) for (let k = 0; k < 3; k++) setTimeout(() => burst(q.left + q.width / 2, q.top + q.height / 2), k * 200);
-      const c2 = $g("ckCookie"); c2.classList.remove("reborn"); void c2.offsetWidth; c2.classList.add("reborn");
-      talk(pick([`REBIRTH #${ck.reb}! +${c} cores. I feel... upgraded.`, `Rebooting factory... Done! Now ${Math.round((coreMult() - 1) * 100)}% stronger.`, `Rebirth complete. New firmware, same Yappy.`]), "happy"); };
-    // passive baking (also counts while the tab is open on another page)
-    let lastT = performance.now(), saveT = 0;
-    setInterval(() => { const now = performance.now(), dt = (now - lastT) / 1000; lastT = now; const r = cps(); if (r > 0) { gain(r * dt); if ((saveT += dt) > 3) { saveT = 0; ckSave(); } } if (!$g("gCookie").hidden) ckRender(); }, 200);
-    addEventListener("pagehide", ckSave);
-    // golden cookie
-    const golden = () => { const play = document.querySelector('.page[data-page="play"]'); if (play && !play.hidden && !$g("gCookie").hidden && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const g = document.createElement("button"); g.className = "ck-gold"; g.setAttribute("aria-label", "Golden gear! Click it"); g.innerHTML = cookieSVG(true);
-        g.style.left = (40 + Math.random() * (innerWidth - 160)) + "px"; g.style.top = (90 + Math.random() * (innerHeight - 220)) + "px"; document.body.appendChild(g);
-        const gone = setTimeout(() => g.remove(), 9000);
-        g.onclick = e => { clearTimeout(gone); g.remove(); if (Math.random() < .5) { const bonus = Math.max(30, Math.round(cps() * 60 + perClick() * 20)); gain(bonus); floatAt(e.clientX, e.clientY, "+" + fmt(bonus) + " 🍪"); talk(`Golden gear! +${fmt(bonus)} cookies!`, "happy"); }
-          else { addCoins(5); floatAt(e.clientX, e.clientY, "+5 🪙"); talk("Golden gear! +5 Yap Coins!", "happy"); } ckRender(); ckSave(); }; }
-      setTimeout(golden, 30000 + Math.random() * 45000); };
-    setTimeout(golden, 20000 + Math.random() * 20000);
-    ckRender();
-  }
 
   // idle nudge
   let idleT; const idle = () => { clearTimeout(idleT); idleT = setTimeout(() => talk(pick(["...are you still there? I have 47 more posts to share.", "*taps screen* hello?", "I'll just keep yapping then."]), "sad"), 45000); };
