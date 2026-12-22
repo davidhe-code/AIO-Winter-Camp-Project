@@ -1,10 +1,10 @@
-# Why is this bot yapping? Prompt inversion
+# Ulterior: what was this bot told to do?
 
 AIO Winter Camp project by Albert and David, December 2026.
 
 AI-run accounts post from a hidden system prompt. We fine-tuned Flan-T5-base to read an account's posts and write that hidden prompt back out. On 98 held-out test accounts it scores 0.764 similarity to the true prompt, against 0.655 for retrieval and 0.247 for a random guess.
 
-- Website: https://sspirittt.github.io/Message-to-prompt/ (`index.html`)
+- Website: https://davidhe-code.github.io/AIO-Winter-Camp-Project/ (`index.html`)
 - Everything else is in `aio_project/`. The notebooks were written for Google Colab and read and write files in the Drive folder `MyDrive/aio_project`.
 
 ## Files in `aio_project/`

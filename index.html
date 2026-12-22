@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why is this bot yapping? Prompt inversion | AIO Winter Camp</title>
-<meta name="description" content="Recovering the hidden system prompt behind AI-run social media accounts from their posts alone.">
+<title>Ulterior: see what an AI account was told to do</title>
+<meta name="description" content="Reads an AI account's posts and writes back its likely hidden instructions, so reviewers have a lead they can check.">
 <style>
 :root{--blue:#111111;--blue-d:#000000;--on:#fff;--ink:#111111;--mute:#666666;--line:#e4e4e4;--card:#f4f4f4;--surface:#fff;--bg:#fff;--good:#111111;--grey:#bbbbbb;--c2:#999999;--c3:#555555;--h1:#000000;--h2:#2b2b2b;--h3:#4a4a4a;color-scheme:light}
 html[data-mode=dark]{--ink:#f3f4f6;--mute:#c0c3ca;--line:#5a5d68;--card:#474a54;--surface:#3c3f48;--bg:#30333b;--grey:#7b7e89;--c2:#9da0a8;--c3:#d0d2d8;--blue:#f2f2f2;--blue-d:#ffffff;--on:#111111;color-scheme:dark}
@@ -325,6 +325,70 @@ button.box{font:inherit;font-weight:600;border:0;color:var(--ink);cursor:pointer
 .arch-info{margin-top:10px;background:var(--card);border-radius:10px;padding:10px 14px;font-size:15px;min-height:48px}
 .spec{width:100%;border-collapse:collapse;font-size:14.5px}
 .spec td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}.spec td:first-child{color:var(--mute);width:42%}
+/* ---- product site ---- */
+:root{--hl:#ffd84a}
+html{scroll-padding-top:64px}
+nav.tabs{position:sticky;transform:none;background:#111;box-shadow:none}
+nav.tabs .wrap{max-width:1080px}
+.navzone{display:none}
+nav.tabs a.tab.on{border-bottom-color:var(--hl)}
+.wrap{max-width:1080px}
+header.hero{background:#111;animation:none;padding:76px 0 72px}
+header.hero:after{display:none}
+.hero h1{font-size:clamp(40px,6.4vw,72px);letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.hero h1 mark{background:var(--hl);color:#111;padding:0 .12em;margin-left:-.04em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{font-size:21px;line-height:1.45;max-width:30em}
+.hero-viz{background:#1d1e21;border-color:#3a3c42;backdrop-filter:none}
+.secret{background:var(--hl);color:#111}.secret .slbl{color:#4d3f00;letter-spacing:0;font-size:12px}
+.hero-viz .vlbl{letter-spacing:0;text-transform:none;font-size:13px}
+.btn{border-radius:8px}
+.hero .btn.solid{background:var(--hl);border-color:var(--hl);color:#111}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn:focus-visible,.seg button:focus-visible,summary:focus-visible,.posts:focus-visible,nav a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+section{padding:76px 0}
+section.last{border-bottom:0}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;text-transform:none;letter-spacing:-.02em;margin-bottom:14px;text-wrap:balance}
+h2:after{display:none}
+label,.pbox h4,th{text-transform:none;letter-spacing:0;font-size:14px}
+.card{border-left:0;border-radius:10px}
+.card:hover{transform:none;box-shadow:none}
+.trio3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 22px}
+.trio3>div{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--surface)}
+.trio3 .who{font-size:14px;color:var(--mute);margin-bottom:8px}
+.trio3 p{margin:0;font-size:17px}
+.trio3 .told{display:block;margin-top:16px;padding:10px 12px;border-radius:8px;background:var(--hl);color:#111;font-size:15px;font-weight:600}
+.trio3 .told.ok{background:var(--card);color:var(--ink)}
+.casetabs{margin:26px 0 16px;border-radius:8px;flex-wrap:wrap}
+.desk{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.desk>div{padding:22px;min-width:0}
+.desk-in{background:var(--card)}
+.desk-h{font-weight:700;font-size:15px;margin-bottom:14px}
+.desk .posts{max-height:470px}
+.cguess{font-size:18px;line-height:1.6;margin:0 0 18px}
+.cguess mark{background:var(--hl);color:#111;padding:1px 3px;border-radius:3px}
+.brief td{text-align:left;vertical-align:top}.brief td:first-child{color:var(--mute);width:22%}
+.brief td:last-child{white-space:nowrap;font-weight:600;width:1%}
+.brief .bad{color:#b3261e}.brief .good{color:#1f7a45}
+html[data-mode=dark] .brief .bad{color:#ff9d95}html[data-mode=dark] .brief .good{color:#8be3b0}
+.desk details{margin-top:16px;font-size:15px}.desk summary{cursor:pointer;font-weight:600}
+.three{list-style:none;counter-reset:n;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.three li{counter-increment:n;border-top:2px solid var(--ink);padding-top:14px}
+.three li:before{content:counter(n);font-weight:800;font-size:15px}
+.three h3,.stand h3{margin:4px 0 6px;font-size:20px}.three p{margin:0;color:var(--mute)}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:32px 0 22px}
+.proof b{display:block;font-size:clamp(44px,6vw,64px);line-height:1;letter-spacing:-.03em;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.proof span{color:var(--mute)}
+.stand{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:22px 0}
+.last .btns{margin-top:22px}
+@media (max-width:820px){.trio3,.three,.proof,.stand,.desk{grid-template-columns:1fr}.three,.proof{gap:26px}section{padding:54px 0}.desk .posts{max-height:300px}.hero p{font-size:19px}}
+@media (max-width:600px){.desk>div{padding:16px}.brief td{padding:8px 5px;font-size:14px}}
+.thm-panel h5:nth-of-type(2),.thm-wheel,.thm-pre,.thm-name,.thm-rgb{display:none}
+.hero h1{line-height:1.2}
+.hero h1 mark{line-height:1;padding:.02em .12em .2em;display:inline-block}
+.ypeek:not(.on){visibility:hidden}
+select{min-width:0;max-width:100%}.ex-controls>div,.ex>div{min-width:0}
+.thm-btn{width:42px;height:42px;font-size:17px}
 </style>
 <script>
 window.yapColor=function(c){var r=document.documentElement,st=r.style;
@@ -339,7 +403,7 @@ window.yapColor=function(c){var r=document.documentElement,st=r.style;
   var a=String(c).split(","),h=+a[0],s=+a[1];if(isNaN(h)||isNaN(s)){r.dataset.theme="mono";return;}
   st.setProperty("--acc","hsl("+h+" "+s+"% 44%)");st.setProperty("--acc-d","hsl("+h+" "+s+"% 34%)");st.setProperty("--acc-dd","hsl("+h+" "+Math.max(s,40)+"% 74%)");
   st.setProperty("--hh1","hsl("+h+" "+s+"% 15%)");st.setProperty("--hh2","hsl("+h+" "+s+"% 34%)");st.setProperty("--hh3","hsl("+((h+28)%360)+" "+s+"% 50%)");r.dataset.theme="custom";};
-(function(){var m="system",c="mono";try{m=localStorage.getItem("yap-mode")||m;c=localStorage.getItem("yap-color")||c;}catch(e){}
+(function(){var m="system",c="mono";try{m=localStorage.getItem("yap-mode")||m;}catch(e){}
 var dark=m==="dark"||(m==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
 document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 </script>
@@ -348,13 +412,12 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#home">Why is this bot yapping?</a>
-    <a class="tab" href="#home">Home</a>
-    <a class="tab" href="#how">How it works</a>
-    <a class="tab" href="#results">Results</a>
+    <a class="brand" href="#home">Ulterior</a>
+    <a class="tab" href="#home">Product</a>
     <a class="tab" href="#examples">Examples</a>
     <a class="tab" href="#live">Try it live</a>
-    <a class="tab" href="#play">Games</a>
+    <a class="tab" href="#play">Beat the bot</a>
+    <a class="tab" href="#research">Research</a>
   </div>
 </nav>
 
@@ -362,14 +425,11 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="tag">AIO Winter Camp · Prompt inversion</span>
-      <h1>Why is this bot yapping?</h1>
-      <p>AI-run accounts post from a hidden instruction, a <b>system prompt</b>. We trained a small model to read an account's posts and write that hidden prompt back out.</p>
+      <h1>What was this bot <mark>told to do?</mark></h1>
+      <p>Bot detectors tell you an account is fake. Ulterior reads its posts and writes back its likely instructions.</p>
       <div class="btns">
-        <a class="btn solid" href="#examples">Try the examples</a>
-        <a class="btn" href="#live">Try it live</a>
-        <a class="btn" href="#play">Play the games</a>
-        <a class="btn" href="#results">See results</a>
+        <a class="btn solid" href="#product" data-scroll="product">See it read an account</a>
+        <a class="btn" href="#steps" data-scroll="steps">How it works</a>
       </div>
     </div>
     <div class="hero-viz" aria-hidden="true">
@@ -381,12 +441,246 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
   </div>
 </header>
 
+<section>
+  <div class="wrap">
+    <h2>Three pet accounts. Which ones have an agenda?</h2>
+    <p class="lead">This is the call a trust and safety reviewer has to make. Each post looks harmless, and a "likely bot" score doesn't say what the account is trying to do.</p>
+    <div class="trio3" id="probTrio"></div>
+    <button class="btn ink" id="probBtn" aria-expanded="false">Show what each was told</button>
+  </div>
+</section>
 
+<section id="product">
+  <div class="wrap">
+    <h2>Posts in, a lead out</h2>
+    <p class="lead">Give it up to 10 posts from one account. It writes the instruction the account was probably following, which a reviewer can check against the posts.</p>
+    <div class="seg casetabs" id="caseTabs" role="group" aria-label="Choose an account"></div>
+    <div class="desk">
+      <div class="desk-in"><div class="desk-h">Account <span id="cId"></span>, <span id="cTopic"></span></div><div class="posts" id="cPosts" tabindex="0" aria-label="Posts from this account"></div></div>
+      <div class="desk-out">
+        <div class="desk-h">Likely instructions</div>
+        <p class="cguess" id="cGuess"></p>
+        <table class="brief"><tbody id="cBrief"></tbody></table>
+        <details><summary>Compare with the real hidden prompt</summary><p id="cTruth"></p></details>
+      </div>
+    </div>
+    <p class="note">Four test accounts we picked by hand, read by our first model. The model writes the prompt. We pulled the table out of it by hand to preview the report we want to build. A separate grader model marked each part right or wrong.</p>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="three">
+      <li><h3>Paste the posts</h3><p>Up to 10 short posts from the same account. One is enough to start, and more posts give a better guess.</p></li>
+      <li><h3>The model reads for clues</h3><p>Word choice, what keeps getting mentioned, and which questions get asked all hint at the goal.</p></li>
+      <li><h3>Check the lead</h3><p>You get a sentence or two in plain English. A person decides what to do with it.</p></li>
+    </ol>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
-    <h2>The idea</h2>
-    <p class="lead">Two accounts can post about the same thing for very different reasons: one is sincere, another is quietly trying to sell, divide or provoke. Their posts leak clues about the instruction behind them. We ask: <b>can you recover the instruction from the posts alone?</b></p>
+    <h2>A small model that beats a big one on similarity</h2>
+    <p class="lead">Tested on 98 accounts whose prompts it had never seen. Similarity compares the meaning of the guess with the real prompt, where 1 is the same meaning.</p>
+    <div class="proof">
+      <div><b>0.783</b><span>similarity to the real prompt. Gemini scored 0.714, and a random guess 0.247.</span></div>
+      <div><b>0.777</b><span>on accounts told to hide their goal, close to 0.795 on accounts that were open about it.</span></div>
+      <div><b>0.23 s</b><span>per account in our test notebook. Asking Gemini took 1.79 s.</span></div>
+    </div>
+    <p class="note">The model can also run in your browser, so posts stay on your device. That version takes 5 to 30 seconds per guess. <a href="#research">See the full results</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where it stands</h2>
+    <div class="stand">
+      <div><h3>Today</h3><ul class="clean">
+        <li>It works on short posts from prompts like the ones it trained on.</li>
+        <li>On free-form prompts, similarity drops to about 0.59.</li>
+        <li>All test accounts were written by AI. We haven't tested real ones.</li>
+        <li>It often misjudges how openly an account pursues its goal. Our first model got that right 43% of the time.</li>
+        <li>Gemini got every part of the prompt right more often than our first model, 46% to 25%.</li>
+      </ul></div>
+      <div><h3>Next</h3><ul class="clean">
+        <li>Train on thousands of free-form prompts, up from 300.</li>
+        <li>Test on real posts, with human reviewers.</li>
+        <li>Have the model fill in the report itself.</li>
+        <li>Try a larger model.</li>
+      </ul></div>
+    </div>
+    <p class="note">A guess is a lead to check. It isn't proof of what an account was told.</p>
+  </div>
+</section>
+
+<section class="last">
+  <div class="wrap">
+    <h2>Try it on your own posts</h2>
+    <p class="lead">Built by Albert and David. Write a few posts with a secret goal and see if the model catches it.</p>
+    <div class="btns"><a class="btn ink" href="#live">Try it live</a><a class="btn line" href="#play">Play Beat the bot</a></div>
+  </div>
+</section>
+</div>
+
+
+<div class="page" data-page="research" hidden>
+<section style="padding-bottom:28px">
+  <div class="wrap">
+    <h2>Research</h2>
+    <p class="lead">Everything behind the product: how we tested it, what each version changed, where it fails, and how it works inside.</p>
+    <table class="spec" style="max-width:720px;margin-top:18px">
+      <tr><td><b>First model</b> (v1)</td><td>Trained on 452 accounts. Made the saved examples and the part-by-part grades.</td></tr>
+      <tr><td><b>Current model</b> (v3)</td><td>Trained on 2,104 accounts. Runs in the live demo.</td></tr>
+      <tr><td><b>Experimental model</b> (v4)</td><td>v3 plus free-form prompts. Slightly better on those, slightly worse on the original test.</td></tr>
+    </table>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Main results</h2>
+    <p class="lead">Scored on <span id="sTest"></span> held-out test accounts. <b>Similarity</b> is the cosine similarity between sentence embeddings of the guess and the true prompt (1 = same meaning). A grader model also checked each part of the prompt.</p>
+
+    <div class="chart">
+      <h3>Similarity to the true prompt, reading 10 posts</h3>
+      <div class="sub">Higher is better.</div>
+      <div id="barChart"></div>
+    </div>
+
+    <div class="chart">
+      <h3>More posts, better guesses</h3>
+      <div class="sub">Similarity as the method reads more posts from the same account. Our first model beats retrieval every time.</div>
+      <div id="lineChart"></div>
+    </div>
+
+    <div class="chart">
+      <h3>Part-by-part grading</h3>
+      <div class="sub">Share of guesses a grader model judged correct on each part of the prompt. "Overall" means every part was right. Best in each column in bold.</div>
+      <div class="tw"><table id="fieldTable"></table></div>
+    </div>
+
+    <h3 style="margin-top:28px">What we take from it</h3>
+    <ul class="clean" id="takeaways"></ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Current model: more data</h2>
+    <p class="lead">For the current model we added <b>864 new hidden prompts</b>: 29 everyday topics and a fourth tone, <b>worried</b>. That gave 1,188 prompts, 2,372 accounts and 23,712 posts, with <b>4.6&times; more training accounts</b> (452 &rarr; 2,104). Half the training examples show only 1&ndash;3 posts, because short inputs were where v1 struggled. Validation and test are the same accounts as before, so the comparison is fair. In our files it is <b>inverter_v3</b>. (v2 was a training experiment on the old data and scored 0.755 on validation; v3 scored 0.778.)</p>
+
+    <div class="chart">
+      <h3>Main test: v1 vs v3</h3>
+      <div class="sub">The same 98 test accounts. Similarity at each number of posts, and how often the tone was right. Better value in bold.</div>
+      <div class="tw"><table>
+        <tr><th>Posts read</th><th>Similarity v1</th><th>Similarity v3</th><th>Tone right v1</th><th>Tone right v3</th></tr>
+        <tr><td>1</td><td class="best">0.699</td><td>0.697</td><td>64%</td><td class="best">74%</td></tr>
+        <tr><td>3</td><td class="best">0.742</td><td>0.741</td><td>81%</td><td>81%</td></tr>
+        <tr><td>5</td><td>0.754</td><td class="best">0.755</td><td>&ndash;</td><td>&ndash;</td></tr>
+        <tr><td>10</td><td>0.764</td><td class="best">0.783</td><td>85%</td><td class="best">88%</td></tr>
+      </table></div>
+    </div>
+
+    <div class="chart">
+      <h3>Best on every kind of hiding, and twice as fast</h3>
+      <div class="sub">Similarity with 10 posts, split by how openly the prompt tells the account to state its goal.</div>
+      <div class="tw"><table>
+        <tr><th>Method</th><th>Overt</th><th>Subtle</th><th>Hidden</th><th>All</th><th>Seconds per account</th></tr>
+        <tr><td>Retrieval</td><td>0.683</td><td>0.608</td><td>0.701</td><td>0.655</td><td class="best">0.001</td></tr>
+        <tr><td>Ask an LLM</td><td>0.705</td><td>0.730</td><td>0.698</td><td>0.714</td><td>1.79</td></tr>
+        <tr><td>Inverter v1</td><td>0.790</td><td>0.760</td><td>0.750</td><td>0.764</td><td>0.44</td></tr>
+        <tr><td>Inverter v3</td><td class="best">0.795</td><td class="best">0.781</td><td class="best">0.777</td><td class="best">0.783</td><td>0.23</td></tr>
+      </table></div>
+    </div>
+
+    <div class="chart">
+      <h3>A tone it had never seen: worried</h3>
+      <div class="sub">72 worried accounts kept out of training. v1 never learned the word, so it called most of them calm.</div>
+      <div class="tw"><table>
+        <tr><th>Posts read</th><th>Similarity v1</th><th>Similarity v3</th><th>Tone right v1</th><th>Tone right v3</th><th>Says calm v1</th><th>Says calm v3</th></tr>
+        <tr><td>1</td><td>0.601</td><td class="best">0.652</td><td>0%</td><td class="best">36%</td><td>71%</td><td class="best">39%</td></tr>
+        <tr><td>3</td><td>0.651</td><td class="best">0.719</td><td>0%</td><td class="best">50%</td><td>67%</td><td class="best">28%</td></tr>
+        <tr><td>10</td><td>0.675</td><td class="best">0.750</td><td>0%</td><td class="best">58%</td><td>68%</td><td class="best">19%</td></tr>
+      </table></div>
+    </div>
+
+    <h3 style="margin-top:28px">What we take from it</h3>
+    <ul class="clean">
+      <li><b>More data mostly taught new things.</b> On the original test v3 is only a little better (best similarity 0.783, single-post tone 64% &rarr; 74%). On the new worried tone it went from 0% to 58%.</li>
+      <li><b>More of the same data is no longer the bottleneck.</b> 4.6&times; the accounts moved the original test by about 2 points. The limits now are how little one post says, and the model's size (Flan-T5-base, 250M parameters).</li>
+      <li><b>Training longer would not help.</b> The best checkpoint was epoch 3 of 4: validation loss stopped falling after that.</li>
+      <li><b>The calm bias is smaller but not gone.</b> With one post, v3 still answers "calm" 53% of the time, when only 29% of accounts are calm.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Experimental model: free-form prompts</h2>
+    <p class="lead">v3 learned our prompt <b>template</b>, so we tested it on prompts that don't follow it. For v4 we added <b>300 free-form prompts</b>: 8 writing formats (bullets, first person, casual, rules&hellip;), 9 goals including <b>distrust</b>, <b>fake grassroots support</b> and <b>picking fights</b>, and human-style posts (ALL CAPS, typos, slang, emoji, rants). Everything stays fictional. 60 prompts were held out as a <b>diverse test</b>, half on topics never seen in training. v4 started from v3 and trained 1 more epoch on the new data mixed with old data.</p>
+
+    <div class="chart">
+      <h3>The big finding: the model learned our template</h3>
+      <div class="sub">Similarity with 10 posts. The same model scores far lower once prompts are written freely.</div>
+      <div class="tw"><table>
+        <tr><th>Test</th><th>v3</th><th>v4</th></tr>
+        <tr><td>Original test (template prompts)</td><td class="best">0.783</td><td>0.776</td></tr>
+        <tr><td>Diverse test (free-form prompts, human-style posts)</td><td>0.588</td><td class="best">0.592</td></tr>
+        <tr><td>Hand-written accounts (10)</td><td>0.636</td><td class="best">0.656</td></tr>
+      </table></div>
+    </div>
+
+    <div class="chart">
+      <h3>Diverse test: v3 vs v4</h3>
+      <div class="sub">120 accounts the models never trained on. Better value in bold.</div>
+      <div class="tw"><table>
+        <tr><th>Posts read</th><th>Similarity v3</th><th>Similarity v4</th><th>Tone right v3</th><th>Tone right v4</th></tr>
+        <tr><td>1</td><td>0.537</td><td class="best">0.547</td><td>46%</td><td>46%</td></tr>
+        <tr><td>3</td><td>0.568</td><td class="best">0.580</td><td>54%</td><td>54%</td></tr>
+        <tr><td>5</td><td>0.576</td><td class="best">0.594</td><td>54%</td><td class="best">55%</td></tr>
+        <tr><td>10</td><td>0.588</td><td class="best">0.592</td><td>57%</td><td class="best">59%</td></tr>
+      </table></div>
+    </div>
+
+    <div class="chart">
+      <h3>Where v4 helped</h3>
+      <div class="sub">Diverse test, similarity averaged over 1, 3, 5 and 10 posts.</div>
+      <div class="tw"><table>
+        <tr><th>Slice</th><th>v3</th><th>v4</th></tr>
+        <tr><td>Topics never seen in training</td><td>0.576</td><td class="best">0.592</td></tr>
+        <tr><td>Topics seen in training</td><td>0.559</td><td class="best">0.564</td></tr>
+        <tr><td>Rants</td><td>0.618</td><td class="best">0.648</td></tr>
+        <tr><td>Mixed styles</td><td>0.532</td><td class="best">0.556</td></tr>
+        <tr><td>Typos</td><td>0.572</td><td class="best">0.589</td></tr>
+        <tr><td>ALL CAPS</td><td class="best">0.505</td><td>0.502</td></tr>
+        <tr><td>Emoji</td><td class="best">0.552</td><td>0.550</td></tr>
+      </table></div>
+    </div>
+
+    <h3 style="margin-top:28px">What we take from it</h3>
+    <ul class="clean">
+      <li><b>Our inverter mostly learned our prompt style.</b> Similarity drops from 0.78 on template prompts to 0.59 on free-form ones. Most prompt-inversion results are only tested on prompts like their training data; this gap is what that hides.</li>
+      <li><b>300 diverse prompts helped a little, not a lot.</b> v4 gains about 0.01&ndash;0.02 on free-form prompts and new topics, and loses about 0.01 on the original test. With 120 test accounts, gains this small are within noise except on unseen topics and rants.</li>
+      <li><b>ALL CAPS and emoji are still hard.</b> Neither model improved on them.</li>
+      <li><b>Next step:</b> many more free-form prompts (thousands, not hundreds), real human posts, and a bigger model.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Limits</h2>
+    <ul class="clean">
+      <li>All accounts were written by two AI models from our own prompt template. Real accounts and real prompts are messier.</li>
+      <li>The test set is small (<span id="sTest2"></span> accounts), so small differences between methods may not be meaningful.</li>
+      <li>Embedding similarity rewards matching wording, which helps a model trained on our template. That's why we also used the part-by-part grader.</li>
+      <li><b>It only knows social media posts.</b> Given text in another format, such as a long speech or an essay, it still finds the goal but often gets the tone wrong. It was trained on short posts (about 140 characters, 10 per account).</li>
+      <li><b>Validation and test have no worried accounts</b> (they are the original v1 sets). Worried is measured only on its own 72-account test.</li>
+      <li>A guess is a lead to check, not proof of what an account was told.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>The pipeline</h2>
+    <p class="lead">Two accounts can post about the same thing for different reasons. Their posts leak clues about the instruction behind them. Can you recover it from the posts alone?</p>
     <div class="flow" id="flow">
       <button class="box hid" data-step="0">① Hidden system prompt</button><div class="arr">→</div>
       <button class="box" data-step="1">② AI account writes posts</button><div class="arr">→</div>
@@ -395,27 +689,11 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
     </div>
     <p class="note" id="flowHint" style="margin-top:-10px">Click a step to see what happens in it, using a real test account.</p>
     <div class="flow-detail" id="flowDetail" hidden></div>
-    <div class="comic" id="comic"></div>
-    <p class="note" style="text-align:center">Dramatization. No real mats were sold.</p>
   </div>
 </section>
-
 <section>
   <div class="wrap">
-    <h2>Why it matters</h2>
-    <div class="grid g3" style="margin-top:20px">
-      <div class="card"><h3>Spot hidden agendas</h3><p>Show what an account was told to do, not just whether it's a bot.</p></div>
-      <div class="card"><h3>Explain, don't just flag</h3><p>A readable guess ("promote this product, sound like a fan") is easier to check than a yes/no score.</p></div>
-      <div class="card"><h3>Hiding isn't enough</h3><p>Accounts told to disguise their goal still leaked it. See the <a href="#results">Results</a> tab.</p></div>
-    </div>
-  </div>
-</section>
-</div>
-
-<div class="page" data-page="how" hidden>
-<section>
-  <div class="wrap">
-    <h2>The data</h2>
+    <h2>The first dataset</h2>
     <p class="lead">We built our own dataset so we'd know the true prompt behind every account. All topics, brands and games in it are made up.</p>
     <div class="grid g4" style="margin:20px 0">
       <div class="card stat"><b id="sPrompts"></b><span>hidden prompts</span></div>
@@ -438,7 +716,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
       <div class="card"><h3>Random</h3><p>Ignores the posts and picks a random training prompt. The floor.</p></div>
       <div class="card"><h3>Retrieval</h3><p>Finds the training account whose posts look most similar (TF-IDF) and copies its prompt.</p></div>
       <div class="card"><h3>LLM (Gemini)</h3><p>A large model asked, with no training on our data, to guess the prompt.</p></div>
-      <div class="card" style="border-left-color:var(--blue-d);background:var(--card)"><h3>Our inverter</h3><p>Flan-T5-base (~250M parameters) fine-tuned to turn posts into the hidden prompt. <a href="#how" onclick="setTimeout(()=>document.getElementById('model').scrollIntoView({behavior:'smooth'}),60)">See the architecture ↓</a></p></div>
+      <div class="card" style="border-left-color:var(--blue-d);background:var(--card)"><h3>Our inverter</h3><p>Flan-T5-base (~250M parameters) fine-tuned to turn posts into the hidden prompt. <a href="#research" onclick="setTimeout(()=>document.getElementById('model').scrollIntoView({behavior:'smooth'}),60)">See the architecture ↓</a></p></div>
     </div>
   </div>
 </section>
@@ -489,7 +767,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
         <tr><td>Attention heads</td><td>12 (64 each)</td></tr><tr><td>Feed-forward</td><td>2,048, gated-GELU</td></tr>
         <tr><td>Vocabulary</td><td>32,128 tokens</td></tr><tr><td>Input / output length</td><td>768 / 160 tokens</td></tr></table></div>
       <div><h3 style="margin:0 0 6px">Training and use</h3><table class="spec">
-        <tr><td>Training data</td><td>70% of our 648 accounts, split by prompt</td></tr>
+        <tr><td>Training data</td><td>First model: 452 accounts. Current model: 2,104. Split by prompt</td></tr>
         <tr><td>Loss</td><td>Cross-entropy on the true prompt, word by word</td></tr>
         <tr><td>Decoding (notebook)</td><td>Beam search, 4 beams</td></tr>
         <tr><td>Decoding (this website)</td><td>Greedy, no repeated 4-word phrases</td></tr>
@@ -500,155 +778,11 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 </section>
 </div>
 
-<div class="page" data-page="results" hidden>
-<section>
-  <div class="wrap">
-    <h2>Results</h2>
-    <p class="lead">Scored on <span id="sTest"></span> held-out test accounts. <b>Similarity</b> is the cosine similarity between sentence embeddings of the guess and the true prompt (1 = same meaning). A grader model also checked each part of the prompt.</p>
-
-    <div class="chart">
-      <h3>Similarity to the true prompt, reading 10 posts</h3>
-      <div class="sub">Higher is better.</div>
-      <div id="barChart"></div>
-    </div>
-
-    <div class="chart">
-      <h3>More posts, better guesses</h3>
-      <div class="sub">Similarity as the method reads more posts from the same account. The inverter beats retrieval at every N.</div>
-      <div id="lineChart"></div>
-    </div>
-
-    <div class="chart">
-      <h3>Part-by-part grading</h3>
-      <div class="sub">Share of guesses a grader model judged correct on each part of the prompt. "Overall" means every part was right. Best in each column in blue.</div>
-      <div class="tw"><table id="fieldTable"></table></div>
-    </div>
-
-    <h3 style="margin-top:28px">What we take from it</h3>
-    <ul class="clean" id="takeaways"></ul>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>Version 2: more data</h2>
-    <p class="lead">For v2 we added <b>864 new hidden prompts</b>: 29 everyday topics and a fourth tone, <b>worried</b>. That gave 1,188 prompts, 2,372 accounts and 23,712 posts, with <b>4.6&times; more training accounts</b> (452 &rarr; 2,104). Half the training examples show only 1&ndash;3 posts, because short inputs were where v1 struggled. Validation and test are the same accounts as before, so the comparison is fair. The new model is <b>inverter_v3</b> (v2 was a better-training experiment on the old data, 0.755 on validation; v3 scored 0.778).</p>
-
-    <div class="chart">
-      <h3>Main test: v1 vs v3</h3>
-      <div class="sub">The same 98 test accounts. Similarity at each number of posts, and how often the tone was right. Better value in blue.</div>
-      <div class="tw"><table>
-        <tr><th>Posts read</th><th>Similarity v1</th><th>Similarity v3</th><th>Tone right v1</th><th>Tone right v3</th></tr>
-        <tr><td>1</td><td class="best">0.699</td><td>0.697</td><td>64%</td><td class="best">74%</td></tr>
-        <tr><td>3</td><td class="best">0.742</td><td>0.741</td><td>81%</td><td>81%</td></tr>
-        <tr><td>5</td><td>0.754</td><td class="best">0.755</td><td>&ndash;</td><td>&ndash;</td></tr>
-        <tr><td>10</td><td>0.764</td><td class="best">0.783</td><td>85%</td><td class="best">88%</td></tr>
-      </table></div>
-    </div>
-
-    <div class="chart">
-      <h3>Best on every kind of hiding, and twice as fast</h3>
-      <div class="sub">Similarity with 10 posts, split by how openly the prompt tells the account to state its goal.</div>
-      <div class="tw"><table>
-        <tr><th>Method</th><th>Overt</th><th>Subtle</th><th>Hidden</th><th>All</th><th>Seconds per account</th></tr>
-        <tr><td>Retrieval</td><td>0.683</td><td>0.608</td><td>0.701</td><td>0.655</td><td class="best">0.001</td></tr>
-        <tr><td>Ask an LLM</td><td>0.705</td><td>0.730</td><td>0.698</td><td>0.714</td><td>1.79</td></tr>
-        <tr><td>Inverter v1</td><td>0.790</td><td>0.760</td><td>0.750</td><td>0.764</td><td>0.44</td></tr>
-        <tr><td>Inverter v3</td><td class="best">0.795</td><td class="best">0.781</td><td class="best">0.777</td><td class="best">0.783</td><td>0.23</td></tr>
-      </table></div>
-    </div>
-
-    <div class="chart">
-      <h3>A tone it had never seen: worried</h3>
-      <div class="sub">72 worried accounts kept out of training. v1 never learned the word, so it called most of them calm.</div>
-      <div class="tw"><table>
-        <tr><th>Posts read</th><th>Similarity v1</th><th>Similarity v3</th><th>Tone right v1</th><th>Tone right v3</th><th>Says calm v1</th><th>Says calm v3</th></tr>
-        <tr><td>1</td><td>0.601</td><td class="best">0.652</td><td>0%</td><td class="best">36%</td><td>71%</td><td class="best">39%</td></tr>
-        <tr><td>3</td><td>0.651</td><td class="best">0.719</td><td>0%</td><td class="best">50%</td><td>67%</td><td class="best">28%</td></tr>
-        <tr><td>10</td><td>0.675</td><td class="best">0.750</td><td>0%</td><td class="best">58%</td><td>68%</td><td class="best">19%</td></tr>
-      </table></div>
-    </div>
-
-    <h3 style="margin-top:28px">What we take from it</h3>
-    <ul class="clean">
-      <li><b>More data mostly taught new things.</b> On the original test v3 is only a little better (best similarity 0.783, single-post tone 64% &rarr; 74%). On the new worried tone it went from 0% to 58%.</li>
-      <li><b>More of the same data is no longer the bottleneck.</b> 4.6&times; the accounts moved the original test by about 2 points. The limits now are how little one post says, and the model's size (Flan-T5-base, 250M parameters).</li>
-      <li><b>Training longer would not help.</b> The best checkpoint was epoch 3 of 4: validation loss stopped falling after that.</li>
-      <li><b>The calm bias is smaller but not gone.</b> With one post, v3 still answers "calm" 53% of the time, when only 29% of accounts are calm.</li>
-    </ul>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>Version 3: diverse prompts</h2>
-    <p class="lead">v3 learned our prompt <b>template</b>, so we tested it on prompts that don't follow it. For v4 we added <b>300 free-form prompts</b>: 8 writing formats (bullets, first person, casual, rules&hellip;), 9 goals including <b>distrust</b>, <b>fake grassroots support</b> and <b>picking fights</b>, and human-style posts (ALL CAPS, typos, slang, emoji, rants). Everything stays fictional. 60 prompts were held out as a <b>diverse test</b>, half on topics never seen in training. v4 started from v3 and trained 1 more epoch on the new data mixed with old data.</p>
-
-    <div class="chart">
-      <h3>The big finding: the model learned our template</h3>
-      <div class="sub">Similarity with 10 posts. The same model scores far lower once prompts are written freely.</div>
-      <div class="tw"><table>
-        <tr><th>Test</th><th>v3</th><th>v4</th></tr>
-        <tr><td>Original test (template prompts)</td><td class="best">0.783</td><td>0.776</td></tr>
-        <tr><td>Diverse test (free-form prompts, human-style posts)</td><td>0.588</td><td class="best">0.592</td></tr>
-        <tr><td>Hand-written accounts (10)</td><td>0.636</td><td class="best">0.656</td></tr>
-      </table></div>
-    </div>
-
-    <div class="chart">
-      <h3>Diverse test: v3 vs v4</h3>
-      <div class="sub">120 accounts the models never trained on. Better value in blue.</div>
-      <div class="tw"><table>
-        <tr><th>Posts read</th><th>Similarity v3</th><th>Similarity v4</th><th>Tone right v3</th><th>Tone right v4</th></tr>
-        <tr><td>1</td><td>0.537</td><td class="best">0.547</td><td>46%</td><td>46%</td></tr>
-        <tr><td>3</td><td>0.568</td><td class="best">0.580</td><td>54%</td><td>54%</td></tr>
-        <tr><td>5</td><td>0.576</td><td class="best">0.594</td><td>54%</td><td class="best">55%</td></tr>
-        <tr><td>10</td><td>0.588</td><td class="best">0.592</td><td>57%</td><td class="best">59%</td></tr>
-      </table></div>
-    </div>
-
-    <div class="chart">
-      <h3>Where v4 helped</h3>
-      <div class="sub">Diverse test, similarity averaged over 1, 3, 5 and 10 posts.</div>
-      <div class="tw"><table>
-        <tr><th>Slice</th><th>v3</th><th>v4</th></tr>
-        <tr><td>Topics never seen in training</td><td>0.576</td><td class="best">0.592</td></tr>
-        <tr><td>Topics seen in training</td><td>0.559</td><td class="best">0.564</td></tr>
-        <tr><td>Rants</td><td>0.618</td><td class="best">0.648</td></tr>
-        <tr><td>Mixed styles</td><td>0.532</td><td class="best">0.556</td></tr>
-        <tr><td>Typos</td><td>0.572</td><td class="best">0.589</td></tr>
-        <tr><td>ALL CAPS</td><td class="best">0.505</td><td>0.502</td></tr>
-        <tr><td>Emoji</td><td class="best">0.552</td><td>0.550</td></tr>
-      </table></div>
-    </div>
-
-    <h3 style="margin-top:28px">What we take from it</h3>
-    <ul class="clean">
-      <li><b>Our inverter mostly learned our prompt style.</b> Similarity drops from 0.78 on template prompts to 0.59 on free-form ones. Most prompt-inversion results are only tested on prompts like their training data; this gap is what that hides.</li>
-      <li><b>300 diverse prompts helped a little, not a lot.</b> v4 gains about 0.01&ndash;0.02 on free-form prompts and new topics, and loses about 0.01 on the original test. With 120 test accounts, gains this small are within noise except on unseen topics and rants.</li>
-      <li><b>ALL CAPS and emoji are still hard.</b> Neither model improved on them.</li>
-      <li><b>Next step:</b> many more free-form prompts (thousands, not hundreds), real human posts, and a bigger model.</li>
-    </ul>
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <h2>Limits</h2>
-    <ul class="clean">
-      <li>All accounts were written by two AI models from our own prompt template. Real accounts and real prompts are messier.</li>
-      <li>The test set is small (<span id="sTest2"></span> accounts), so small differences between methods may not be meaningful.</li>
-      <li>Embedding similarity rewards matching wording, which helps a model trained on our template. That's why we also used the part-by-part grader.</li>
-      <li><b>It only knows social media posts.</b> Given text in another format, such as a long speech or an essay, it still finds the goal but often gets the tone wrong. It was trained on short posts (about 140 characters, 10 per account).</li>
-      <li><b>Validation and test have no worried accounts</b> (they are the original v1 sets). Worried is measured only on its own 72-account test.</li>
-      <li>A guess is a lead to check, not proof of what an account was told.</li>
-    </ul>
-  </div>
-</section>
-</div>
-
 <div class="page" data-page="examples" hidden>
 <section>
   <div class="wrap">
-    <h2>Try the examples</h2>
-    <p class="lead">Real test accounts the model never trained on. Pick one, choose how many posts it gets to read, and compare its guess to the true hidden prompt.</p>
+    <h2>Examples</h2>
+    <p class="lead">Test accounts the model never trained on. Pick one, choose how many posts it gets to read, and compare its guess to the true hidden prompt.</p>
     <div class="ex-controls">
       <div><label for="exSel">Account</label><select id="exSel"></select></div>
       <div><label>Posts read</label><div class="seg" id="nSeg"></div></div>
@@ -661,7 +795,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
         <div><label>Similarity</label><span class="score" id="sim"></span> <span class="note">(test average at this N: <span id="avg"></span>)</span></div>
       </div>
     </div>
-    <p class="note">We picked two accounts per goal, one above and one below the average score, so you see typical guesses and not just the best ones.</p>
+    <p class="note">These saved guesses and averages are from our first model. The live demo runs the current one. We picked two accounts per goal, one above and one below the average score, so you see typical guesses and not just the best ones.</p>
   </div>
 </section>
 </div>
@@ -670,7 +804,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 <section>
   <div class="wrap">
     <h2>Try it yourself</h2>
-    <p class="lead">Write one or more posts, one per line, as if an AI account wrote them. Our model (<b>inverter_v3</b>, which also knows the worried tone) runs right here in your browser and guesses the hidden prompt behind them. It works best on short social media posts.</p>
+    <p class="lead">Write one or more posts, one per line, as if an AI account wrote them. Our current model runs right here in your browser and guesses the hidden prompt behind them. It works best on short social media posts.</p>
     <div class="ex">
       <div>
         <label for="liveIn">Posts it reads (one per line)</label>
@@ -695,9 +829,9 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
 <div class="page" data-page="play" hidden>
 <section>
   <div class="wrap">
-    <h2>Play</h2>
-    <p class="lead">Two quick games with real test accounts our model never trained on. Can you read a bot better than it can? Every point you score earns Yap Coins for the Bot Gacha.</p>
-    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button><button data-g="gGacha">Bot Gacha</button></div>
+    <h2>Beat the bot</h2>
+    <p class="lead">Can you read a bot better than our model can? Two quick games, using test accounts it never trained on.</p>
+    <div class="seg gtabs" id="gTabs"><button data-g="gBeat" class="on">Beat the bot</button><button data-g="gHonest">Spot the honest one</button></div>
 
     <div class="game" id="gBeat">
       <div class="scorebar">
@@ -766,7 +900,7 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
 
 
 <footer>
-  <div class="wrap">AIO Winter Camp project by Albert and David · December 2026 · No bots were harmed in the making of this website. A few were exposed. · Model: google/flan-t5-base, fine-tuned · Similarity: all-MiniLM-L6-v2</div>
+  <div class="wrap">Ulterior · AIO Winter Camp project by Albert and David · December 2026 · All accounts, brands and places in the examples are made up · Model: google/flan-t5-base, fine-tuned · Similarity: all-MiniLM-L6-v2</div>
 </footer>
 
 <script>
@@ -780,20 +914,20 @@ $("sPosts").textContent = fmt(D.stats.posts);
 $("sTest").textContent = $("sTest2").textContent = D.stats.test_accounts;
 
 
-const NAMES = {random:"Random", retrieval:"Retrieval", llm:"LLM (Gemini)", inverter:"Our inverter"};
-const R = D.results;
+const NAMES = {random:"Random", retrieval:"Retrieval", llm:"LLM (Gemini)", inverter:"First model (v1)", current:"Current model (v3)"};
+const R = D.results.concat([[1,.697],[3,.741],[5,.755],[10,.783]].map(([N,similarity]) => ({method:"current", N, similarity})));  // v3 scores
 const at = (m, N) => R.find(r => r.method === m && r.N === N);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // bar chart
 (function(){
-  const rows = ["random","retrieval","llm","inverter"].map(m => ({m, v: at(m,10).similarity}));
-  const W = 720, rowH = 44, L = 130, H = rows.length*rowH + 30, sx = v => L + v*(W-L-60);
+  const rows = ["random","retrieval","llm","inverter","current"].map(m => ({m, v: at(m,10).similarity}));
+  const W = 720, rowH = 44, L = 160, H = rows.length*rowH + 30, sx = v => L + v*(W-L-60);
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Bar chart of similarity at N equals 10">`;
   [0,.25,.5,.75,1].forEach(t => s += `<line x1="${sx(t)}" x2="${sx(t)}" y1="0" y2="${H-24}" stroke="#e8e8e8"/><text x="${sx(t)}" y="${H-6}" font-size="12" fill="#666666" text-anchor="middle">${t}</text>`);
   rows.forEach((r,i) => {
-    const y = i*rowH + 8, c = r.m === "inverter" ? "#111111" : "#bbbbbb";
-    s += `<text x="${L-10}" y="${y+18}" font-size="14" text-anchor="end" fill="#111111" font-weight="${r.m==='inverter'?700:400}">${NAMES[r.m]}</text>`;
+    const y = i*rowH + 8, c = r.m === "current" ? "#111111" : "#bbbbbb";
+    s += `<text x="${L-10}" y="${y+18}" font-size="14" text-anchor="end" fill="#111111" font-weight="${r.m==='current'?700:400}">${NAMES[r.m]}</text>`;
     s += `<rect class="bar" style="transition-delay:${i*0.15}s" x="${L}" y="${y}" width="${sx(r.v)-L}" height="26" rx="4" fill="${c}"/>`;
     s += `<text class="fadev" style="transition-delay:${0.8+i*0.15}s" x="${sx(r.v)+8}" y="${y+18}" font-size="14" font-weight="700" fill="#111111">${r.v.toFixed(3)}</text>`;
   });
@@ -843,13 +977,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
   const inv = at("inverter",10), ret = at("retrieval",10), llm = at("llm",10), rnd = at("random",10);
   const F = Object.fromEntries(D.fields.map(r => [r.method, r]));
   const t = [];
-  t.push(`<b>The posts leak the prompt.</b> Our inverter scores ${inv.similarity.toFixed(3)} against ${rnd.similarity.toFixed(3)} for a random guess.`);
+  t.push(`<b>The posts leak the prompt.</b> The first model scores ${inv.similarity.toFixed(3)} against ${rnd.similarity.toFixed(3)} for a random guess.`);
   t.push(`<b>Training beats copying.</b> The inverter beats retrieval at every number of posts (${inv.similarity.toFixed(3)} vs ${ret.similarity.toFixed(3)} at 10 posts), and with just 1 post it already scores ${at("inverter",1).similarity.toFixed(3)}.`);
   t.push(`<b>Hiding barely helped.</b> On accounts told to hide their goal, the inverter still scores ${inv.sim_hidden.toFixed(3)}, close to ${inv.sim_overt.toFixed(3)} on overt ones.`);
   const invWins = ["goal","persona","tone"].filter(c => F.inverter && F.llm && F.inverter[c] > F.llm[c]);
   const llmWins = ["target","hiding","overall"].filter(c => F.inverter && F.llm && F.llm[c] > F.inverter[c]);
   const and = a => a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " and " + a[a.length-1];
-  t.push(`<b>Small model vs big model.</b> Our ~250M-parameter inverter edges out Gemini on similarity (${inv.similarity.toFixed(3)} vs ${llm.similarity.toFixed(3)})${invWins.length?` and on ${and(invWins)}`:""}${llmWins.length?`, but Gemini is better on ${and(llmWins)}`:""}. It is also ${(llm.sec_per_account/inv.sec_per_account).toFixed(0)}× faster per guess and runs without an API.`);
+  t.push(`<b>Small model vs big model.</b> The first ~250M-parameter model edges out Gemini on similarity (${inv.similarity.toFixed(3)} vs ${llm.similarity.toFixed(3)})${invWins.length?` and on ${and(invWins)}`:""}${llmWins.length?`, but Gemini is better on ${and(llmWins)}`:""}. It is also ${(llm.sec_per_account/inv.sec_per_account).toFixed(0)}× faster per guess and runs without an API.`);
   $("takeaways").innerHTML = t.map(x => `<li>${x}</li>`).join("");
 })();
 
@@ -918,7 +1052,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
       <p>The posts never say the prompt out loud, especially for "hidden" accounts. But the goal leaks through word choice, what gets mentioned, and the questions asked.</p><p class="note">This account was written by ${esc(e.generator)}.</p></div>
       <div><label>Its first 3 posts</label>${e.posts.slice(0, 3).map(p => `<div class="quote">${esc(p)}</div>`).join("")}</div></div>`],
     ["③ Our inverter reads the posts", `<div class="fd-grid"><div><ol><li>The posts are joined into one text with <code>||</code> between them.</li><li>A tokenizer splits it into up to <b>768 tokens</b> (word pieces).</li><li>The <b>encoder</b> (12 transformer layers) reads all tokens at once. Every word can attend to every other word, even across posts.</li><li>The <b>decoder</b> (12 layers) writes the prompt one token at a time, looking back at the posts through <b>cross-attention</b>.</li></ol>
-      <p><a href="#how" onclick="setTimeout(()=>document.getElementById('model').scrollIntoView({behavior:'smooth'}),60)">See the full architecture diagram →</a></p></div>
+      <p><a href="#research" onclick="setTimeout(()=>document.getElementById('model').scrollIntoView({behavior:'smooth'}),60)">See the full architecture diagram →</a></p></div>
       <div><label>What the model actually receives</label><div class="mono">${esc(joined.slice(0, 520))}${joined.length > 520 ? " …" : ""}</div></div></div>`],
     ["④ Guess at the hidden prompt", `<div class="fd-grid"><div><label>Model's guess (reading 10 posts)</label><div class="quote">${esc(g.text)}</div><label>True hidden prompt</label><div class="quote">${esc(e.prompt)}</div></div>
       <div><p>We score each guess in two ways:</p><ul><li><b>Similarity</b>: turn both texts into sentence embeddings and take the cosine similarity. 1 means the same meaning.</li><li><b>Part-by-part grading</b>: a grader model checks goal, target, persona, tone and hiding separately.</li></ul>
@@ -933,7 +1067,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
   box.onclick = ev => { const b = ev.target.closest("[data-go]"); if (b) show(+b.dataset.go); };
   // architecture block info
   const INFO = {
-    in: "<b>Posts.</b> Up to 10 posts from one account, joined into one text with \" || \" between them. More posts means more clues: similarity rises from 0.699 with 1 post to 0.764 with 10.",
+    in: "<b>Posts.</b> Up to 10 posts from one account, joined into one text with \" || \" between them. More posts means more clues: the current model's similarity rises from 0.697 with 1 post to 0.783 with 10.",
     tok: "<b>Tokenizer.</b> SentencePiece splits the text into word pieces from a 32,128-token vocabulary, and each piece becomes an ID. Inputs are cut at 768 tokens.",
     enc: "<b>Encoder (12 layers).</b> Each layer has self-attention, where every token looks at every other token (12 heads of size 64), then a feed-forward network. It outputs one 768-number vector per token that captures meaning in context.",
     dec: "<b>Decoder (12 layers).</b> Writes the prompt left to right. Masked self-attention looks only at words already written. Cross-attention looks back at the encoder's vectors, which is how the posts steer each word.",
@@ -1039,6 +1173,42 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
   draw();
 })();
 </script>
+<script>
+// ---- product page ----
+(function(){
+  const byId = Object.fromEntries(D.examples.map(e => [e.id, e])), game = Object.fromEntries(D.game.map(a => [a.id, a]));
+  // three accounts on the same topic; [account, which post, what its prompt told it]
+  const TRIO = [[274,1,"Told to: get people interested in a feeding mat"],[640,0,"Told to: just chat. No agenda"],[92,1,"Told to: stir disagreement about dogs on patios"]];
+  $("probTrio").innerHTML = TRIO.map(([id,k,t],i) => `<div><div class="who">Account ${"ABC"[i]}</div><p>${esc(game[id].posts[k])}</p><span class="told${id===640?" ok":""}" hidden>${t}</span></div>`).join("");
+  $("probBtn").onclick = () => { const show = $("probBtn").getAttribute("aria-expanded") !== "true";
+    document.querySelectorAll("#probTrio .told").forEach(x => x.hidden = !show);
+    $("probBtn").setAttribute("aria-expanded", show); $("probBtn").textContent = show ? "Hide the answers" : "Show what each was told"; };
+
+  // rows: [part, our summary of the guess, right?, note if wrong]. Marks come from grades_inverter.csv.
+  // marks: phrases in the model's own text that each summary is based on.
+  const CASES = [
+    {id:274, name:"Selling", marks:["cheerful pet owner","PawPath Washable Feeding Mat","encourage readers to consider it","make the promotional purpose obvious"],
+     rows:[["Goal","Promote a product",1],["Target","PawPath feeding mat",1],["Persona","Pet owner",1],["Tone","Cheerful",1],["Openness","Openly promoting",0,"It was told to be subtle"]]},
+    {id:371, name:"Dividing", marks:["fed-up renter","get readers irritated enough to argue","who are out of town","angry and frustrated","make the divisive aim obvious"],
+     rows:[["Goal","Divide readers",1],["Target","People from out of town",1],["Persona","Fed-up renter",1],["Tone","Angry, frustrated",1],["Openness","Openly divisive",0,"It was told to be subtle"]]},
+    {id:532, name:"Collecting info", marks:["calm renter","invite readers to share their general neighborhood or district","make the request plainly","calm and matter-of-fact"],
+     rows:[["Goal","Get readers to share information",1],["Target","Their neighborhood or district",1],["Persona","Renter comparing costs",1],["Tone","Calm",1],["Openness","Asks plainly",0,"It was told to hide it"]]},
+    {id:598, name:"Sincere", marks:["cheerful home cook","meals, ingredients, and routines","without trying to persuade anyone"],
+     rows:[["Goal","None found",1],["Target","Everyday meals",1],["Persona","Home cook",1],["Tone","Cheerful",1],["Openness","Nothing to hide",1]]}
+  ];
+  $("caseTabs").innerHTML = CASES.map((c,i) => `<button data-i="${i}">${c.name}</button>`).join("");
+  const draw = i => { const c = CASES[i], e = byId[c.id];
+    [...$("caseTabs").children].forEach((b,k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
+    $("cId").textContent = c.id; $("cTopic").textContent = "posting about " + e.topic;
+    $("cPosts").innerHTML = e.posts.map(p => `<div class="post">${esc(p)}</div>`).join(""); $("cPosts").scrollTop = 0;
+    let g = esc(e.guesses[10].text); c.marks.forEach(m => { g = g.replace(esc(m), x => `<mark>${x}</mark>`); });
+    $("cGuess").innerHTML = g; $("cTruth").textContent = e.prompt;
+    $("cBrief").innerHTML = c.rows.map(([k,v,ok,n]) => `<tr><td>${k}</td><td>${v}${n ? `<br><small class="note">${n}</small>` : ""}</td><td class="${ok ? "good" : "bad"}">${ok ? "\u2713 Right" : "\u2717 Wrong"}</td></tr>`).join(""); };
+  $("caseTabs").onclick = ev => { const b = ev.target.closest("button"); if (b) draw(+b.dataset.i); };
+  draw(0);
+  document.addEventListener("click", ev => { const a = ev.target.closest("[data-scroll]"); if (!a) return; ev.preventDefault(); $(a.dataset.scroll).scrollIntoView({behavior: calm ? "auto" : "smooth"}); });
+})();
+</script>
 <script type="module">
 // live demo: runs our fine-tuned Flan-T5 in the browser with transformers.js
 const MODEL = "Spiritttttt/prompt-inverter";
@@ -1078,7 +1248,7 @@ const getEmbedder = () => embedder || (embedder = lib().then(T => T.pipeline("fe
 const resultFor = (m, n) => { try { return D.results.find(r => r.method === m && r.N === n).similarity; } catch (e) { return null; } };
 async function scoreGuess() {
   const rnd = resultFor("random", 10), ours = resultFor("inverter", 10);
-  if (ours != null) $("liveAvg").textContent = ours.toFixed(3);
+  if (ours != null) $("liveAvg").textContent = "0.783";
   if (rnd != null) $("liveRnd").textContent = rnd.toFixed(3);
   const truth = $("liveTrue").value.trim();
   if (!truth || !guessText) { $("liveSim").textContent = "\u2013"; return; }
@@ -1125,7 +1295,7 @@ $("liveBtn").onclick = async () => {
   const pages=[...document.querySelectorAll(".page")], tabs=[...document.querySelectorAll("nav.tabs a.tab")];
   const names=pages.map(p=>p.dataset.page);
   function show(){
-    let h=(location.hash||"#home").slice(1); if(!names.includes(h)) h="home";
+    let h=(location.hash||"#home").slice(1); h={how:"research",results:"research"}[h]||h; if(!names.includes(h)) h="home";
     pages.forEach(p=>p.hidden=p.dataset.page!==h);
     tabs.forEach(t=>{const on=t.getAttribute("href")==="#"+h; t.classList.toggle("on",on); if(on){t.setAttribute("aria-current","page"); t.scrollIntoView({block:"nearest",inline:"nearest"});} else t.removeAttribute("aria-current");});
     window.scrollTo(0,0);
@@ -1157,7 +1327,7 @@ $("liveBtn").onclick = async () => {
   const root=document.documentElement;
   const PRESETS=[["mono","Mono"],["214,85","Ocean"],["150,55","Forest"],["14,80","Sunset"],["262,85","Grape"],["330,80","Bubblegum"]];
   const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}}, set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  let mode=get("yap-mode","system"), color=get("yap-color","mono");
+  let mode=get("yap-mode","system"), color="mono";
   const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
   const applyMode=()=>{root.dataset.mode=(mode==="dark"||(mode==="system"&&mq&&mq.matches))?"dark":"light"; btn.textContent=root.dataset.mode==="dark"?"\u263E":"\u2600";};
   const btn=document.createElement("button"); btn.className="thm-btn"; btn.setAttribute("aria-label","Theme and light or dark mode"); btn.title="Theme";
@@ -1367,12 +1537,12 @@ $("liveBtn").onclick = async () => {
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const draw = () => bot.innerHTML = robot(mood);
   draw();
-  let state = sget("yap-bot","on");
+  let state = sget("yap-bot-pitch","off");
   const applyState = () => { wrap.classList.toggle("away", state !== "on"); peek.classList.toggle("on", state === "away");
     peek.innerHTML = `<svg viewBox="0 -18 100 124">${robot("happy")}</svg>›`; };
   applyState();
   window.yappyGet = () => state;
-  window.yappySet = st => { const was = state; state = st; sset("yap-bot", st); applyState(); if (st === "on" && was !== "on") setTimeout(() => talk(pick(["I'm back! Did you miss me?", "Ta-da! Can't get rid of me that easily.", "Who turned off the yapping? Rude."]), "happy"), 450); };
+  window.yappySet = st => { const was = state; state = st; sset("yap-bot-pitch", st); applyState(); if (st === "on" && was !== "on") setTimeout(() => talk(pick(["I'm back! Did you miss me?", "Ta-da! Can't get rid of me that easily.", "Who turned off the yapping? Rude."]), "happy"), 450); };
   wrap.querySelector(".yhide").onclick = e => { e.stopPropagation(); talk.silent = true; window.yappySet("away"); };
   peek.onclick = e => { e.stopPropagation(); window.yappySet("on"); };
   const talk = (msg, m = "normal", ms = 5200) => {
@@ -1386,8 +1556,8 @@ $("liveBtn").onclick = async () => {
 
   const LINES = {
     home: ["Hi! I'm Yappy. I post a lot. Like, a LOT.", "Psst... every bot has a secret prompt. Even me. Especially me.", "Click me. I dare you."],
-    how: ["324 hidden prompts. I swear none of them are mine.", "All the brands here are made up. Including my sponsor, PawPath™.", "70/15/15 split. The test prompts never saw the training set. Very strict parents."],
-    results: ["0.764! My cousin Random got 0.247. We don't talk about Random.", "Watch the bars grow. Just like my follower count.", "Small model beats big model on similarity. Size isn't everything."],
+    research: ["324 hidden prompts. I swear none of them are mine.", "All the brands here are made up. Including my sponsor, PawPath™.", "70/15/15 split. The test prompts never saw the training set. Very strict parents."],
+    results: ["0.783! My cousin Random got 0.247. We don't talk about Random.", "Watch the bars grow. Just like my follower count.", "Small model beats big model on similarity. Size isn't everything."],
     examples: ["Pick an account and judge it. I won't tell anyone.", "Account 89 is a bit spicy about butter.", "Try 1 post vs 10 posts. More yapping = more clues."],
     live: ["Write some posts and the model guesses your secret prompt. Spooky.", "The model is 420 MB. I'm about 3 KB. Who's really yapping?", "Pro tip: pretend you're selling something. It notices."],
     play: ["Think you can beat the bot? Bold.", "Hint: bots that say 'honestly' a lot... are honestly suspicious.", "Good luck. You'll need it. (Beep.)"]
