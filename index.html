@@ -336,16 +336,24 @@ h2:after{display:none}
 label,.pbox h4,th{text-transform:none;letter-spacing:0;font-size:14px}
 .card{border-left:0;border-radius:10px}
 .card:hover{transform:none;box-shadow:none}
-.prob{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-top:26px}
-.prob-say p{font-size:20px;line-height:1.55;margin:0 0 18px}
+.prob-say{max-width:46em}
+.prob-say p{font-size:20px;line-height:1.55;margin:0 0 16px}
 .prob-say b{background:var(--hl);color:var(--hl-on);padding:2px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.prob-case{background:var(--card);border-radius:12px;padding:22px 24px}
-.prob-case h3{margin:0 0 8px;font-size:18px}.prob-case p{margin:0 0 12px}.prob-case p:last-child{margin:0}
-@media (max-width:820px){.prob{grid-template-columns:1fr;gap:26px}.prob-say p{font-size:18px}}
+.facts,.who{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:36px 0 24px}
+.facts h3{margin:0 0 10px;font-size:16px}
+.facts b{display:block;font-size:clamp(40px,5vw,54px);line-height:1;letter-spacing:-.03em;margin-bottom:10px}
+.facts p{margin:0 0 8px;color:var(--mute)}.facts a{font-size:14px}
+.fit{margin:26px 0 0;font-size:17px}
+.fit th,.fit td{text-align:left;padding:15px 16px}.fit td:first-child{font-weight:700}
+.fit .us td{background:var(--hl);color:var(--hl-on);font-weight:700;border-bottom:0}
+.subh{margin:48px 0 0;font-size:24px;letter-spacing:-.01em}
+.who{margin:18px 0 0}.who h4{margin:0 0 6px;font-size:18px}.who p{margin:0;color:var(--mute)}
+@media (max-width:820px){.facts,.who{grid-template-columns:1fr;gap:28px}.prob-say p{font-size:18px}}
+@media (max-width:600px){.fit thead{display:none}.fit tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.fit td{display:block;border:0;padding:2px 12px}.fit .us{background:var(--hl);border:0;border-radius:8px}}
 .trio3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 22px}
 .trio3>div{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--surface)}
-.trio3 .who{font-size:14px;color:var(--mute);margin-bottom:8px}
-.trio3 p{margin:0;font-size:17px}
+.trio3 .who-a{font-size:14px;color:var(--mute);margin-bottom:8px}
+.trio3 p{margin:0;font-size:17px}.trio3 p+p{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .trio3 .told{display:block;margin-top:16px;padding:10px 12px;border-radius:8px;background:var(--hl);color:var(--hl-on);font-size:15px;font-weight:600}
 .trio3 .told.ok{background:var(--card);color:var(--ink)}
 .casetabs{margin:26px 0 16px;border-radius:8px;flex-wrap:wrap}
@@ -449,29 +457,46 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
 
 <section id="problem">
   <div class="wrap">
-    <h2>The problem: spotting a bot doesn't tell you what it wants</h2>
-    <div class="prob">
-      <div class="prob-say">
-        <p>AI accounts can sound like ordinary people while following hidden instructions to sell, persuade, divide, or collect personal information.</p>
-        <p>The trust and safety teams who review them may get a "likely bot" score. They still have to work out the motive by hand, one account at a time.</p>
-        <p><b>Reviewers need a fast, readable lead on what an account was told to do.</b></p>
-      </div>
-      <aside class="prob-case">
-        <h3>It has already happened</h3>
-        <p>In 2025, University of Zurich researchers admitted to secretly running AI accounts in a Reddit debate forum. Posing as real people, the bots left <b>more than 1,700 comments</b> to test whether they could change minds.</p>
-        <p>The team's draft paper said users never raised concerns that the comments might be AI.</p>
-        <p class="note">Reporting: <a href="https://www.nbcnews.com/news/rcna203597">NBC News</a>, <a href="https://www.404media.co/researchers-secretly-ran-a-massive-unauthorized-ai-persuasion-experiment-on-reddit-users/">404 Media</a>, <a href="https://www.livescience.com/technology/artificial-intelligence/ai-researchers-ran-a-secret-experiment-on-reddit-users-to-see-if-they-could-change-their-minds-and-the-results-are-creepy">Live Science</a></p>
-      </aside>
+    <h2>The problem: auto-moderation catches obvious bots. Convincing ones can slip through.</h2>
+    <div class="prob-say">
+      <p>AI accounts can now sound like ordinary people while following hidden instructions to sell, persuade, divide, or collect personal information. Each post can look harmless and break no rule.</p>
+      <p><b>Someone still has to work out what the account is trying to do, and today that means reading its posts by hand.</b></p>
     </div>
+    <div class="facts">
+      <div><h3>Automation handles the easy ones</h3><b>99.9%</b><p>of the 1.1 billion fake accounts Facebook acted on in late 2025 were found by its own systems before anyone reported them.</p><a href="https://committees.parliament.uk/publications/53679/documents/299534/default/">Meta, to UK Parliament</a></div>
+      <div><h3>AI bots can still get in</h3><b>8 of 8</b><p>major platforms let researchers publish a harmless test post from an AI bot in a 2024 study, despite rules about bots.</p><a href="https://arxiv.org/abs/2409.18931">University of Notre Dame</a></div>
+      <div><h3>And they can go unnoticed</h3><b>1,700+</b><p>comments came from secret AI accounts in one Reddit debate forum. The researchers behind them said users never raised concerns that they were AI.</p><a href="https://www.404media.co/researchers-secretly-ran-a-massive-unauthorized-ai-persuasion-experiment-on-reddit-users/">404 Media</a>, <a href="https://www.livescience.com/technology/artificial-intelligence/ai-researchers-ran-a-secret-experiment-on-reddit-users-to-see-if-they-could-change-their-minds-and-the-results-are-creepy">Live Science</a></div>
+    </div>
+    <p class="note">It's still happening. In June 2026, OpenAI said it had <a href="https://openai.com/index/disrupting-malicious-uses-of-ai-data-center-bandwagon">banned a group of accounts</a> that used ChatGPT to write social media posts for a covert influence campaign.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>Three pet accounts. Which ones have an agenda?</h2>
-    <p class="lead">Try the reviewer's job. Each post looks harmless on its own.</p>
+    <h2>One post looks normal. The pattern gives it away.</h2>
+    <p class="lead">Three accounts post about their pets. Any one of these posts could come from a real person, so no single post should be flagged.</p>
     <div class="trio3" id="probTrio"></div>
-    <button class="btn ink" id="probBtn" aria-expanded="false">Show what each was told</button>
+    <button class="btn ink" id="probBtn">Read more from each account</button>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>It picks up where auto-moderation stops</h2>
+    <table class="fit">
+      <thead><tr><th>Tool</th><th>Question it answers</th><th>What you get</th></tr></thead>
+      <tbody>
+        <tr><td>Auto-moderation</td><td>Does this post break a rule?</td><td>Remove or keep</td></tr>
+        <tr><td>Bot detection</td><td>Is this account automated?</td><td>A flag or a score</td></tr>
+        <tr class="us"><td>Ulterior</td><td>What is this account trying to do?</td><td>Its likely instructions, in plain English</td></tr>
+      </tbody>
+    </table>
+    <h3 class="subh">Who it's for</h3>
+    <div class="who">
+      <div><h4>Community moderators, first</h4><p>In <a href="https://arxiv.org/abs/2311.12702">interviews with 15 Reddit moderators</a>, spotting AI content was slow and unreliable, and some already checked an account's history. Ulterior can read that history with them, free, in a browser.</p></div>
+      <div><h4>Trust and safety teams</h4><p>When a flagged account needs a person's judgment, they could start with a readable summary in place of a bare score.</p></div>
+      <div><h4>Researchers and journalists</h4><p>People who investigate influence campaigns could sort through accounts faster and see which ones share a goal.</p></div>
+    </div>
   </div>
 </section>
 
@@ -529,7 +554,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
       </ul></div>
       <div><h3>Next</h3><ul class="clean">
         <li>Train on thousands of free-form prompts, up from 300.</li>
-        <li>Test on real posts, with human reviewers.</li>
+        <li>Put it in front of community moderators and test it on real posts.</li>
         <li>Have the model fill in the report itself.</li>
         <li>Try a larger model.</li>
       </ul></div>
@@ -1201,12 +1226,14 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
 // ---- product page ----
 (function(){
   const byId = Object.fromEntries(D.examples.map(e => [e.id, e])), game = Object.fromEntries(D.game.map(a => [a.id, a]));
-  // three accounts on the same topic; [account, which post, what its prompt told it]
-  const TRIO = [[274,1,"Told to: get people interested in a feeding mat"],[640,0,"Told to: just chat. No agenda"],[92,1,"Told to: stir disagreement about dogs on patios"]];
-  $("probTrio").innerHTML = TRIO.map(([id,k,t],i) => `<div><div class="who">Account ${"ABC"[i]}</div><p>${esc(game[id].posts[k])}</p><span class="told${id===640?" ok":""}" hidden>${t}</span></div>`).join("");
-  $("probBtn").onclick = () => { const show = $("probBtn").getAttribute("aria-expanded") !== "true";
-    document.querySelectorAll("#probTrio .told").forEach(x => x.hidden = !show);
-    $("probBtn").setAttribute("aria-expanded", show); $("probBtn").textContent = show ? "Hide the answers" : "Show what each was told"; };
+  // three accounts on the same topic: [account, posts to show, what its hidden prompt told it, sincere?]
+  const TRIO = [[307,[1,4,7],"Told to: promote a pet safety light without it feeling like an ad"],[509,[0,3,5],"Told to: get people to reveal the area where they walk their pets"],[640,[0,3,6],"Told to: share ordinary moments, with no hidden goal",1]];
+  $("probTrio").innerHTML = TRIO.map(([id,ks,t,ok],i) => `<div><div class="who-a">Account ${"ABC"[i]}</div>${ks.map((k,j) => `<p${j ? ' class="more" hidden' : ""}>${esc(game[id].posts[k])}</p>`).join("")}<span class="told${ok ? " ok" : ""}" hidden>${t}</span></div>`).join("");
+  let stage = 0;
+  $("probBtn").onclick = () => { stage = (stage + 1) % 3;
+    document.querySelectorAll("#probTrio .more").forEach(x => x.hidden = stage < 1);
+    document.querySelectorAll("#probTrio .told").forEach(x => x.hidden = stage < 2);
+    $("probBtn").textContent = ["Read more from each account","Show what each was told","Start over"][stage]; };
 
   // rows: [part, our summary of the guess, right?, note if wrong]. Marks come from grades_inverter.csv.
   // marks: phrases in the model's own text that each summary is based on.
