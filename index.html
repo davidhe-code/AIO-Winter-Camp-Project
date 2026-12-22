@@ -649,7 +649,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 <section>
   <div class="wrap">
     <h2>Try it yourself</h2>
-    <p class="lead">Write one or more posts, one per line, as if an AI account wrote them. Our model (v1 for now: v3 is coming) runs right here in your browser and guesses the hidden prompt behind them. It works best on short social media posts.</p>
+    <p class="lead">Write one or more posts, one per line, as if an AI account wrote them. Our model (<b>inverter_v3</b>, which also knows the worried tone) runs right here in your browser and guesses the hidden prompt behind them. It works best on short social media posts.</p>
     <div class="ex">
       <div>
         <label for="liveIn">Posts (one per line)</label>
@@ -1019,7 +1019,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
 <script type="module">
 // live demo: runs our fine-tuned Flan-T5 in the browser with transformers.js
 const MODEL = "Spiritttttt/prompt-inverter";
-const REVISION = "dc2490a49fa53c67a3b61e51017aca126303abf6";  // v1 model files (v3 export pending a fix)
+const REVISION = "009a4c238e08d4e110d31792b3f94e4bd20a8a87";  // inverter_v3 (more data, worried tone)
 const DTYPE = new URLSearchParams(location.search).get("dtype") || "q8";  // ?dtype=fp32 loads the full-size model
 const $ = id => document.getElementById(id);
 let gen = null;
