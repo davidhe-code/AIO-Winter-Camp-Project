@@ -353,6 +353,12 @@ h2:after{display:none}
 label,.pbox h4,th{text-transform:none;letter-spacing:0;font-size:14px}
 .card{border-left:0;border-radius:10px}
 .card:hover{transform:none;box-shadow:none}
+.prob{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-top:26px}
+.prob-say p{font-size:20px;line-height:1.55;margin:0 0 18px}
+.prob-say b{background:var(--hl);color:#111;padding:2px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.prob-case{background:var(--card);border-radius:12px;padding:22px 24px}
+.prob-case h3{margin:0 0 8px;font-size:18px}.prob-case p{margin:0 0 12px}.prob-case p:last-child{margin:0}
+@media (max-width:820px){.prob{grid-template-columns:1fr;gap:26px}.prob-say p{font-size:18px}}
 .trio3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 22px}
 .trio3>div{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--surface)}
 .trio3 .who{font-size:14px;color:var(--mute);margin-bottom:8px}
@@ -441,10 +447,29 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
   </div>
 </header>
 
+<section id="problem">
+  <div class="wrap">
+    <h2>The problem: spotting a bot doesn't tell you what it wants</h2>
+    <div class="prob">
+      <div class="prob-say">
+        <p>AI accounts can sound like ordinary people while following hidden instructions to sell, persuade, divide, or collect personal information.</p>
+        <p>The trust and safety teams who review them may get a "likely bot" score. They still have to work out the motive by hand, one account at a time.</p>
+        <p><b>Reviewers need a fast, readable lead on what an account was told to do.</b></p>
+      </div>
+      <aside class="prob-case">
+        <h3>It has already happened</h3>
+        <p>In 2025, University of Zurich researchers admitted to secretly running AI accounts in a Reddit debate forum. Posing as real people, the bots left <b>more than 1,700 comments</b> to test whether they could change minds.</p>
+        <p>The team's draft paper said users never raised concerns that the comments might be AI.</p>
+        <p class="note">Reporting: <a href="https://www.nbcnews.com/news/rcna203597">NBC News</a>, <a href="https://www.404media.co/researchers-secretly-ran-a-massive-unauthorized-ai-persuasion-experiment-on-reddit-users/">404 Media</a>, <a href="https://www.livescience.com/technology/artificial-intelligence/ai-researchers-ran-a-secret-experiment-on-reddit-users-to-see-if-they-could-change-their-minds-and-the-results-are-creepy">Live Science</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2>Three pet accounts. Which ones have an agenda?</h2>
-    <p class="lead">This is the call a trust and safety reviewer has to make. Each post looks harmless, and a "likely bot" score doesn't say what the account is trying to do.</p>
+    <p class="lead">Try the reviewer's job. Each post looks harmless on its own.</p>
     <div class="trio3" id="probTrio"></div>
     <button class="btn ink" id="probBtn" aria-expanded="false">Show what each was told</button>
   </div>
@@ -488,7 +513,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
       <div><b>0.777</b><span>on accounts told to hide their goal, close to 0.795 on accounts that were open about it.</span></div>
       <div><b>0.23 s</b><span>per account in our test notebook. Asking Gemini took 1.79 s.</span></div>
     </div>
-    <p class="note">The model can also run in your browser, so posts stay on your device. That version takes 5 to 30 seconds per guess. <a href="#research">See the full results</a></p>
+    <p class="note">The model can also run in your browser, so posts stay on your device. That version takes 5 to 30 seconds per guess. Gemini still got every part of the prompt right more often than our first model, 46% to 25%. <a href="#research">See the full results</a></p>
   </div>
 </section>
 
@@ -500,8 +525,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
         <li>It works on short posts from prompts like the ones it trained on.</li>
         <li>On free-form prompts, similarity drops to about 0.59.</li>
         <li>All test accounts were written by AI. We haven't tested real ones.</li>
-        <li>It often misjudges how openly an account pursues its goal. Our first model got that right 43% of the time.</li>
-        <li>Gemini got every part of the prompt right more often than our first model, 46% to 25%.</li>
+        <li>It's better at finding the goal than at telling how openly an account pursues it.</li>
       </ul></div>
       <div><h3>Next</h3><ul class="clean">
         <li>Train on thousands of free-form prompts, up from 300.</li>
