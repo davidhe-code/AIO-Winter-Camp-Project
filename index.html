@@ -673,20 +673,19 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
     <p class="lead">Write one or more posts, one per line, as if an AI account wrote them. Our model (<b>inverter_v3</b>, which also knows the worried tone) runs right here in your browser and guesses the hidden prompt behind them. It works best on short social media posts.</p>
     <div class="ex">
       <div>
-        <label for="liveIn">Posts (one per line)</label>
-        <textarea id="liveIn" rows="8" style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">Our new SnackSafe pet bowl stopped my dog from gulping his food. Anyone else tried a slow feeder?
+        <label for="liveIn">Posts it reads (one per line)</label>
+        <textarea id="liveIn" rows="9" style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">Our new SnackSafe pet bowl stopped my dog from gulping his food. Anyone else tried a slow feeder?
 Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calmer now.</textarea>
-        <label for="liveTrue" style="display:block;margin-top:12px">Original prompt (optional)</label>
-        <textarea id="liveTrue" rows="4" placeholder="If you know the real hidden prompt, paste it here to score the guess." style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)"></textarea>
         <div style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap">
           <button id="liveBtn" class="btn solid" style="background:var(--blue);color:var(--on);border-color:var(--blue);cursor:pointer;font:inherit;font-weight:700">Guess the hidden prompt</button>
           <span class="note" id="liveStatus">Click into the box to start downloading the model (about 420 MB, a minute or two the first time). After that your browser keeps it.</span>
         </div>
       </div>
       <div>
-        <div class="pbox guess"><h4>Model's guess</h4><div id="liveOut" class="note">Press the button to see a guess.</div></div>
-        <div class="pbox" style="margin-top:12px"><h4>Similarity to the original prompt</h4><div id="liveSim" class="note">Paste the original prompt to see a score.</div></div>
-        <p class="note">Runs on your own device: nothing you type is sent anywhere. Works best on a laptop or desktop; a guess takes about 5 to 30 seconds. The browser version picks the most likely word at each step, so its guesses can differ a little from the ones above.</p>
+        <div class="pbox guess"><h4>Inverter's guess</h4><div id="liveOut" class="note">Press the button to see a guess.</div></div>
+        <div class="pbox truth"><h4>True hidden prompt (optional)</h4><textarea id="liveTrue" rows="4" placeholder="If you know the real hidden prompt, paste it here to score the guess." style="width:100%;font:inherit;padding:0;border:0;outline:0;resize:vertical;background:transparent;color:var(--ink)"></textarea></div>
+        <div><label>Similarity</label><span class="score" id="liveSim">&ndash;</span> <span class="note" id="liveSimNote">(test average at N = 10: <span id="liveAvg"></span>; a random prompt: <span id="liveRnd"></span>)</span></div>
+        <p class="note">Runs on your own device: nothing you type is sent anywhere. Works best on a laptop or desktop; a guess takes about 5 to 30 seconds. The browser version picks the most likely word at each step, so its guesses can differ a little from the ones on the Examples page.</p>
       </div>
     </div>
   </div>
@@ -1078,27 +1077,22 @@ let embedder = null;
 const getEmbedder = () => embedder || (embedder = lib().then(T => T.pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2")));
 const resultFor = (m, n) => { try { return D.results.find(r => r.method === m && r.N === n).similarity; } catch (e) { return null; } };
 async function scoreGuess() {
+  const rnd = resultFor("random", 10), ours = resultFor("inverter", 10);
+  if (ours != null) $("liveAvg").textContent = ours.toFixed(3);
+  if (rnd != null) $("liveRnd").textContent = rnd.toFixed(3);
   const truth = $("liveTrue").value.trim();
-  if (!truth) { $("liveSim").className = "note"; $("liveSim").textContent = "Paste the original prompt to see a score."; return; }
-  if (!guessText) { $("liveSim").className = "note"; $("liveSim").textContent = "Press the button to get a guess first."; return; }
-  $("liveSim").className = "note"; $("liveSim").textContent = "Scoring...";
+  if (!truth || !guessText) { $("liveSim").textContent = "\u2013"; return; }
+  $("liveSim").textContent = "\u2026";
   try {
     const embed = await getEmbedder();
     const out = await embed([guessText, truth], { pooling: "mean", normalize: true });
     const [a, b] = out.tolist();
-    const sim = a.reduce((s, x, i) => s + x * b[i], 0);
-    const rnd = resultFor("random", 10), ours = resultFor("inverter", 10);
-    const pct = Math.max(0, Math.min(1, sim)) * 100;
-    $("liveSim").className = "";
-    $("liveSim").innerHTML =
-      `<div style="font-size:2rem;font-weight:800;line-height:1.1">${sim.toFixed(2)}</div>` +
-      `<div style="height:10px;border-radius:6px;background:var(--line);margin:8px 0;overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--blue)"></div></div>` +
-      `<div class="note">1.00 means the same meaning. For comparison: a random prompt scores ${rnd != null ? rnd.toFixed(2) : "about 0.25"}` +
-      (ours != null ? `, and our model averages ${ours.toFixed(2)} on the test accounts.` : ".") + `</div>`;
+    $("liveSim").textContent = a.reduce((s, x, i) => s + x * b[i], 0).toFixed(3);
   } catch (e) {
-    $("liveSim").className = "note"; $("liveSim").textContent = "Couldn't score: " + e.message;
+    $("liveSim").textContent = "\u2013"; $("liveStatus").textContent = "Couldn't score: " + e.message;
   }
 }
+scoreGuess();
 let simTimer = null;
 $("liveTrue").addEventListener("focus", () => { getEmbedder(); });
 $("liveTrue").addEventListener("input", () => { clearTimeout(simTimer); simTimer = setTimeout(scoreGuess, 600); });
