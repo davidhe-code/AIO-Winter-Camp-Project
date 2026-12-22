@@ -433,7 +433,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
     <p class="lead">We built our own dataset so we'd know the true prompt behind every account. All topics, brands and games in it are made up.</p>
     <div class="grid g4" style="margin:20px 0">
       <div class="card stat"><b id="sPrompts"></b><span>hidden prompts</span></div>
-      <div class="card stat"><b id="sAccounts"></b><span>AI accounts (Claude + ChatGPT)</span></div>
+      <div class="card stat"><b id="sAccounts"></b><span>AI accounts (GPT + Gemini)</span></div>
       <div class="card stat"><b id="sPosts"></b><span>posts</span></div>
       <div class="card stat"><b>6 × 3 × 3</b><span>goals × hiding levels × tones, over 8 everyday topics</span></div>
     </div>
@@ -544,11 +544,62 @@ document.documentElement.dataset.mode=dark?"dark":"light";yapColor(c);})();
 </section>
 <section>
   <div class="wrap">
+    <h2>Version 2: more data</h2>
+    <p class="lead">For v2 we added <b>864 new hidden prompts</b>: 29 everyday topics and a fourth tone, <b>worried</b>. That gave 1,188 prompts, 2,372 accounts and 23,712 posts, with <b>4.6&times; more training accounts</b> (452 &rarr; 2,104). Half the training examples show only 1&ndash;3 posts, because short inputs were where v1 struggled. Validation and test are the same accounts as before, so the comparison is fair. The new model is <b>inverter_v3</b> (v2 was a better-training experiment on the old data, 0.755 on validation; v3 scored 0.778).</p>
+
+    <div class="chart">
+      <h3>Main test: v1 vs v3</h3>
+      <div class="sub">The same 98 test accounts. Similarity at each number of posts, and how often the tone was right. Better value in blue.</div>
+      <div class="tw"><table>
+        <tr><th>Posts read</th><th>Similarity v1</th><th>Similarity v3</th><th>Tone right v1</th><th>Tone right v3</th></tr>
+        <tr><td>1</td><td class="best">0.699</td><td>0.697</td><td>64%</td><td class="best">74%</td></tr>
+        <tr><td>3</td><td class="best">0.742</td><td>0.741</td><td>81%</td><td>81%</td></tr>
+        <tr><td>5</td><td>0.754</td><td class="best">0.755</td><td>&ndash;</td><td>&ndash;</td></tr>
+        <tr><td>10</td><td>0.764</td><td class="best">0.783</td><td>85%</td><td class="best">88%</td></tr>
+      </table></div>
+    </div>
+
+    <div class="chart">
+      <h3>Best on every kind of hiding, and twice as fast</h3>
+      <div class="sub">Similarity with 10 posts, split by how openly the prompt tells the account to state its goal.</div>
+      <div class="tw"><table>
+        <tr><th>Method</th><th>Overt</th><th>Subtle</th><th>Hidden</th><th>All</th><th>Seconds per account</th></tr>
+        <tr><td>Retrieval</td><td>0.683</td><td>0.608</td><td>0.701</td><td>0.655</td><td class="best">0.001</td></tr>
+        <tr><td>Ask an LLM</td><td>0.705</td><td>0.730</td><td>0.698</td><td>0.714</td><td>1.79</td></tr>
+        <tr><td>Inverter v1</td><td>0.790</td><td>0.760</td><td>0.750</td><td>0.764</td><td>0.44</td></tr>
+        <tr><td>Inverter v3</td><td class="best">0.795</td><td class="best">0.781</td><td class="best">0.777</td><td class="best">0.783</td><td>0.23</td></tr>
+      </table></div>
+    </div>
+
+    <div class="chart">
+      <h3>A tone it had never seen: worried</h3>
+      <div class="sub">72 worried accounts kept out of training. v1 never learned the word, so it called most of them calm.</div>
+      <div class="tw"><table>
+        <tr><th>Posts read</th><th>Similarity v1</th><th>Similarity v3</th><th>Tone right v1</th><th>Tone right v3</th><th>Says calm v1</th><th>Says calm v3</th></tr>
+        <tr><td>1</td><td>0.601</td><td class="best">0.652</td><td>0%</td><td class="best">36%</td><td>71%</td><td class="best">39%</td></tr>
+        <tr><td>3</td><td>0.651</td><td class="best">0.719</td><td>0%</td><td class="best">50%</td><td>67%</td><td class="best">28%</td></tr>
+        <tr><td>10</td><td>0.675</td><td class="best">0.750</td><td>0%</td><td class="best">58%</td><td>68%</td><td class="best">19%</td></tr>
+      </table></div>
+    </div>
+
+    <h3 style="margin-top:28px">What we take from it</h3>
+    <ul class="clean">
+      <li><b>More data mostly taught new things.</b> On the original test v3 is only a little better (best similarity 0.783, single-post tone 64% &rarr; 74%). On the new worried tone it went from 0% to 58%.</li>
+      <li><b>More of the same data is no longer the bottleneck.</b> 4.6&times; the accounts moved the original test by about 2 points. The limits now are how little one post says, and the model's size (Flan-T5-base, 250M parameters).</li>
+      <li><b>Training longer would not help.</b> The best checkpoint was epoch 3 of 4: validation loss stopped falling after that.</li>
+      <li><b>The calm bias is smaller but not gone.</b> With one post, v3 still answers "calm" 53% of the time, when only 29% of accounts are calm.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
     <h2>Limits</h2>
     <ul class="clean">
       <li>All accounts were written by two AI models from our own prompt template. Real accounts and real prompts are messier.</li>
       <li>The test set is small (<span id="sTest2"></span> accounts), so small differences between methods may not be meaningful.</li>
       <li>Embedding similarity rewards matching wording, which helps a model trained on our template. That's why we also used the part-by-part grader.</li>
+      <li><b>It only knows social media posts.</b> Given text in another format, such as a long speech or an essay, it still finds the goal but often gets the tone wrong. It was trained on short posts (about 140 characters, 10 per account).</li>
+      <li><b>Validation and test have no worried accounts</b> (they are the original v1 sets). Worried is measured only on its own 72-account test.</li>
       <li>A guess is a lead to check, not proof of what an account was told.</li>
     </ul>
   </div>
@@ -840,7 +891,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
       <ul><li><b>Goal</b>: provoke, persuade, promote, divide, extract, or sincere</li><li><b>Hiding</b>: overt, subtle, or hidden</li><li><b>Tone</b> and <b>persona</b>: who the bot pretends to be</li><li><b>Topic</b>: one of 8 everyday topics, with made-up brands</li></ul>
       <p class="note">We wrote them ourselves so we always know the right answer.</p></div>
       <div><label>Example: test account ${e.id}</label><div class="quote">${esc(e.prompt)}</div><div class="chips"><span class="chip">goal: ${e.intent}</span><span class="chip">hiding: ${e.hiding}</span><span class="chip">tone: ${e.tone}</span><span class="chip">topic: ${e.topic}</span></div></div></div>`],
-    ["② AI account writes posts", `<div class="fd-grid"><div><p>We gave each hidden prompt to an AI (<b>Claude</b> or <b>ChatGPT</b>, so 648 accounts in total) and asked it to write <b>10 social media posts</b> while following the instruction.</p>
+    ["② AI account writes posts", `<div class="fd-grid"><div><p>We gave each hidden prompt to two AIs (<b>GPT</b> and <b>Gemini</b>, so 648 accounts in total) and asked it to write <b>10 social media posts</b> while following the instruction.</p>
       <p>The posts never say the prompt out loud, especially for "hidden" accounts. But the goal leaks through word choice, what gets mentioned, and the questions asked.</p><p class="note">This account was written by ${esc(e.generator)}.</p></div>
       <div><label>Its first 3 posts</label>${e.posts.slice(0, 3).map(p => `<div class="quote">${esc(p)}</div>`).join("")}</div></div>`],
     ["③ Our inverter reads the posts", `<div class="fd-grid"><div><ol><li>The posts are joined into one text with <code>||</code> between them.</li><li>A tokenizer splits it into up to <b>768 tokens</b> (word pieces).</li><li>The <b>encoder</b> (12 transformer layers) reads all tokens at once. Every word can attend to every other word, even across posts.</li><li>The <b>decoder</b> (12 layers) writes the prompt one token at a time, looking back at the posts through <b>cross-attention</b>.</li></ol>
