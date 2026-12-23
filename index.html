@@ -340,9 +340,11 @@ label,.pbox h4,th{text-transform:none;letter-spacing:0;font-size:14px}
 .prob-say p{font-size:20px;line-height:1.55;margin:0 0 16px}
 .prob-say b{background:var(--hl);color:var(--hl-on);padding:2px 5px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .facts,.who{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:36px 0 24px}
-.facts h3{margin:0 0 10px;font-size:16px}
-.facts b{display:block;font-size:clamp(40px,5vw,54px);line-height:1;letter-spacing:-.03em;margin-bottom:10px}
-.facts p{margin:0 0 8px;color:var(--mute)}.facts a{font-size:14px}
+.facts{margin:18px 0 28px}
+.facts h4{margin:0 0 8px;font-size:20px}
+.facts p{margin:0 0 14px;color:var(--mute)}.facts a{font-size:14px}
+.goal{background:var(--hl);color:var(--hl-on);font-weight:700;font-size:15px;padding:10px 12px;border-radius:8px;margin-bottom:10px}
+.after{max-width:46em;font-size:18px;margin:0}
 .fit{margin:26px 0 0;font-size:17px}
 .fit th,.fit td{text-align:left;padding:15px 16px}.fit td:first-child{font-weight:700}
 .fit .us td{background:var(--hl);color:var(--hl-on);font-weight:700;border-bottom:0}
@@ -457,17 +459,18 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
 
 <section id="problem">
   <div class="wrap">
-    <h2>The problem: auto-moderation catches obvious bots. Convincing ones can slip through.</h2>
+    <h2>The problem: you can't see what an AI account was told to do</h2>
     <div class="prob-say">
-      <p>AI accounts can now sound like ordinary people while following hidden instructions to sell, persuade, divide, or collect personal information. Each post can look harmless and break no rule.</p>
-      <p><b>Someone still has to work out what the account is trying to do, and today that means reading its posts by hand.</b></p>
+      <p>Auto-moderation removes huge numbers of obvious fakes. But an AI account can sound like an ordinary person while following hidden instructions, and each of its posts can look harmless.</p>
+      <p><b>The danger is the hidden goal, and it often only shows when someone reads the posts together.</b></p>
     </div>
+    <h3 class="subh">It's already happening</h3>
     <div class="facts">
-      <div><h3>Automation handles the easy ones</h3><b>99.9%</b><p>of the 1.1 billion fake accounts Facebook acted on in late 2025 were found by its own systems before anyone reported them.</p><a href="https://committees.parliament.uk/publications/53679/documents/299534/default/">Meta, to UK Parliament</a></div>
-      <div><h3>AI bots can still get in</h3><b>8 of 8</b><p>major platforms let researchers publish a harmless test post from an AI bot in a 2024 study, despite rules about bots.</p><a href="https://arxiv.org/abs/2409.18931">University of Notre Dame</a></div>
-      <div><h3>And they can go unnoticed</h3><b>1,700+</b><p>comments came from secret AI accounts in one Reddit debate forum. The researchers behind them said users never raised concerns that they were AI.</p><a href="https://www.404media.co/researchers-secretly-ran-a-massive-unauthorized-ai-persuasion-experiment-on-reddit-users/">404 Media</a>, <a href="https://www.livescience.com/technology/artificial-intelligence/ai-researchers-ran-a-secret-experiment-on-reddit-users-to-see-if-they-could-change-their-minds-and-the-results-are-creepy">Live Science</a></div>
+      <div><h4>Selling</h4><p>A service called ReplyGuy advertised AI that slips product mentions into Reddit conversations. Its accounts posed as regular users.</p><div class="goal">Hidden goal: plug a product</div><a href="https://www.404media.co/ai-is-poisoning-reddit-to-promote-products-and-game-google-with-parasite-seo/">404 Media, 2024</a></div>
+      <div><h4>Persuading</h4><p>Secret AI accounts left more than 1,700 comments in a Reddit debate forum, some with invented life stories. Users never raised concerns that they were AI, the researchers behind them said.</p><div class="goal">Hidden goal: change people's minds</div><a href="https://www.404media.co/researchers-secretly-ran-a-massive-unauthorized-ai-persuasion-experiment-on-reddit-users/">404 Media</a>, <a href="https://www.livescience.com/technology/artificial-intelligence/ai-researchers-ran-a-secret-experiment-on-reddit-users-to-see-if-they-could-change-their-minds-and-the-results-are-creepy">Live Science, 2025</a></div>
+      <div><h4>Influencing</h4><p>OpenAI banned accounts that used ChatGPT to write posts as American workers, students, and mothers. It said they likely came from China.</p><div class="goal">Hidden goal: turn people against US data centers</div><a href="https://openai.com/index/disrupting-malicious-uses-of-ai-data-center-bandwagon">OpenAI, 2026</a></div>
     </div>
-    <p class="note">It's still happening. In June 2026, OpenAI said it had <a href="https://openai.com/index/disrupting-malicious-uses-of-ai-data-center-bandwagon">banned a group of accounts</a> that used ChatGPT to write social media posts for a covert influence campaign.</p>
+    <p class="after">Moderators often have to spot the pattern themselves. In r/Biohackers, they've faced <a href="https://www.techspot.com/news/112654-spammers-flooding-reddit-fake-posts-designed-show-up.html">accounts with ordinary-looking histories that work brand names into normal conversation</a>. Ulterior is built to help with that step.</p>
   </div>
 </section>
 
