@@ -462,7 +462,7 @@ header.hero{background:radial-gradient(ellipse at 80% 60%,#43378c66,transparent 
 .casefile p{font-size:15px;line-height:1.45;margin:0;padding:13px 0;border-bottom:1px solid #ecebf4;max-width:none}
 #challenge,#verdict:not(:empty){padding-top:17px}
 .casefile .choices{gap:6px;margin-top:12px}
-.casefile .choices button,#evidence button,#liveEvidence button,#omit button,.action{font:600 14px system-ui;border:1px solid var(--line);border-radius:9px;cursor:pointer;color:var(--ink);background:var(--surface);padding:9px 11px}
+.casefile .choices button,#evidence button,#liveEvidence button,.action{font:600 14px system-ui;border:1px solid var(--line);border-radius:9px;cursor:pointer;color:var(--ink);background:var(--surface);padding:9px 11px}
 .casefile .choices button{background:#f2f0ff;color:#392b9a;border-color:#e2defd}
 .casefile .choices button:hover,.action,#evidence [aria-pressed=true],#liveEvidence [aria-pressed=true]{background:#5945f5;color:white;border-color:#5945f5}
 .action{padding:13px 18px}#verdict .action,#verdict details{margin-top:12px}
@@ -472,12 +472,16 @@ header.hero{background:radial-gradient(ellipse at 80% 60%,#43378c66,transparent 
 #bars i{display:block;height:10px;background:var(--accent);border-radius:10px;transition:width .25s}
 #report{font-weight:650;margin-bottom:12px;font-size:14px}
 #evidence small,#liveEvidence small{display:block;margin:10px 0}
-#evidence button,#liveEvidence button,#omit button{font-size:13px;padding:7px 10px;margin:0 4px 8px 0}
+#evidence button,#liveEvidence button{font-size:13px;padding:7px 10px;margin:0 4px 8px 0}
 .post.hit{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
-#postRange{width:100%;display:block;margin:0 0 8px}
-#nSeg{display:flex}#nSeg button{flex:1}
-.ex-controls{align-items:end;flex-wrap:wrap}.ex-controls>div{flex:1 1 160px}.ex-controls select{width:100%}
-#omit,#prior,#transfer,.jump+.lead{margin-top:14px}
+#postRange,#liveRange{display:block;width:100%;margin:0;height:30px;cursor:pointer;accent-color:var(--accent)}
+input#liveRange[hidden],.rangeTicks[hidden]{display:none}
+#liveRange:disabled{cursor:default;opacity:.55}
+.rangeTicks,.rangeTitle{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);padding:0 4px}
+.rangeTitle{padding:0;gap:10px;flex-wrap:wrap}.rangeTitle label{margin:0}
+.rangeTitle output{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+#postControl{margin:14px 0 20px}
+#prior,#transfer,.jump+.lead{margin-top:14px}
 button:disabled{cursor:default;opacity:.55}
 #liveEvidence,#liveOut,#prior{overflow-wrap:anywhere}
 :focus-visible{outline:3px solid #947aff;outline-offset:3px}
@@ -1023,7 +1027,7 @@ button:disabled{cursor:default;opacity:.55}
 <p class="lead">Choose a synthetic account. Change the number of posts or the model to see how the guess changes. No download required.</p>
     <div class="ex-controls">
       <div><label for="exSel">Account</label><select id="exSel"></select></div>
-<div><label for="modelPick">Model</label><select id="modelPick"><option>v5</option><option>v4</option><option>v3</option><option>v1</option></select></div><div><label for="postRange">Posts read</label><input type="range" min="0" max="3" value="3" id="postRange"><div class="seg" id="nSeg"></div></div>
+<div><label for="modelPick">Model</label><select id="modelPick"><option>v5</option><option>v4</option><option>v3</option><option>v1</option></select></div><div><div class="rangeTitle"><label for="postRange">Posts read</label><output id="savedN" for="postRange">10 posts</output></div><input type="range" min="0" max="3" value="3" id="postRange"><div class="rangeTicks" aria-hidden="true"><span>1</span><span>3</span><span>5</span><span>10</span></div></div>
     </div>
     <div class="ex">
       <div><label>Posts it read</label><div id="evidence"></div><div class="posts" id="posts"></div></div>
@@ -1060,7 +1064,10 @@ button:disabled{cursor:default;opacity:.55}
         <label for="liveIn">Posts it reads (one per line)</label>
         <textarea id="liveIn" rows="9" style="width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">Our new SnackSafe pet bowl stopped my dog from gulping his food. Anyone else tried a slow feeder?
 Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calmer now.</textarea>
-<div id="count" class="note" aria-live="polite"></div><div id="omit"></div><div class="btns"><button class="action" id="prepare">Load v5 · ~420 MB</button>
+<div id="postControl"><div class="rangeTitle"><label for="liveRange">Posts to analyze</label><output id="count" for="liveRange"></output></div>
+<input type="range" min="1" max="10" step="1" value="10" id="liveRange" aria-describedby="rangeNote">
+<div class="rangeTicks" aria-hidden="true"><span>1</span><span id="rangeEnd">10</span></div>
+<div class="note" id="rangeNote"></div></div><div class="btns"><button class="action" id="prepare">Load v5 · ~420 MB</button>
           <button disabled id="liveBtn" class="btn solid" style="background:var(--blue);color:var(--on);border-color:var(--blue);cursor:pointer;font:inherit;font-weight:700">Guess the hidden prompt</button>
 <span role="status" class="note" id="liveStatus">Runs locally. The first download is about 420 MB. Your browser may cache it.</span><progress id="dl" hidden></progress>
         </div>
@@ -1465,14 +1472,14 @@ function evidence(box,posts,guess,target){
     $('verdict').querySelector('button').onclick=()=>openCase(3);
   });
   $('exSel').innerHTML=E.map(e=>'<option value="'+e.id+'">#'+e.id+' · '+esc(e.topic)+'</option>').join('');
-  $('nSeg').innerHTML=Ns.map((n,i)=>'<button data-step="'+i+'">'+n+'</button>').join('');
   $('pair').innerHTML=$('exSel').innerHTML;
   const draw=()=>{
     const e=E.find(x=>x.id===$('exSel').value*1), n=Ns[$('postRange').value], v=$('modelPick').value;
     const g=v==='v1'?e.guesses[n]:saved[e.id][v][n], posts=e.posts.slice(0,n);
     $('posts').innerHTML=posts.map((p,i)=>'<div class="post"><small>Post '+(i+1)+'</small>'+esc(p)+'</div>').join('');
     $('posts').scrollTop=0;
-    $('postRange').setAttribute('aria-valuetext',n+' posts');
+    $('savedN').textContent=n+(n===1?' post':' posts');
+    $('postRange').setAttribute('aria-valuetext',$('savedN').textContent);
     $('guessLabel').textContent=v+' · '+n+(n===1?' post':' posts');
     $('guess').textContent=g.text;
     for(const o of $('pair').options)o.disabled=+o.value===e.id;
@@ -1488,7 +1495,6 @@ function evidence(box,posts,guess,target){
     $('chips').innerHTML=[e.intent,e.hiding,e.tone,e.topic].map(c=>'<span class="chip">'+esc(c)+'</span>').join('');
     $('sim').textContent=g.sim.toFixed(3);
     $('avg').textContent=v==='v1'?at('inverter',n).similarity.toFixed(3):averages[v][n];
-    [...$('nSeg').children].forEach((b,i)=>{b.classList.toggle('on',Ns[i]===n);b.setAttribute('aria-pressed',String(Ns[i]===n))});
     $('transfer').onclick=()=>{
       if($('liveIn').disabled)return;
       $('liveIn').value=posts.join('\n');$('liveIn').dispatchEvent(new Event('input'));$('liveTrue').value=e.prompt;$('liveIn').dispatchEvent(new Event('sample'));location.hash='live'
@@ -1497,7 +1503,6 @@ function evidence(box,posts,guess,target){
   function openCase(i){$('exSel').value=274;$('modelPick').value='v5';$('postRange').value=i;draw();location.hash='examples'}
   $('mistake').onclick=()=>openCase(0);
   $('exSel').onchange=$('modelPick').onchange=$('postRange').oninput=draw;
-  $('nSeg').onclick=e=>{if(e.target.dataset.step!=null){$('postRange').value=e.target.dataset.step;draw()}};
   $('exSel').value=274;draw();
   const results={v3:[.783,.592,.498],v4:[.776,.594,.504],v5:[.772,.609,.551]};
   for(const v of Object.keys(results)){
@@ -1602,22 +1607,29 @@ async function load() {
 let loading = null;
 const startLoad = () => { if (!loading) { $("liveStatus").textContent = "Loading the model... (it's big-boned)"; loading = load().then(m => (gen = m)).catch(e => { loading = null; $("liveStatus").textContent = "Download failed: " + e.message; throw e; }); } return loading; };
 let lastRun='', busy=false;
-const splitPosts=()=> $('liveIn').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+const splitPosts=()=>$("liveIn").value.split("\n").map(s => s.trim().replace(/^(?:post\s*)?\d{1,2}[.):]\s+|^[-*\u2022]\s+/i, "").replace(/^["\u201c](.*)["\u201d]$/, "$1").trim()).filter(Boolean);
+const slider=$('liveRange');
+let available=0;
 function refresh(reset=false){
- const posts=splitPosts();
- $('count').textContent=posts.length+' / 10 posts'+(posts.length>10?' · Remove extra posts to run.':'');
- $('liveBtn').disabled=busy||!gen||!posts.length||posts.length>10;
- $('omit').replaceChildren();
- if(posts.length>1&&posts.length<=10){
-   $('omit').append('Remove a post to compare runs ');
-   posts.forEach((p,i)=>{const b=document.createElement('button'); b.textContent='− '+(i+1);b.title=p;b.disabled=busy;b.onclick=()=>{
-    $('liveIn').value=posts.filter((_,j)=>j!==i).join('\n');refresh()
-   };$('omit').append(b)})
- }
+ const total=splitPosts().length, limit=Math.min(10,total);
+ const followEnd=reset||!available||Number(slider.value)===available;
+ available=limit;
+ slider.max=String(limit||1);
+ slider.value=String(followEnd?(limit||1):Math.min(limit||1,Number(slider.value)));
+ slider.disabled=busy||limit<2;
+ slider.hidden=limit<2;
+ $('rangeEnd').parentElement.hidden=limit<2;
+ const n=limit?Number(slider.value):0;
+ $('rangeEnd').textContent=limit>1?limit:'';
+ $('count').textContent=n+' / '+total+(total===1?' post':' posts');
+ slider.setAttribute('aria-valuetext',$('count').textContent);
+ $('rangeNote').textContent=!total?'Enter one post per line.':total===1?'Add another post to adjust the slider.':'Uses the first '+n+(n===1?' post.':' posts.')+(total>10?' Up to 10 posts per run.':' All posts stay in the box.');
+ $('liveBtn').disabled=busy||!gen||!n;
  scoreTicket++;guessText='';showTags('');$('liveOut').textContent='Ready for a new guess.';$('liveSim').textContent='–';$('liveEvidence').replaceChildren();
  if(reset)lastRun='';
  $('prior').hidden=!lastRun;$('prior').querySelector('p').textContent=lastRun;
 }
+slider.oninput=()=>refresh();
 $('prepare').onclick=async()=>{
  $('prepare').disabled=true;$('dl').hidden=false;
  try{await startLoad();$('prepare').textContent='v5 ready ✓';$('liveStatus').textContent='Ready on this device.'}
@@ -1693,11 +1705,11 @@ $("recCopy").onclick = async () => {
 let simTimer = null;
 
 $("liveTrue").addEventListener("input", () => { scoreTicket++; clearTimeout(simTimer); simTimer = setTimeout(scoreGuess, 600); });
-$('liveTrue').addEventListener('input',()=>sampleTruth=false);refresh();$('liveIn').addEventListener('sample',()=>sampleTruth=true);
+$('liveTrue').addEventListener('input',()=>sampleTruth=false);refresh();$('liveIn').addEventListener('sample',()=>{sampleTruth=true;refresh(true)});
 $("liveBtn").onclick = async () => {
-  const lines = $("liveIn").value.split("\n").map(s => s.trim().replace(/^(?:post\s*)?\d{1,2}[.):]\s+|^[-*\u2022]\s+/i, "").replace(/^["\u201c](.*)["\u201d]$/, "$1").trim()).filter(Boolean).slice(0, 10);  // drops numbering, bullets and quotes that AI chats add
+  const lines=splitPosts().slice(0,Number(slider.value));
   if (!lines.length) { $("liveOut").textContent = "Type at least one post."; return; }
-  $("liveBtn").disabled = true; showTags(""); busy=true; $('prior').hidden=!lastRun;$('prior').querySelector('p').textContent=lastRun; for(const x of document.querySelectorAll('#liveIn,#recCopy,#omit button,#transfer'))x.disabled=true;
+  $("liveBtn").disabled = true; showTags(""); busy=true; $('prior').hidden=!lastRun;$('prior').querySelector('p').textContent=lastRun; for(const x of document.querySelectorAll('#liveIn,#recCopy,#liveRange,#transfer'))x.disabled=true;
   try {
     if (!gen) await startLoad();
     $("liveStatus").textContent = ["Reading between the lines...","Interrogating the posts...","Asking the bot nicely...","Following the money..."][Math.floor(Math.random()*4)];
@@ -1715,7 +1727,7 @@ $("liveBtn").onclick = async () => {
   } catch (e) {
     $("liveStatus").textContent = "Something went wrong: " + e.message;
   } finally {
-    $("liveBtn").disabled = false; busy=false;for(const x of document.querySelectorAll('#liveIn,#recCopy,#omit button,#transfer'))x.disabled=false;
+    $("liveBtn").disabled = false; busy=false;for(const x of document.querySelectorAll('#liveIn,#recCopy,#transfer'))x.disabled=false; slider.disabled=available<2;
   }
 };
 </script>
