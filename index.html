@@ -602,7 +602,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
 
     <div class="chart">
       <h3>More posts, better guesses</h3>
-      <div class="sub">Similarity as the method reads more posts from the same account. Our first model beats retrieval every time.</div>
+      <div class="sub">Similarity as the method reads more posts from the same account. Both our models beat retrieval every time.</div>
       <div id="lineChart"></div>
     </div>
 
@@ -968,15 +968,16 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
   for (let v=.2; v<=.81; v+=.1) s += `<line x1="${L}" x2="${W-Rt}" y1="${sy(v)}" y2="${sy(v)}" stroke="#e8e8e8"/><text x="${L-8}" y="${sy(v)+4}" font-size="12" fill="#666666" text-anchor="end">${v.toFixed(1)}</text>`;
   Ns.forEach(n => s += `<text x="${sx(n)}" y="${H-B+20}" font-size="12" fill="#666666" text-anchor="middle">${n}</text>`);
   s += `<text x="${(L+W-Rt)/2}" y="${H-4}" font-size="13" fill="#666666" text-anchor="middle">posts read from the account (N)</text>`;
-  const line = (m, c, w) => {
-    const pts = Ns.map(n => [sx(n), sy(at(m,n).similarity)]);
+  const line = (m, c, w, dy = 4) => {
+    const pts = Ns.map(n => [sx(n), sy(R.find(r => r.method === m && r.N === n).similarity)]);
     s += `<polyline class="draw" points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
     pts.forEach((p,k) => s += `<circle class="pt" style="transition-delay:${0.3+k*0.25}s" cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${c}"/>`);
     const last = pts[pts.length-1];
-    s += `<text x="${last[0]+10}" y="${last[1]+4}" font-size="13" font-weight="700" fill="${c}">${NAMES[m]}</text>`;
+    s += `<text x="${last[0]+10}" y="${last[1]+dy}" font-size="13" font-weight="700" fill="${c}">${NAMES[m]}</text>`;
   };
   line("retrieval", "#999999", 2.5);
-  line("inverter", "#111111", 3.5);
+  line("inverter", "#888888", 2.5, 9);
+  line("current", "#111111", 3.5, -6);
   const lv = at("llm",10).similarity;
   s += `<path d="M${sx(10)-6} ${sy(lv)}l6 -6l6 6l-6 6z" fill="#555555"/><text x="${sx(10)+10}" y="${sy(lv)+4}" font-size="13" font-weight="700" fill="#555555">LLM (N=10 only)</text>`;
   const rv = at("random",10).similarity;
