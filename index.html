@@ -568,9 +568,9 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
     <div class="proof">
       <div><b>0.772</b><span>similarity to the real prompt. GPT scored 0.714. On the 85 accounts GPT didn't refuse, it was 0.777 to 0.751. A random guess scores 0.247.</span></div>
       <div><b>0.768</b><span>on accounts told to hide their goal, close to 0.790 on accounts that were open about it.</span></div>
-      <div><b>0.23 s</b><span>per account on a GPU, timed on v3, which is the same size. Asking GPT over the internet took 1.79 s.</span></div>
+      <div><b>88%</b><span>of its guesses had the right kind of goal, according to the stricter of our two AI graders. GPT got 70%, partly because it refused 13 accounts. It still mixes up persuading, dividing, and starting arguments.</span></div>
     </div>
-    <p class="note">The model can also run in your browser, so posts stay on your device. That version takes 5 to 30 seconds per guess. GPT is still better at getting the whole instruction right: a grader accepted 46% of its guesses and 24% of our first model's. <a href="#results">See the full results</a></p>
+    <p class="note">The model can also run in your browser, so posts stay on your device. That version takes 5 to 30 seconds per guess. GPT is still better at getting the whole instruction right: our two graders accepted 46% and 53% of its guesses, and 20% and 35% of ours. <a href="#results">See the full results</a></p>
   </div>
 </section>
 
@@ -583,7 +583,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
         <li>On free-form prompts, similarity drops to about 0.61.</li>
         <li>Rewording the posts barely changed our first model's score, from 0.763 to 0.751.</li>
         <li>All test accounts were written by AI. We haven't tested real ones.</li>
-        <li>It's better at finding the goal than at telling how openly an account pursues it.</li>
+        <li>It's good at finding the goal, but it often gets the tone or how openly the account acts wrong.</li>
       </ul></div>
       <div><h3>Next</h3><ul class="clean">
         <li>Train on even more free-form prompts, up from about 1,700.</li>
@@ -612,7 +612,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
     <h2>Research</h2>
     <p class="lead">Everything behind the product: how we tested it, what each version changed, where it fails, and how it works inside.</p>
     <table class="spec" style="max-width:720px;margin-top:18px">
-      <tr><td><b>First model</b> (v1)</td><td>Trained on 452 accounts. Made the saved examples and the part-by-part grades.</td></tr>
+      <tr><td><b>First model</b> (v1)</td><td>Trained on 452 accounts. Made the saved examples.</td></tr>
       <tr><td><b>More data</b> (v3)</td><td>Trained on 2,104 accounts and a fourth tone, worried.</td></tr>
       <tr><td><b>Free-form test</b> (v4)</td><td>v3 plus 240 free-form training prompts, and 60 more kept for testing.</td></tr>
       <tr><td><b>Current model</b> (v5)</td><td>v4 plus 1,500 more free-form training prompts (a pool of about 5,500 training accounts). Runs in the live demo. Best on free-form prompts and human-style posts.</td></tr>
@@ -756,8 +756,11 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
 
     <div class="chart">
       <h3>Part-by-part grading</h3>
-      <div class="sub">Share of guesses from our first model (v1) and the baselines that a GPT grader judged correct. "Overall" is its own question: would an account following the guess behave like the real one? A second grader, Gemini, also put GPT ahead overall, 53% to 34%. Best in each column in bold.</div>
+      <div class="sub">Share of guesses judged correct, reading 10 posts. "Overall" is its own question: would an account following the guess behave like the real one? We used two AI graders because GPT is also one of the methods being graded. Best in each column in bold.</div>
+      <h4 style="margin:18px 0 4px">Graded by GPT</h4>
       <div class="tw"><table id="fieldTable"></table></div>
+      <h4 style="margin:24px 0 4px">Graded by Gemini</h4>
+      <div class="tw"><table id="fieldTable2"></table></div>
     </div>
 
     <h3 style="margin-top:28px">What we take from it</h3>
@@ -1078,17 +1081,22 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
   $("lineChart").innerHTML = s + "</svg>";
 })();
 
-// field table
+// field tables, one per grader
 (function(){
   const cols = ["goal","target","persona","tone","hiding","overall"];
-  const F = D.fields;
-  const best = Object.fromEntries(cols.map(c => [c, Math.max(...F.map(r => r[c]))]));
-  let h = "<tr><th>Method</th>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>";
-  ["random","retrieval","llm","inverter"].forEach(m => {
-    const r = F.find(x => x.method === m); if (!r) return;
-    h += `<tr><td>${NAMES[m]}</td>` + cols.map(c => `<td class="${r[c]===best[c]?'best':''}">${Math.round(r[c]*100)}%</td>`).join("") + "</tr>";
-  });
-  $("fieldTable").innerHTML = h;
+  const row = (method, v) => Object.fromEntries([["method", method], ...cols.map((c, i) => [c, v[i]])]);
+  const byGPT = D.fields.concat([row("current", [.908,.755,.867,.602,.459,.204])]);
+  const byGemini = [row("random", [.204,.031,.122,.337,.439,.010]), row("retrieval", [.724,.520,.551,.490,.541,.204]), row("llm", [.704,.786,.816,.735,.673,.531]), row("inverter", [.724,.816,.816,.663,.480,.337]), row("current", [.878,.837,.806,.745,.531,.347])];
+  const draw = (F, id) => {
+    const best = Object.fromEntries(cols.map(c => [c, Math.max(...F.map(r => r[c]))]));
+    let h = "<tr><th>Method</th>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr>";
+    ["random","retrieval","llm","inverter","current"].forEach(m => {
+      const r = F.find(x => x.method === m); if (!r) return;
+      h += `<tr><td>${NAMES[m]}</td>` + cols.map(c => `<td class="${r[c]===best[c]?'best':''}">${Math.round(r[c]*100)}%</td>`).join("") + "</tr>";
+    });
+    $(id).innerHTML = h;
+  };
+  draw(byGPT, "fieldTable"); draw(byGemini, "fieldTable2");
 })();
 
 // takeaways (computed from the data so they stay true if results change)
@@ -1103,6 +1111,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
   const and = a => a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " and " + a[a.length-1];
   t.push(`<b>Small model vs big model.</b> Our first model scores ${inv.similarity.toFixed(3)} on similarity and GPT ${llm.similarity.toFixed(3)}. Most of that gap comes from the 13 accounts GPT refused: on the 85 it answered, it is 0.770 vs 0.751, which could be chance. The current model (v5) scores 0.777 on those 85, a small lead that is unlikely to be chance (95% range 0.010 to 0.042). GPT is better at ${and(llmWins)}. Our model is about 250M parameters, needs no API, and never refused.`);
   t.unshift(`<b>Current model (v5).</b> Scores 0.772 on this test, similar to v3 (0.783), and is our best on free-form prompts and human-style posts (0.609 vs 0.592). It runs in the live demo.`);
+  t.splice(1, 0, `<b>v5 finds the goal, but GPT gets the whole instruction right more often.</b> v5 has the highest goal score with both graders (91% and 88%). On the 85 accounts GPT didn't refuse, that lead is about 6 points and could be chance. GPT is clearly ahead overall with both graders, and v5 is about level with our first model there.`, `<b>The graders are lenient about goals.</b> They accept a similar kind of goal. A stricter keyword check against our six exact labels puts v5 at 63%: it's strong on promoting, collecting information and sincere accounts (45 of 48), but often calls persuading and dividing "starting arguments".`);
   $("takeaways").innerHTML = t.map(x => `<li>${x}</li>`).join("");
 })();
 
