@@ -577,24 +577,6 @@ button:disabled{cursor:default;opacity:.55}
 
 
 
-<section id="product"><div class="wrap"><h2>When Ulterior gets it wrong</h2><p class="lead">With one post, v5 mistakes a pet owner for a home cook and invents a breakfast mat. By post ten it names PawPath correctly, but overstates how carefully the owner was told to hide the promotion.</p><button class="action" id="mistake">Replay the first post →</button></div></section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <section id="steps">
   <div class="wrap">
     <h2>How it works</h2>
@@ -1501,7 +1483,6 @@ function evidence(box,posts,guess,target){
     };
   };
   function openCase(i){$('exSel').value=274;$('modelPick').value='v5';$('postRange').value=i;draw();location.hash='examples'}
-  $('mistake').onclick=()=>openCase(0);
   $('exSel').onchange=$('modelPick').onchange=$('postRange').oninput=draw;
   $('exSel').value=274;draw();
   const results={v3:[.783,.592,.498],v4:[.776,.594,.504],v5:[.772,.609,.551]};
