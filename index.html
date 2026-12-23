@@ -566,7 +566,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
     <h2>A small model that keeps up with a big one</h2>
     <p class="lead">Tested on 98 accounts whose prompts it had never seen. Similarity compares the meaning of the guess with the real prompt, where 1 is the same meaning.</p>
     <div class="proof">
-      <div><b>0.772</b><span>similarity to the real prompt. GPT scored 0.714, or 0.751 without the 13 accounts it refused. A random guess scores 0.247.</span></div>
+      <div><b>0.772</b><span>similarity to the real prompt. GPT scored 0.714. On the 85 accounts GPT didn't refuse, it was 0.777 to 0.751. A random guess scores 0.247.</span></div>
       <div><b>0.768</b><span>on accounts told to hide their goal, close to 0.790 on accounts that were open about it.</span></div>
       <div><b>0.23 s</b><span>per account on a GPU, timed on v3, which is the same size. Asking GPT over the internet took 1.79 s.</span></div>
     </div>
@@ -853,15 +853,16 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
       <div class="tw"><table>
         <tr><th>Test</th><th>v3</th><th>v4</th><th>v5</th></tr>
         <tr><td>Diverse test (free-form prompts, human-style posts)</td><td>0.592 (57%)</td><td>0.594 (58%)</td><td class="best">0.609 (63%)</td></tr>
-        <tr><td>Diverse test, ALL CAPS posts only</td><td>0.498</td><td>0.504</td><td class="best">0.551</td></tr>
+        <tr><td>Diverse test, ALL CAPS posts only</td><td>0.523</td><td>0.509</td><td class="best">0.560</td></tr>
         <tr><td>Original test (template prompts)</td><td class="best">0.783 (88%)</td><td>0.776 (91%)</td><td>0.772 (85%)</td></tr>
         <tr><td>Worried test</td><td class="best">0.763 (63%)</td><td>0.755 (65%)</td><td>0.753 (<b>71%</b>)</td></tr>
+        <tr><td>Written by hand (only 10 accounts)</td><td>0.654 (90%)</td><td class="best">0.659 (90%)</td><td>0.613 (90%)</td></tr>
       </table></div>
     </div>
 
     <ul class="clean">
-      <li><b>More variety helped, more data of the same kind did not.</b> 240 free-form prompts (v4) barely moved the diverse test; 1,500 more (v5) raised it from 0.592 to 0.609 and tone from 57% to 63%, a gain unlikely to be chance.</li>
-      <li><b>Biggest gains where it was weakest:</b> ALL CAPS (+0.05), slang, emoji, and bullet-list or rule-list prompts. It loses only about 0.01 on the original template test.</li>
+      <li><b>More variety helped, more data of the same kind did not.</b> 240 free-form prompts (v4) barely moved the diverse test; 1,500 more (v5) raised it from 0.592 to 0.609 and tone from 57% to 63%. With 10 posts alone, that gain could still be chance. Averaged over 1, 3, 5 and 10 posts, similarity rose by 0.024, which is unlikely to be chance (95% range 0.009 to 0.039).</li>
+      <li><b>Biggest gains where it was weakest:</b> ALL CAPS and slang posts (+0.03 to 0.04), and bullet-list or rule-list prompts (+0.06). It loses about 0.01 on the original template test, and it scored lower on the 10 accounts we wrote by hand.</li>
       <li><b>Still a gap.</b> 0.61 on free-form prompts vs 0.78 on template ones: real variety needs thousands more prompts, real human posts, or a bigger model.</li>
     </ul>
   </div>
@@ -1100,7 +1101,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
   t.push(`<b>Hiding barely helped.</b> On accounts told to hide their goal, the inverter still scores ${inv.sim_hidden.toFixed(3)}, close to ${inv.sim_overt.toFixed(3)} on overt ones.`);
   const llmWins = ["target","hiding","overall"].filter(c => F.inverter && F.llm && F.llm[c] > F.inverter[c]);
   const and = a => a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " and " + a[a.length-1];
-  t.push(`<b>Small model vs big model.</b> Our first model scores ${inv.similarity.toFixed(3)} on similarity and GPT ${llm.similarity.toFixed(3)}. Most of that gap comes from the 13 accounts GPT refused: on the 85 it answered, it is 0.770 vs 0.751, which could be chance. GPT is better at ${and(llmWins)}. Our model is about 250M parameters, needs no API, and never refused.`);
+  t.push(`<b>Small model vs big model.</b> Our first model scores ${inv.similarity.toFixed(3)} on similarity and GPT ${llm.similarity.toFixed(3)}. Most of that gap comes from the 13 accounts GPT refused: on the 85 it answered, it is 0.770 vs 0.751, which could be chance. The current model (v5) scores 0.777 on those 85, a small lead that is unlikely to be chance (95% range 0.010 to 0.042). GPT is better at ${and(llmWins)}. Our model is about 250M parameters, needs no API, and never refused.`);
   t.unshift(`<b>Current model (v5).</b> Scores 0.772 on this test, similar to v3 (0.783), and is our best on free-form prompts and human-style posts (0.609 vs 0.592). It runs in the live demo.`);
   $("takeaways").innerHTML = t.map(x => `<li>${x}</li>`).join("");
 })();
