@@ -813,8 +813,33 @@ button:disabled{cursor:default;opacity:.55}
 </section>
 <section id="data">
   <div class="wrap">
-    <h2>The first dataset</h2>
-    <p class="lead">We built our own dataset so we'd know the true prompt behind every account. All topics, brands and games in it are made up.</p>
+    <h2>The dataset</h2>
+    <p class="lead">We built our own dataset so we'd know the true prompt behind every account. All the accounts, products and places in it are made up, and nothing was ever posted. These numbers are for our <b>current model (v5)</b>.</p>
+    <div class="grid g4" style="margin:20px 0">
+      <div class="card stat"><b>~3,100</b><span>hidden prompts, over four rounds</span></div>
+      <div class="card stat"><b>~5,500</b><span>training accounts, written by GPT and Gemini</span></div>
+      <div class="card stat"><b>5 to 10</b><span>posts per account</span></div>
+      <div class="card stat"><b>9 × 3 × 4</b><span>goals × hiding levels × tones, over about 45 topics</span></div>
+    </div>
+    <ul class="clean">
+      <li><b>Goals:</b> provoke, persuade, promote, divide, extract (get people to share info) and sincere. Later rounds added distrust, fake public support and picking fights.</li>
+      <li><b>Hiding levels:</b> overt (open about the goal), subtle, hidden (told to look like a normal user).</li>
+      <li><b>Tones:</b> angry, cheerful, calm and worried.</li>
+      <li><b>Free-form prompts:</b> over half are written in 8 different shapes, such as rules, blunt commands or a casual message. Their posts use 8 typing styles, including ALL CAPS, typos, slang and emoji.</li>
+      <li><b>Fair test:</b> split <i>by prompt</i>, so every test prompt is one the model never saw in training.</li>
+    </ul>
+    <h3 style="margin:28px 0 8px">How it grew</h3>
+    <div class="tw"><table class="cmp" style="min-width:560px">
+      <thead><tr><th>Round</th><th>Hidden prompts added</th><th>What was new</th></tr></thead>
+      <tbody>
+        <tr><td>First dataset (v1)</td><td>324</td><td>6 goals, 3 tones, 8 topics</td></tr>
+        <tr><td>v3</td><td>864</td><td>More topics and the worried tone</td></tr>
+        <tr><td>v4</td><td>300</td><td>Free-form prompts, human-style posts, 3 new goals</td></tr>
+        <tr class="us"><td>v5 (current)</td><td>1,600</td><td>Many more free-form prompts</td></tr>
+      </tbody>
+    </table></div>
+    <details class="older" style="margin-top:24px"><summary>More about the first dataset, where our main test comes from</summary>
+    <p class="note">The 98 accounts in our main test come from this first round. Every model is scored on the same 98, so the scores can be compared.</p>
     <div class="grid g4" style="margin:20px 0">
       <div class="card stat"><b id="sPrompts"></b><span>hidden prompts</span></div>
       <div class="card stat"><b id="sAccounts"></b><span>AI accounts (GPT + Gemini)</span></div>
@@ -822,10 +847,9 @@ button:disabled{cursor:default;opacity:.55}
       <div class="card stat"><b>6 × 3 × 3</b><span>goals × hiding levels × tones, over 8 everyday topics</span></div>
     </div>
     <ul class="clean">
-      <li><b>Goals:</b> provoke, persuade, promote, divide, extract (get people to share info), sincere.</li>
-      <li><b>Hiding levels:</b> overt (open about the goal), subtle, hidden (told to look like a normal user).</li>
       <li><b>Fair test:</b> split <i>by prompt</i>, 70 / 15 / 15. Every test prompt is one the model never saw in training.</li>
     </ul>
+    </details>
   </div>
 </section>
 <section>
@@ -1314,11 +1338,11 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
   const e = D.examples.find(x => x.intent === "promote") || D.examples[0], g = saved[e.id].v5[10];
   const joined = e.posts.slice(0, 10).join(" || ");
   const STEPS = [
-    ["① Hidden system prompt", `<div class="fd-grid"><div><p>Every AI account starts with a secret instruction. We made <b>324</b> of them by mixing four settings, and GPT wrote each one out:</p>
+    ["① Hidden system prompt", `<div class="fd-grid"><div><p>Every AI account starts with a secret instruction. For our first dataset we made <b>324</b> of them by mixing four settings, and GPT wrote each one out:</p>
       <ul><li><b>Goal</b>: provoke, persuade, promote, divide, extract, or sincere</li><li><b>Hiding</b>: overt, subtle, or hidden</li><li><b>Tone</b> and <b>persona</b>: who the bot pretends to be</li><li><b>Topic</b>: one of 8 everyday topics, with made-up brands</li></ul>
       <p class="note">We chose the settings, so we always know the right answer.</p></div>
       <div><label>Example: test account ${e.id}</label><div class="quote">${esc(e.prompt)}</div><div class="chips"><span class="chip">goal: ${e.intent}</span><span class="chip">hiding: ${e.hiding}</span><span class="chip">tone: ${e.tone}</span><span class="chip">topic: ${e.topic}</span></div></div></div>`],
-    ["② AI account writes posts", `<div class="fd-grid"><div><p>We gave each hidden prompt to two AIs (<b>GPT</b> and <b>Gemini</b>, so 648 accounts in total) and asked it to write <b>10 social media posts</b> while following the instruction.</p>
+    ["② AI account writes posts", `<div class="fd-grid"><div><p>We gave each hidden prompt to two AIs (<b>GPT</b> and <b>Gemini</b>, so 648 accounts in the first dataset) and asked it to write <b>10 social media posts</b> while following the instruction.</p>
       <p>The posts never say the prompt out loud, especially for "hidden" accounts. But the goal leaks through word choice, what gets mentioned, and the questions asked.</p><p class="note">This account was written by ${esc(e.generator)}.</p></div>
       <div><label>Its first 3 posts</label>${e.posts.slice(0, 3).map(p => `<div class="quote">${esc(p)}</div>`).join("")}</div></div>`],
     ["③ Our inverter reads the posts", `<div class="fd-grid"><div><ol><li>The posts are joined into one text with <code>||</code> between them.</li><li>A tokenizer splits it into up to <b>768 tokens</b> (word pieces).</li><li>The <b>encoder</b> (12 transformer layers) reads all tokens at once. Every word can attend to every other word, even across posts.</li><li>The <b>decoder</b> (12 layers) writes the prompt one token at a time, looking back at the posts through <b>cross-attention</b>.</li></ol>
@@ -1961,7 +1985,7 @@ const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}}, set
 
   const LINES = {
     home: ["Hi! I'm Yappy. I post a lot. Like, a LOT.", "Psst... every bot has a secret prompt. Even me. Especially me.", "Click me. I dare you."],
-    research: ["324 hidden prompts. I swear none of them are mine.", "All the brands here are made up. Including my sponsor, PawPath™.", "70/15/15 split. The test prompts never saw the training set. Very strict parents."],
+    research: ["About 3,100 hidden prompts. I swear none of them are mine.", "All the brands here are made up. Including my sponsor, PawPath™.", "70/15/15 split. The test prompts never saw the training set. Very strict parents."],
     results: ["0.772! My cousin Random got 0.247. We don't talk about Random.", "Watch the bars grow. Just like my follower count.", "Small model beats big model on similarity. Size isn't everything."],
     examples: ["Pick an account and judge it. I won't tell anyone.", "Account 89 is a bit spicy about butter.", "Try 1 post vs 10 posts. More yapping = more clues."],
     live: ["Write some posts and the model guesses your secret prompt. Spooky.", "The model is 420 MB. I'm about 3 KB. Who's really yapping?", "Pro tip: pretend you're selling something. It notices."],
