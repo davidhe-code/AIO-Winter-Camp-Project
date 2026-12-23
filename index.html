@@ -581,6 +581,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
       <div><h3>Today</h3><ul class="clean">
         <li>It works on short posts from prompts like the ones it trained on.</li>
         <li>On free-form prompts, similarity drops to about 0.61.</li>
+        <li>Rewording the posts barely changed our first model's score, from 0.763 to 0.751.</li>
         <li>All test accounts were written by AI. We haven't tested real ones.</li>
         <li>It's better at finding the goal than at telling how openly an account pursues it.</li>
       </ul></div>
@@ -616,7 +617,7 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
       <tr><td><b>Free-form test</b> (v4)</td><td>v3 plus 240 free-form training prompts, and 60 more kept for testing.</td></tr>
       <tr><td><b>Current model</b> (v5)</td><td>v4 plus 1,500 more free-form training prompts (a pool of about 5,500 training accounts). Runs in the live demo. Best on free-form prompts and human-style posts.</td></tr>
     </table>
-    <div class="jump"><a href="#compare">How it compares</a><a href="#model">Architecture</a><a href="#data">Data</a><a href="#results">Results</a><a href="#versions">Versions</a><a href="#limits">Limits</a></div>
+    <div class="jump"><a href="#compare">How it compares</a><a href="#model">Architecture</a><a href="#data">Data</a><a href="#results">Results</a><a href="#stress">Stress tests</a><a href="#versions">Versions</a><a href="#limits">Limits</a></div>
   </div>
 </section>
 <section id="compare">
@@ -761,6 +762,35 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
 
     <h3 style="margin-top:28px">What we take from it</h3>
     <ul class="clean" id="takeaways"></ul>
+  </div>
+</section>
+<section id="stress">
+  <div class="wrap">
+    <h2>Stress tests</h2>
+    <p class="lead">Two questions about real use, tested with our <b>first model (v1)</b>. We haven't repeated these tests on the current model.</p>
+    <div class="chart">
+      <h3>Can an account dodge it by rewording its posts?</h3>
+      <div class="sub">Gemini rewrote every post with the same meaning in different words. 93 of the 98 test accounts; Gemini didn't return usable rewrites for the other 5.</div>
+      <div class="tw"><table>
+        <tr><th>Posts it read</th><th>Similarity to the true prompt</th></tr>
+        <tr><td>Original</td><td>0.763</td></tr>
+        <tr><td>Reworded</td><td>0.751</td></tr>
+      </table></div>
+    </div>
+    <div class="chart">
+      <h3>Can it find two accounts with the same instructions?</h3>
+      <div class="sub">Each hidden prompt was given to two AIs, so every test account has one match. This is how often the closest other account was the right one. Chance is 1%.</div>
+      <div class="tw"><table>
+        <tr><th>How accounts are compared</th><th>Original posts (98)</th><th>One account reworded (93)</th></tr>
+        <tr><td>Meaning of the posts</td><td class="best">88%</td><td class="best">88%</td></tr>
+        <tr><td>Exact words in the posts</td><td>83%</td><td>78%</td></tr>
+        <tr><td>Ulterior's guess</td><td>79%</td><td>78%</td></tr>
+      </table></div>
+    </div>
+    <ul class="clean">
+      <li><b>Rewording barely hurt it.</b> Similarity fell by 0.012, and the 95% range (a drop of 0.026 to a gain of 0.003) includes no change. This was one round of rewording by one AI, and names of products and places could stay the same.</li>
+      <li><b>Its guesses can link accounts, but comparing the posts directly works at least as well.</b> Ulterior's guess finds the match 79% of the time. For matching alone, comparing the meaning of the posts did better. What Ulterior adds is a description of what the accounts were told to do.</li>
+    </ul>
   </div>
 </section>
 <section id="versions">
