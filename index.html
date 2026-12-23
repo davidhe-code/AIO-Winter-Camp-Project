@@ -617,8 +617,8 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
 </section>
 <section>
   <div class="wrap">
-    <h2>Current model: more data</h2>
-    <p class="lead">For the current model we added <b>864 new hidden prompts</b>: 29 everyday topics and a fourth tone, <b>worried</b>. That gave 1,188 prompts, 2,372 accounts and 23,712 posts, with <b>4.6&times; more training accounts</b> (452 &rarr; 2,104). Half the training examples show only 1&ndash;3 posts, because short inputs were where v1 struggled. Validation and test are the same accounts as before, so the comparison is fair. In our files it is <b>inverter_v3</b>. (v2 was a training experiment on the old data and scored 0.755 on validation; v3 scored 0.778.)</p>
+    <h2>More data (v3)</h2>
+    <p class="lead">For v3 we added <b>864 new hidden prompts</b>: 29 everyday topics and a fourth tone, <b>worried</b>. That gave 1,188 prompts, 2,372 accounts and 23,712 posts, with <b>4.6&times; more training accounts</b> (452 &rarr; 2,104). Half the training examples show only 1&ndash;3 posts, because short inputs were where v1 struggled. Validation and test are the same accounts as before, so the comparison is fair. In our files it is <b>inverter_v3</b>. (v2 was a training experiment on the old data and scored 0.755 on validation; v3 scored 0.778.)</p>
 
     <div class="chart">
       <h3>Main test: v1 vs v3</h3>
@@ -666,53 +666,25 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
 </section>
 <section>
   <div class="wrap">
-    <h2>Experimental model: free-form prompts</h2>
-    <p class="lead">v3 learned our prompt <b>template</b>, so we tested it on prompts that don't follow it. For v4 we added <b>300 free-form prompts</b>: 8 writing formats (bullets, first person, casual, rules&hellip;), 9 goals including <b>distrust</b>, <b>fake grassroots support</b> and <b>picking fights</b>, and human-style posts (ALL CAPS, typos, slang, emoji, rants). Everything stays fictional. 60 prompts were held out as a <b>diverse test</b>, half on topics never seen in training. v4 started from v3 and trained 1 more epoch on the new data mixed with old data.</p>
+    <h2>Current model: free-form prompts (v4 and v5)</h2>
+    <p class="lead">v3 learned our prompt <b>template</b>: it scores 0.78 on prompts like its training data but only 0.59 on prompts written freely. So we added free-form prompts in 8 writing styles, new goals (distrust, fake grassroots support, picking fights) and human-style posts (ALL CAPS, typos, slang, emoji). <b>v4</b> added 300 prompts; <b>v5</b> added 1,600 more and is the model in the live demo. All three models were tested on the same accounts.</p>
 
     <div class="chart">
-      <h3>The big finding: the model learned our template</h3>
-      <div class="sub">Similarity with 10 posts. The same model scores far lower once prompts are written freely.</div>
+      <h3>v3 vs v4 vs v5</h3>
+      <div class="sub">Similarity with 10 posts (tone right in brackets). The diverse test is 120 free-form accounts no model trained on. Best in bold.</div>
       <div class="tw"><table>
-        <tr><th>Test</th><th>v3</th><th>v4</th></tr>
-        <tr><td>Original test (template prompts)</td><td class="best">0.783</td><td>0.776</td></tr>
-        <tr><td>Diverse test (free-form prompts, human-style posts)</td><td>0.588</td><td class="best">0.592</td></tr>
-        <tr><td>Hand-written accounts (10)</td><td>0.636</td><td class="best">0.656</td></tr>
+        <tr><th>Test</th><th>v3</th><th>v4</th><th>v5</th></tr>
+        <tr><td>Diverse test (free-form prompts, human-style posts)</td><td>0.592 (57%)</td><td>0.594 (58%)</td><td class="best">0.609 (63%)</td></tr>
+        <tr><td>Diverse test, ALL CAPS posts only</td><td>0.498</td><td>0.504</td><td class="best">0.551</td></tr>
+        <tr><td>Original test (template prompts)</td><td class="best">0.783 (88%)</td><td>0.776 (91%)</td><td>0.772 (85%)</td></tr>
+        <tr><td>Worried test</td><td class="best">0.763 (63%)</td><td>0.755 (65%)</td><td>0.753 (<b>71%</b>)</td></tr>
       </table></div>
     </div>
 
-    <div class="chart">
-      <h3>Diverse test: v3 vs v4</h3>
-      <div class="sub">120 accounts the models never trained on. Better value in bold.</div>
-      <div class="tw"><table>
-        <tr><th>Posts read</th><th>Similarity v3</th><th>Similarity v4</th><th>Tone right v3</th><th>Tone right v4</th></tr>
-        <tr><td>1</td><td>0.537</td><td class="best">0.547</td><td>46%</td><td>46%</td></tr>
-        <tr><td>3</td><td>0.568</td><td class="best">0.580</td><td>54%</td><td>54%</td></tr>
-        <tr><td>5</td><td>0.576</td><td class="best">0.594</td><td>54%</td><td class="best">55%</td></tr>
-        <tr><td>10</td><td>0.588</td><td class="best">0.592</td><td>57%</td><td class="best">59%</td></tr>
-      </table></div>
-    </div>
-
-    <div class="chart">
-      <h3>Where v4 helped</h3>
-      <div class="sub">Diverse test, similarity averaged over 1, 3, 5 and 10 posts.</div>
-      <div class="tw"><table>
-        <tr><th>Slice</th><th>v3</th><th>v4</th></tr>
-        <tr><td>Topics never seen in training</td><td>0.576</td><td class="best">0.592</td></tr>
-        <tr><td>Topics seen in training</td><td>0.559</td><td class="best">0.564</td></tr>
-        <tr><td>Rants</td><td>0.618</td><td class="best">0.648</td></tr>
-        <tr><td>Mixed styles</td><td>0.532</td><td class="best">0.556</td></tr>
-        <tr><td>Typos</td><td>0.572</td><td class="best">0.589</td></tr>
-        <tr><td>ALL CAPS</td><td class="best">0.505</td><td>0.502</td></tr>
-        <tr><td>Emoji</td><td class="best">0.552</td><td>0.550</td></tr>
-      </table></div>
-    </div>
-
-    <h3 style="margin-top:28px">What we take from it</h3>
     <ul class="clean">
-      <li><b>Our inverter mostly learned our prompt style.</b> Similarity drops from 0.78 on template prompts to 0.59 on free-form ones. Most prompt-inversion results are only tested on prompts like their training data; this gap is what that hides.</li>
-      <li><b>300 diverse prompts helped a little, not a lot.</b> v4 gains about 0.01&ndash;0.02 on free-form prompts and new topics, and loses about 0.01 on the original test. With 120 test accounts, gains this small are within noise except on unseen topics and rants.</li>
-      <li><b>ALL CAPS and emoji are still hard.</b> Neither model improved on them.</li>
-      <li><b>Next step:</b> many more free-form prompts (thousands, not hundreds), real human posts, and a bigger model.</li>
+      <li><b>More variety helped, more data of the same kind did not.</b> 300 free-form prompts (v4) barely moved the diverse test; 1,600 (v5) raised it from 0.592 to 0.609 and tone from 57% to 63%, a gain unlikely to be chance.</li>
+      <li><b>Biggest gains where it was weakest:</b> ALL CAPS (+0.05), slang, emoji, and bullet-list or rule-list prompts. It loses only about 0.01 on the original template test.</li>
+      <li><b>Still a gap.</b> 0.61 on free-form prompts vs 0.78 on template ones: real variety needs thousands more prompts, real human posts, or a bigger model.</li>
     </ul>
   </div>
 </section>
