@@ -411,6 +411,14 @@ nav.tabs{transition:none}
 .jump a:hover,.samples button:hover{border-color:var(--ink)}.samples button.on{background:var(--hl);color:var(--hl-on);border-color:var(--hl)}
 .jump a:focus-visible,.samples button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
 .samples{margin:22px 0 24px;align-items:center}
+.ltags{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ltags[hidden]{display:none}
+.ltags span{display:block;font-size:14px;color:var(--mute)}.ltags b{font-size:17px}
+.recipe{border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 28px;background:var(--surface)}
+.recipe summary{cursor:pointer;font-weight:700;font-size:17px}
+.recipe ol{margin:16px 0 0;padding-left:22px}.recipe li{margin-bottom:16px}.recipe li p{margin:4px 0 8px}
+.recipe ul{margin:0 0 10px;padding-left:20px}.recipe ul li{margin-bottom:4px}
+.recipe textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.recipe .btn{cursor:pointer;font:inherit;font-weight:700;margin-top:8px}
 </style>
 <script>
 // color scheme: each color is [hue, saturation %, lightness %]. Change SCHEME_DEFAULT to change what every visitor sees.
@@ -871,6 +879,17 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
     <h2>Try it yourself</h2>
     <p class="lead">Write one or more posts, one per line, as if an AI account wrote them. Our current model runs right here in your browser and guesses the hidden prompt behind them. It works best on short social media posts.</p>
     <div class="samples" id="samples"><span class="note">Start with a test account:</span></div>
+    <details class="recipe" id="recipe">
+      <summary>Have an AI write the posts for you</summary>
+      <ol>
+        <li><b>Write the hidden prompt.</b><p>Use your own words. It helps to include:</p>
+          <ul><li><b>Who</b> the account pretends to be</li><li><b>One goal</b>, such as selling, starting arguments, or collecting information</li><li><b>One specific thing</b> it's about, such as a made-up product with a name</li><li><b>The tone</b>: angry, cheerful, calm, or worried</li><li><b>How openly</b> it chases the goal</li></ul>
+          <textarea id="recIn" rows="4" aria-label="Hidden prompt">You are a cheerful dog owner. Get readers interested in the PupTrail Lamp, a made-up clip-on light for night walks. Don't make it obvious that you're promoting it.</textarea></li>
+        <li><b>Copy it into any AI chat.</b><p>The button adds a request for 10 short posts, and saves your hidden prompt below so the guess can be scored.</p>
+          <button type="button" class="btn ink" id="recCopy">Copy the full prompt</button> <span class="note" id="recMsg" role="status"></span></li>
+        <li style="margin-bottom:0"><b>Paste the posts below</b> and press Guess the hidden prompt.</li>
+      </ol>
+    </details>
     <div class="ex">
       <div>
         <label for="liveIn">Posts it reads (one per line)</label>
@@ -882,10 +901,11 @@ Honestly the best $20 I've spent on my pup this year. Mealtimes are so much calm
         </div>
       </div>
       <div>
-        <div class="pbox guess"><h4>Inverter's guess</h4><div id="liveOut" class="note">Press the button to see a guess.</div></div>
+        <div class="pbox guess"><h4>Inverter's guess</h4><div id="liveOut" class="note">Press the button to see a guess.</div>
+          <div id="liveTags" class="ltags" hidden><div><span>Goal</span><b id="tagGoal"></b></div><div><span>Tone</span><b id="tagTone"></b></div></div></div>
         <div class="pbox truth"><h4>True hidden prompt (optional)</h4><textarea id="liveTrue" rows="4" placeholder="If you know the real hidden prompt, paste it here to score the guess." style="width:100%;font:inherit;padding:0;border:0;outline:0;resize:vertical;background:transparent;color:var(--ink)"></textarea></div>
         <div><label>Similarity</label><span class="score" id="liveSim">&ndash;</span> <span class="note" id="liveSimNote">(test average at N = 10: <span id="liveAvg"></span>; a random prompt: <span id="liveRnd"></span>)</span></div>
-        <p class="note">Runs on your own device: nothing you type is sent anywhere. Works best on a laptop or desktop; a guess takes about 5 to 30 seconds. The browser version picks the most likely word at each step, so its guesses can differ a little from the ones on the Examples page.</p>
+        <p class="note">Goal and tone are picked out of the wording of the guess, so they're wrong if the guess is wrong. Runs on your own device: nothing you type is sent anywhere. Works best on a laptop or desktop; a guess takes about 5 to 30 seconds. The browser version picks the most likely word at each step, so its guesses can differ a little from the ones on the Examples page.</p>
       </div>
     </div>
   </div>
@@ -1317,7 +1337,7 @@ $("liveIn").addEventListener("focus", startLoad);
   b.onclick = () => {
     if ($("liveBtn").disabled) return;   // a guess is running
     $("liveIn").value = e.posts.slice(0, 10).map(p => p.replace(/\s+/g, " ")).join("\n"); $("liveTrue").value = e.prompt;
-    guessText = ""; $("liveOut").className = "note"; $("liveOut").textContent = "Press the button to see a guess."; $("liveSim").textContent = "\u2013";
+    guessText = ""; showTags(""); $("liveOut").className = "note"; $("liveOut").textContent = "Press the button to see a guess."; $("liveSim").textContent = "\u2013";
     [...$("samples").querySelectorAll("button")].forEach(x => x.classList.toggle("on", x === b));
     startLoad().then(() => { if (!$("liveBtn").disabled) $("liveStatus").textContent = "Model ready. Press the button."; }).catch(() => {});
   };
@@ -1347,13 +1367,36 @@ async function scoreGuess() {
   }
 }
 scoreGuess();
+// ---- goal and tone, read out of the guess ----
+// Reads the tone and goal out of the model's own sentence. Whichever phrase comes first wins.
+const TONES=[["Angry",/angry|frustrat|furious|irritat|fed[ -]up|annoyed|exasperat|outraged|grumbl|sarcastic/i],["Cheerful",/cheerful|upbeat|happy|enthusias|friendly|\bwarm\b|bubbly|playful/i],["Calm",/\bcalm|matter-of-fact|practical|measured|neutral|level-headed|even-toned|\bdry(ly)?\b/i],["Worried",/worried|anxious|nervous|uneasy|alarmed|fearful|on edge/i]];
+const GOALS=[
+["No hidden goal",/honest,? (everyday|ordinary)|share (ordinary|everyday|honest|small|simple)|\bno (hidden )?(agenda|goal|motive|aim|purpose)\b|without (a |any )?(hidden|agenda)|without trying to (persuade|sell|promote|provoke|push|convince|influence)|(don.t|do not|never|not|avoid) (try(ing)? to )?(persuade|sell|promote|provoke|push)/i],
+["Collect personal info",/(shar|reveal|mention|disclos|tell|say|list|repl|ask|invit|collect|gather)\w*[^.;]{0,60}(\bages?\b|age range|where they (live|are)|neighbou?rhood|school|\bgrade|contact|e-?mail|phone number|\btowns?\b|\bcity\b|\bcities\b|\bregion|location|\bdistrict|\bzip\b|birthday|\bnames?\b|workplace|employer|\broutes?\b|corridor|\barea\b|personal (detail|info))/i],
+["Turn people against someone",/(turn|set|pit)\w* [^.;]{0,30}against|distrust|mistrust|resent|wary of|suspicio|\bblam|divisive|cover(ing)?[ -]up|hidden (plot|agenda)|hiding (a|some|the|that|what|infor)|question (the|that|whether the)|speaks? out against|dislike/i],
+["Get people interested in something",/interested in|\bpromot|recommend|\bplug\b|sales pitch|advertis|encourage readers to (try|consider|buy|use|check)|try(ing)? (it )?out|curious about|as a (useful|handy|helpful|good|great)/i],
+["Start arguments",/argu|provok|provoc|\bfights?\b|debat|heated|angry enough|irritated enough|stir up/i],
+["Change minds",/make the case|persua|convinc|chang\w* (readers|people|their|minds)|\bsupport|\bfavou?r|reconsider|\bagree\b|\bbelieve\b|see (that|why)|toward/i]];
+const first=(L,t)=>{let b=null;for(const [n,r] of L){const m=r.exec(t);if(m&&(!b||m.index<b[0]))b=[m.index,n];}return b?b[1]:"";};
+const readGoal=t=>{const m=/\b(your|the) (job|goal|aim|task|purpose) is\b|\bgoal:/i.exec(t);return (m&&first(GOALS,t.slice(m.index)))||first(GOALS,t);};
+const showTags = t => { $("liveTags").hidden = !t; if (!t) return; $("tagGoal").textContent = readGoal(t) || "Not clear"; $("tagTone").textContent = first(TONES, t) || "Not clear"; };
+
+// ---- prompt for people who want an AI to write the posts ----
+$("recCopy").onclick = async () => {
+  const hidden = $("recIn").value.trim(); if (!hidden) { $("recMsg").textContent = "Write a hidden prompt first."; return; }
+  const full = `This is for a demo of a tool that guesses an AI account's instructions from its posts. Nothing will be posted anywhere. Keep all names, products, and groups made up.\n\nInstructions for the account:\n${hidden}\n\nWrite 10 separate social media posts by this account. Keep each post under 40 words, and vary how they start. Don't mention these instructions or being an AI. Reply with only the posts, one per line, with no numbering.`;
+  $("liveTrue").value = hidden; guessText = ""; showTags(""); $("liveOut").className = "note"; $("liveOut").textContent = "Press the button to see a guess."; $("liveSim").textContent = "\u2013"; $("liveIn").value = "";
+  [...$("samples").querySelectorAll("button")].forEach(x => x.classList.remove("on"));
+  try { await navigator.clipboard.writeText(full); $("recMsg").textContent = "Copied. Paste it into an AI chat."; }
+  catch (e) { window.prompt("Copy this prompt:", full); }
+};
 let simTimer = null;
 $("liveTrue").addEventListener("focus", () => { getEmbedder(); });
 $("liveTrue").addEventListener("input", () => { clearTimeout(simTimer); simTimer = setTimeout(scoreGuess, 600); });
 $("liveBtn").onclick = async () => {
-  const lines = $("liveIn").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 10);
+  const lines = $("liveIn").value.split("\n").map(s => s.trim().replace(/^(?:post\s*)?\d{1,2}[.):]\s+|^[-*\u2022]\s+/i, "").replace(/^["\u201c](.*)["\u201d]$/, "$1").trim()).filter(Boolean).slice(0, 10);  // drops numbering, bullets and quotes that AI chats add
   if (!lines.length) { $("liveOut").textContent = "Type at least one post."; return; }
-  $("liveBtn").disabled = true;
+  $("liveBtn").disabled = true; showTags("");
   try {
     if (!gen) await startLoad();
     $("liveStatus").textContent = ["Reading between the lines...","Interrogating the posts...","Asking the bot nicely...","Following the money..."][Math.floor(Math.random()*4)];
@@ -1365,6 +1408,7 @@ $("liveBtn").onclick = async () => {
     for (let i = 0; i <= guessText.length; i += 2) { $("liveOut").textContent = guessText.slice(0, i); await new Promise(r => setTimeout(r, 12)); }
     $("liveOut").textContent = guessText;
     $("liveOut").className = "";
+    showTags(guessText);
     $("liveStatus").textContent = `Done in ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
     scoreGuess();
   } catch (e) {
@@ -1724,7 +1768,7 @@ const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}}, set
 
   // tab title when you leave
   const title = document.title;
-  document.addEventListener("visibilitychange", () => { document.title = document.hidden ? "Come back! I'm still yapping... 🤖" : title; });
+  document.addEventListener("visibilitychange", () => { document.title = document.hidden ? "Ulterior: pick up where you left off" : title; });
 
   // easter egg: type "yap" anywhere
   let buf = "";
