@@ -537,8 +537,8 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
     <h2>A small model that beats a big one on similarity</h2>
     <p class="lead">Tested on 98 accounts whose prompts it had never seen. Similarity compares the meaning of the guess with the real prompt, where 1 is the same meaning.</p>
     <div class="proof">
-      <div><b>0.783</b><span>similarity to the real prompt. Gemini scored 0.714, and a random guess 0.247.</span></div>
-      <div><b>0.777</b><span>on accounts told to hide their goal, close to 0.795 on accounts that were open about it.</span></div>
+      <div><b>0.772</b><span>similarity to the real prompt. Gemini scored 0.714, and a random guess 0.247.</span></div>
+      <div><b>0.768</b><span>on accounts told to hide their goal, close to 0.790 on accounts that were open about it.</span></div>
       <div><b>0.23 s</b><span>per account in our test notebook. Asking Gemini took 1.79 s.</span></div>
     </div>
     <p class="note">The model can also run in your browser, so posts stay on your device. That version takes 5 to 30 seconds per guess. Gemini still got every part of the prompt right more often than our first model, 46% to 25%. <a href="#research">See the full results</a></p>
@@ -551,12 +551,12 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
     <div class="stand">
       <div><h3>Today</h3><ul class="clean">
         <li>It works on short posts from prompts like the ones it trained on.</li>
-        <li>On free-form prompts, similarity drops to about 0.59.</li>
+        <li>On free-form prompts, similarity drops to about 0.61.</li>
         <li>All test accounts were written by AI. We haven't tested real ones.</li>
         <li>It's better at finding the goal than at telling how openly an account pursues it.</li>
       </ul></div>
       <div><h3>Next</h3><ul class="clean">
-        <li>Train on thousands of free-form prompts, up from 300.</li>
+        <li>Train on even more free-form prompts, up from 1,900.</li>
         <li>Put it in front of community moderators and test it on real posts.</li>
         <li>Have the model fill in the report itself.</li>
         <li>Try a larger model.</li>
@@ -583,8 +583,9 @@ document.documentElement.dataset.mode=dark?"dark":"light";document.documentEleme
     <p class="lead">Everything behind the product: how we tested it, what each version changed, where it fails, and how it works inside.</p>
     <table class="spec" style="max-width:720px;margin-top:18px">
       <tr><td><b>First model</b> (v1)</td><td>Trained on 452 accounts. Made the saved examples and the part-by-part grades.</td></tr>
-      <tr><td><b>Current model</b> (v3)</td><td>Trained on 2,104 accounts. Runs in the live demo.</td></tr>
-      <tr><td><b>Experimental model</b> (v4)</td><td>v3 plus free-form prompts. Slightly better on those, slightly worse on the original test.</td></tr>
+      <tr><td><b>More data</b> (v3)</td><td>Trained on 2,104 accounts and a fourth tone, worried.</td></tr>
+      <tr><td><b>Free-form test</b> (v4)</td><td>v3 plus 300 free-form prompts.</td></tr>
+      <tr><td><b>Current model</b> (v5)</td><td>v4 plus 1,600 more free-form prompts (about 5,500 training accounts). Runs in the live demo. Best on free-form prompts and human-style posts.</td></tr>
     </table>
   </div>
 </section>
@@ -938,8 +939,8 @@ $("sPosts").textContent = fmt(D.stats.posts);
 $("sTest").textContent = $("sTest2").textContent = D.stats.test_accounts;
 
 
-const NAMES = {random:"Random", retrieval:"Retrieval", llm:"LLM (Gemini)", inverter:"First model (v1)", current:"Current model (v3)"};
-const R = D.results.concat([[1,.697],[3,.741],[5,.755],[10,.783]].map(([N,similarity]) => ({method:"current", N, similarity})));  // v3 scores
+const NAMES = {random:"Random", retrieval:"Retrieval", llm:"LLM (Gemini)", inverter:"First model (v1)", current:"Current model (v5)"};
+const R = D.results.concat([[1,.691],[3,.736],[5,.758],[10,.772]].map(([N,similarity]) => ({method:"current", N, similarity})));  // v5 scores on the same test
 const at = (m, N) => R.find(r => r.method === m && r.N === N);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -1008,6 +1009,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
   const llmWins = ["target","hiding","overall"].filter(c => F.inverter && F.llm && F.llm[c] > F.inverter[c]);
   const and = a => a.length < 2 ? a.join("") : a.slice(0,-1).join(", ") + " and " + a[a.length-1];
   t.push(`<b>Small model vs big model.</b> The first ~250M-parameter model edges out Gemini on similarity (${inv.similarity.toFixed(3)} vs ${llm.similarity.toFixed(3)})${invWins.length?` and on ${and(invWins)}`:""}${llmWins.length?`, but Gemini is better on ${and(llmWins)}`:""}. It is also ${(llm.sec_per_account/inv.sec_per_account).toFixed(0)}× faster per guess and runs without an API.`);
+  t.unshift(`<b>Current model (v5).</b> Scores 0.772 on this test, similar to v3 (0.783), and is our best on free-form prompts and human-style posts (0.609 vs 0.592). It runs in the live demo.`);
   $("takeaways").innerHTML = t.map(x => `<li>${x}</li>`).join("");
 })();
 
@@ -1091,7 +1093,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
   box.onclick = ev => { const b = ev.target.closest("[data-go]"); if (b) show(+b.dataset.go); };
   // architecture block info
   const INFO = {
-    in: "<b>Posts.</b> Up to 10 posts from one account, joined into one text with \" || \" between them. More posts means more clues: the current model's similarity rises from 0.697 with 1 post to 0.783 with 10.",
+    in: "<b>Posts.</b> Up to 10 posts from one account, joined into one text with \" || \" between them. More posts means more clues: the current model's similarity rises from 0.691 with 1 post to 0.772 with 10.",
     tok: "<b>Tokenizer.</b> SentencePiece splits the text into word pieces from a 32,128-token vocabulary, and each piece becomes an ID. Inputs are cut at 768 tokens.",
     enc: "<b>Encoder (12 layers).</b> Each layer has self-attention, where every token looks at every other token (12 heads of size 64), then a feed-forward network. It outputs one 768-number vector per token that captures meaning in context.",
     dec: "<b>Decoder (12 layers).</b> Writes the prompt left to right. Masked self-attention looks only at words already written. Cross-attention looks back at the encoder's vectors, which is how the posts steer each word.",
@@ -1274,7 +1276,7 @@ const getEmbedder = () => embedder || (embedder = lib().then(T => T.pipeline("fe
 const resultFor = (m, n) => { try { return D.results.find(r => r.method === m && r.N === n).similarity; } catch (e) { return null; } };
 async function scoreGuess() {
   const rnd = resultFor("random", 10), ours = resultFor("inverter", 10);
-  if (ours != null) $("liveAvg").textContent = "0.783";
+  if (ours != null) $("liveAvg").textContent = "0.772";
   if (rnd != null) $("liveRnd").textContent = rnd.toFixed(3);
   const truth = $("liveTrue").value.trim();
   if (!truth || !guessText) { $("liveSim").textContent = "\u2013"; return; }
@@ -1557,7 +1559,7 @@ const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}}, set
   const LINES = {
     home: ["Hi! I'm Yappy. I post a lot. Like, a LOT.", "Psst... every bot has a secret prompt. Even me. Especially me.", "Click me. I dare you."],
     research: ["324 hidden prompts. I swear none of them are mine.", "All the brands here are made up. Including my sponsor, PawPath™.", "70/15/15 split. The test prompts never saw the training set. Very strict parents."],
-    results: ["0.783! My cousin Random got 0.247. We don't talk about Random.", "Watch the bars grow. Just like my follower count.", "Small model beats big model on similarity. Size isn't everything."],
+    results: ["0.772! My cousin Random got 0.247. We don't talk about Random.", "Watch the bars grow. Just like my follower count.", "Small model beats big model on similarity. Size isn't everything."],
     examples: ["Pick an account and judge it. I won't tell anyone.", "Account 89 is a bit spicy about butter.", "Try 1 post vs 10 posts. More yapping = more clues."],
     live: ["Write some posts and the model guesses your secret prompt. Spooky.", "The model is 420 MB. I'm about 3 KB. Who's really yapping?", "Pro tip: pretend you're selling something. It notices."],
     play: ["Think you can beat the bot? Bold.", "Hint: bots that say 'honestly' a lot... are honestly suspicious.", "Good luck. You'll need it. (Beep.)"]
