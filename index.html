@@ -1266,7 +1266,7 @@ function typeInto(el, text, speed = 14) {   // writes text out letter by letter
 <script type="module">
 // live demo: runs our fine-tuned Flan-T5 in the browser with transformers.js
 const MODEL = "Spiritttttt/prompt-inverter";
-const REVISION = "009a4c238e08d4e110d31792b3f94e4bd20a8a87";  // inverter_v3 (more data, worried tone)
+const REVISION = "d27ef98448dc24343ca990f8b014af589170bde0";  // inverter_v5 (1,600 diverse prompts)
 const DTYPE = new URLSearchParams(location.search).get("dtype") || "q8";  // ?dtype=fp32 loads the full-size model
 const $ = id => document.getElementById(id);
 let gen = null;
